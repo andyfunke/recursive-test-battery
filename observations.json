@@ -1,0 +1,570 @@
+[
+  {
+    "spec": "cascade01-duplex",
+    "observations": 22,
+    "row_examples": 15,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "sheets",
+          "original": "ceil(pages / 2)",
+          "replacement": "pages // 2",
+          "story": "Odd final sheet dropped",
+          "witness": "ink(sheets(5)) -> 21"
+        },
+        "red": [
+          "R02.1-Sheets/positive",
+          "R05.1-ROOT/positive",
+          "whole/0",
+          "target/0"
+        ],
+        "owner": "Sheets"
+      },
+      {
+        "fault": {
+          "function": "ink",
+          "original": "units * 7",
+          "replacement": "units * 6",
+          "story": "Previous rate cached",
+          "witness": "ink(sheets(10)) -> 35"
+        },
+        "red": [
+          "R04.1-Ink/positive",
+          "R04.1-Ink/adverse",
+          "R04.1-Ink/invariant",
+          "R05.1-ROOT/positive",
+          "R05.1-ROOT/adverse",
+          "R05.1-ROOT/invariant",
+          "whole/0",
+          "whole/1",
+          "whole/2",
+          "extra/0",
+          "target/0",
+          "target/1"
+        ],
+        "owner": "Ink"
+      }
+    ],
+    "wire": {
+      "expected": 14,
+      "actual": 21,
+      "correct": "ink(sheets(3))",
+      "wrong": "ink(3)",
+      "story": "Page count passed straight to billing",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade02-locker",
+    "observations": 25,
+    "row_examples": 18,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "metered",
+          "original": "minutes - 15",
+          "replacement": "minutes - 10",
+          "story": "Old grace window",
+          "witness": "charge(metered(13)) -> 0"
+        },
+        "red": [
+          "R01.1-Meter/adverse",
+          "R02.1-Meter/positive",
+          "R02.1-Meter/adverse",
+          "R06.1-ROOT/adverse",
+          "whole/1",
+          "extra/1",
+          "target/0"
+        ],
+        "owner": "Meter"
+      },
+      {
+        "fault": {
+          "function": "charge",
+          "original": "min(raw, 550)",
+          "replacement": "min(raw, 600)",
+          "story": "Cap rounded to a whole hour",
+          "witness": "charge(metered(256)) -> 550"
+        },
+        "red": [
+          "R05.1-Tariff/positive",
+          "R05.1-Tariff/invariant",
+          "target/1"
+        ],
+        "owner": "Tariff"
+      }
+    ],
+    "wire": {
+      "expected": 240,
+      "actual": 120,
+      "correct": "charge(metered(76))",
+      "wrong": "charge(metered(metered(76)))",
+      "story": "Grace deducted twice",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade03-parcel",
+    "observations": 30,
+    "row_examples": 24,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "bulk",
+          "original": "5000)",
+          "replacement": "4000)",
+          "story": "Carrier divisor from another service",
+          "witness": "postage(heavier(1, bulk(4500))) -> 375"
+        },
+        "red": [
+          "R01.1-Volume/adverse",
+          "R02.1-Volume/adverse",
+          "whole/1",
+          "target/0",
+          "target/1"
+        ],
+        "owner": "Volume"
+      },
+      {
+        "fault": {
+          "function": "heavier",
+          "original": "max(measured, dimensional)",
+          "replacement": "measured",
+          "story": "Box dimensions ignored",
+          "witness": "postage(heavier(2, bulk(12500))) -> 525"
+        },
+        "red": [
+          "R04.1-Mass/adverse",
+          "R05.1-Mass/adverse",
+          "R05.1-Mass/invariant",
+          "R08.1-ROOT/positive",
+          "whole/0",
+          "target/1"
+        ],
+        "owner": "Mass"
+      }
+    ],
+    "wire": {
+      "expected": 450,
+      "actual": 375,
+      "correct": "postage(heavier(1, bulk(5001)))",
+      "wrong": "postage(heavier(1, bulk(5000)))",
+      "story": "Old box volume retained on refresh",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade04-shift",
+    "observations": 39,
+    "row_examples": 33,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "span",
+          "original": "finish < start",
+          "replacement": "finish <= start",
+          "story": "Equal ends interpreted as next day",
+          "witness": "span(300, 300) -> 0"
+        },
+        "red": [
+          "R01.1-Clock/adverse",
+          "R02.1-Clock/adverse",
+          "R04.1-Clock/positive",
+          "R04.1-Clock/invariant",
+          "target/0"
+        ],
+        "owner": "Clock"
+      },
+      {
+        "fault": {
+          "function": "net",
+          "original": "rest > duration",
+          "replacement": "rest >= duration",
+          "story": "Fully unpaid shift rejected",
+          "witness": "quarters(net(span(5, 20), 15)) -> 0"
+        },
+        "red": [
+          "R05.1-Breaks/adverse",
+          "R07.1-Breaks/adverse",
+          "target/1"
+        ],
+        "owner": "Breaks"
+      }
+    ],
+    "wire": {
+      "expected": 1,
+      "actual": 2,
+      "correct": "quarters(net(span(1430, 20), 15))",
+      "wrong": "quarters(net(span(1430, 20), 0))",
+      "story": "Overnight break dropped",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade05-gallery",
+    "observations": 30,
+    "row_examples": 24,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "inset",
+          "original": "(160 - px) // 2",
+          "replacement": "(161 - px) // 2",
+          "story": "Odd gap placed on the left",
+          "witness": "right(inset(fit(101)), fit(101)) -> 130"
+        },
+        "red": [
+          "R03.1-Inset/adverse",
+          "R04.1-Inset/positive",
+          "R08.1-ROOT/adverse",
+          "R08.1-ROOT/invariant",
+          "whole/0",
+          "extra/0",
+          "target/0"
+        ],
+        "owner": "Inset"
+      },
+      {
+        "fault": {
+          "function": "right",
+          "original": "left + size",
+          "replacement": "left + size - 1",
+          "story": "Inclusive edge sent to a half-open drawing API",
+          "witness": "right(inset(fit(900)), fit(900)) -> 160"
+        },
+        "red": [
+          "R05.1-Edge/adverse",
+          "R06.1-Edge/adverse",
+          "R07.1-Edge/positive",
+          "R07.1-Edge/adverse",
+          "R07.1-Edge/invariant",
+          "whole/0",
+          "whole/1",
+          "whole/2",
+          "extra/0",
+          "target/0",
+          "target/1"
+        ],
+        "owner": "Edge"
+      }
+    ],
+    "wire": {
+      "expected": 130,
+      "actual": 135,
+      "correct": "right(inset(fit(100)), fit(100))",
+      "wrong": "right(inset(fit(90)), fit(100))",
+      "story": "Inset from the prior image",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade06-pickup",
+    "observations": 49,
+    "row_examples": 42,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "reserve",
+          "original": "qty > stock",
+          "replacement": "qty >= stock",
+          "story": "Exact sellout refused",
+          "witness": "reserve(pieces(8)) -> 0"
+        },
+        "red": [
+          "R05.1-Shelf/adverse",
+          "R05.1-Shelf/invariant",
+          "target/0"
+        ],
+        "owner": "Shelf"
+      },
+      {
+        "fault": {
+          "function": "release",
+          "original": "stock + qty > 48",
+          "replacement": "stock + qty >= 48",
+          "story": "A full return fails",
+          "witness": "reserve(pieces(2)); release(12) -> 48"
+        },
+        "red": [
+          "R08.1-Shelf/adverse",
+          "R09.1-Shelf/adverse",
+          "R12.1-Shelf/invariant",
+          "target/1"
+        ],
+        "owner": "Shelf"
+      }
+    ],
+    "wire": {
+      "expected": 30,
+      "actual": 45,
+      "correct": "reserve(pieces(3))",
+      "wrong": "reserve(3)",
+      "story": "Cartons sent as pieces",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade07-printshop",
+    "observations": 40,
+    "row_examples": 33,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "combine",
+          "original": "black + rgb",
+          "replacement": "black",
+          "story": "Colour line lost on merge",
+          "witness": "due(combine(mono(0), colour(3))) -> 115"
+        },
+        "red": [
+          "R06.1-Subtotal/adverse",
+          "R07.1-Subtotal/positive",
+          "R07.1-Subtotal/adverse",
+          "R07.1-Subtotal/invariant",
+          "R11.1-ROOT/positive",
+          "R11.1-ROOT/adverse",
+          "whole/0",
+          "whole/1",
+          "whole/2",
+          "extra/1",
+          "target/0",
+          "target/1"
+        ],
+        "owner": "Subtotal"
+      },
+      {
+        "fault": {
+          "function": "due",
+          "original": "subtotal + 25",
+          "replacement": "subtotal + 50",
+          "story": "Handling charged by both branches",
+          "witness": "due(combine(mono(1), colour(1))) -> 63"
+        },
+        "red": [
+          "R09.1-Invoice/adverse",
+          "R10.1-Invoice/positive",
+          "R10.1-Invoice/adverse",
+          "R10.1-Invoice/invariant",
+          "R11.1-ROOT/positive",
+          "R11.1-ROOT/adverse",
+          "R11.1-ROOT/invariant",
+          "whole/0",
+          "whole/1",
+          "whole/2",
+          "extra/1",
+          "target/0",
+          "target/1"
+        ],
+        "owner": "Invoice"
+      }
+    ],
+    "wire": {
+      "expected": 101,
+      "actual": 123,
+      "correct": "due(combine(mono(3), colour(2)))",
+      "wrong": "due(combine(mono(2), colour(3)))",
+      "story": "Counts bound to opposite printer queues",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade08-chart",
+    "observations": 40,
+    "row_examples": 33,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "scale",
+          "original": "100 + 100 * view",
+          "replacement": "100",
+          "story": "Scale left on the previous tab",
+          "witness": "top(height(sample(80, 10), scale(1))) -> 65"
+        },
+        "red": [
+          "R02.1-Scale/positive",
+          "R02.1-Scale/invariant",
+          "whole/1",
+          "extra/1",
+          "target/0"
+        ],
+        "owner": "Scale"
+      },
+      {
+        "fault": {
+          "function": "top",
+          "original": "110 - pixels",
+          "replacement": "100 - pixels",
+          "story": "Top margin omitted after resize",
+          "witness": "top(height(sample(200, 199), scale(0))) -> 10"
+        },
+        "red": [
+          "R09.1-Canvas/adverse",
+          "R10.1-Canvas/positive",
+          "R10.1-Canvas/adverse",
+          "R10.1-Canvas/invariant",
+          "R11.1-ROOT/positive",
+          "R11.1-ROOT/adverse",
+          "R11.1-ROOT/invariant",
+          "whole/0",
+          "whole/1",
+          "whole/2",
+          "extra/0",
+          "extra/1",
+          "target/0",
+          "target/1"
+        ],
+        "owner": "Canvas"
+      }
+    ],
+    "wire": {
+      "expected": 85,
+      "actual": 60,
+      "correct": "top(height(sample(30, 20), scale(1)))",
+      "wrong": "top(height(sample(30, 20), scale(0)))",
+      "story": "Previous view ID sent on tab change",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade09-tickets",
+    "observations": 59,
+    "row_examples": 51,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "sell",
+          "original": "last = size",
+          "replacement": "last = last + size",
+          "story": "Undo includes earlier purchases",
+          "witness": "sell(3); sell(2); undo() -> 9"
+        },
+        "red": [
+          "R11.1-Window/positive",
+          "R11.1-Window/adverse",
+          "R11.1-Window/invariant",
+          "R12.1-Window/adverse",
+          "target/0"
+        ],
+        "owner": "Window"
+      },
+      {
+        "fault": {
+          "function": "undo",
+          "original": "last = 0",
+          "replacement": "last = last",
+          "story": "Double cancellation accepted",
+          "witness": "sell(3); undo(); undo() -> LookupError"
+        },
+        "red": [
+          "R10.1-Window/positive",
+          "target/1"
+        ],
+        "owner": "Window"
+      }
+    ],
+    "wire": {
+      "expected": 2400,
+      "actual": 7200,
+      "correct": "price(sell(party(2, 1)))",
+      "wrong": "sell(party(2, 1)); price(seats())",
+      "story": "Remaining seats used as sold count",
+      "local_bodies_unchanged": true
+    }
+  },
+  {
+    "spec": "cascade10-dispatch",
+    "observations": 80,
+    "row_examples": 72,
+    "clean": "PASS",
+    "lawful": "PASS",
+    "mutations": [
+      {
+        "fault": {
+          "function": "places",
+          "original": "ceil(left / 4)",
+          "replacement": "left // 4",
+          "story": "Partly full pallet disappears",
+          "witness": "pixels(places(send(boxes(0, cartons(1)))), pitch(1)) -> 120"
+        },
+        "red": [
+          "R18.1-Pallet/positive",
+          "R24.1-ROOT/adverse",
+          "R24.1-ROOT/invariant",
+          "extra/1",
+          "target/0",
+          "target/1"
+        ],
+        "owner": "Pallet"
+      },
+      {
+        "fault": {
+          "function": "send",
+          "original": "balance - count",
+          "replacement": "balance - 1",
+          "story": "Batch deducted as one order",
+          "witness": "pixels(places(send(boxes(5, cartons(0)))), pitch(0)) -> 50"
+        },
+        "red": [
+          "R06.1-Depot/adverse",
+          "R06.1-Depot/invariant",
+          "R07.1-Depot/adverse",
+          "R08.1-Depot/positive",
+          "R08.1-Depot/adverse",
+          "R08.1-Depot/invariant",
+          "R09.1-Depot/positive",
+          "R09.1-Depot/adverse",
+          "R09.1-Depot/invariant",
+          "R10.1-Depot/positive",
+          "R10.1-Depot/adverse",
+          "R10.1-Depot/invariant",
+          "R13.1-Depot/positive",
+          "R13.1-Depot/adverse",
+          "R13.1-Depot/invariant",
+          "R14.1-Depot/positive",
+          "R14.1-Depot/adverse",
+          "R14.1-Depot/invariant",
+          "R15.1-Depot/invariant",
+          "R16.1-Depot/positive",
+          "R16.1-Depot/adverse",
+          "R16.1-Depot/invariant",
+          "R24.1-ROOT/positive",
+          "R24.1-ROOT/invariant",
+          "whole/0",
+          "whole/1",
+          "whole/2",
+          "extra/0",
+          "extra/1",
+          "extra/2",
+          "target/1"
+        ],
+        "owner": "Depot"
+      }
+    ],
+    "wire": {
+      "expected": 100,
+      "actual": 120,
+      "correct": "pixels(places(send(boxes(2, cartons(11)))), pitch(1))",
+      "wrong": "pixels(places(remaining()), pitch(1))",
+      "story": "Panel rendered before stock update",
+      "local_bodies_unchanged": true
+    }
+  }
+]

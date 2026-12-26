@@ -1,0 +1,563 @@
+{
+ "tests": [
+  {
+   "test": "receive('')",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-Depot: `type(count) not in (int,)` empty text is accepted",
+    "R11.1-Depot: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "receive(0)",
+   "shows": 5,
+   "falsifiers": [
+    "R11.1-Depot: `count < 1` never applies",
+    "R11.1-Depot: `count < 1` the edge moves by - 1",
+    "R11.1-Depot: `raise ValueError` gives nothing instead of refusing",
+    "R11.1-Depot: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "receive(1)",
+   "shows": 14,
+   "falsifiers": [
+    "R06.1-Depot: `24` left out",
+    "R11.1-Depot: `count < 1` < becomes <=",
+    "R12.1-Depot: `balance+count > 24` the edge moves by + 1"
+   ]
+  },
+  {
+   "test": "receive(25)",
+   "shows": 6,
+   "falsifiers": [
+    "R11.1-Depot: `count > 24` never applies",
+    "R11.1-Depot: `count > 24` > becomes <",
+    "R11.1-Depot: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "receive(None)",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-Depot: `type(count) not in (int,)` nothing is accepted",
+    "R11.1-Depot: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "receive(b'5')",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-Depot: `type(count) not in (int,)` bytes is accepted",
+    "R12.1-Depot: is asked first"
+   ]
+  },
+  {
+   "test": "remaining()",
+   "shows": 5,
+   "falsifiers": [
+    "R06.1-Depot: `24` becomes 23",
+    "R15.1-Depot: `balance` the result + 1"
+   ]
+  },
+  {
+   "test": "send('')",
+   "shows": 4,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` empty text is accepted",
+    "R07.1-Depot: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "send(-1)",
+   "shows": 5,
+   "falsifiers": [
+    "R07.1-Depot: `count < 0` never applies",
+    "R07.1-Depot: `raise ValueError` gives nothing instead of refusing",
+    "R07.1-Depot: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "send(0)",
+   "shows": 17,
+   "falsifiers": [
+    "R06.1-Depot: `24` becomes 25"
+   ]
+  },
+  {
+   "test": "send(2)",
+   "shows": 20,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` what is asked for is refused"
+   ]
+  },
+  {
+   "test": "send(25)",
+   "shows": 6,
+   "falsifiers": [
+    "R07.1-Depot: `count > 24` never applies",
+    "R07.1-Depot: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "send(3)",
+   "shows": 20,
+   "falsifiers": [
+    "R07.1-Depot: `count < 0` always applies"
+   ]
+  },
+  {
+   "test": "send(None)",
+   "shows": 4,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` nothing is accepted",
+    "R07.1-Depot: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "send([])",
+   "shows": 4,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` an empty list is accepted",
+    "R08.1-Depot: is asked first"
+   ]
+  },
+  {
+   "test": "send(b'5')",
+   "shows": 4,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "send(0), then remaining()",
+   "shows": 19,
+   "falsifiers": [
+    "R07.1-Depot: `count < 0` < becomes <="
+   ]
+  },
+  {
+   "test": "send(1), then receive(1)",
+   "shows": 39,
+   "falsifiers": [
+    "R07.1-Depot: `count < 0` < becomes >",
+    "R11.1-Depot: `count < 1` the edge moves by + 1",
+    "R13.1-Depot: `balance = balance + count` the result - 1"
+   ]
+  },
+  {
+   "test": "send(1), then receive(2)",
+   "shows": 31,
+   "falsifiers": [
+    "R07.1-Depot: `count > 24` always applies",
+    "R11.1-Depot: `count > 24` always applies",
+    "R12.1-Depot: `raise OverflowError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "send(1), then remaining()",
+   "shows": 22,
+   "falsifiers": [
+    "R07.1-Depot: `count > 24` > becomes <"
+   ]
+  },
+  {
+   "test": "send(1), then send(2.5)",
+   "shows": 23,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "send(2), then remaining()",
+   "shows": 22,
+   "falsifiers": [
+    "R08.1-Depot: `count > balance` always applies"
+   ]
+  },
+  {
+   "test": "send(20), then send(4)",
+   "shows": 22,
+   "falsifiers": [
+    "R08.1-Depot: `count > balance` > becomes >=",
+    "R08.1-Depot: `count > balance` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "send(20), then send(5)",
+   "shows": 25,
+   "falsifiers": [
+    "R08.1-Depot: `count > balance` never applies",
+    "R08.1-Depot: `count > balance` the edge moves by + 1",
+    "R08.1-Depot: `raise PermissionError` refuses as ValueError"
+   ]
+  },
+  {
+   "test": "send(24), then send(1)",
+   "shows": 28,
+   "falsifiers": [
+    "R07.1-Depot: `count > 24` > becomes >=",
+    "R08.1-Depot: `raise PermissionError` gives nothing instead of refusing",
+    "R08.1-Depot: `raise PermissionError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "send(3), then send(0)",
+   "shows": 22,
+   "falsifiers": [
+    "R07.1-Depot: `count < 0` the edge moves by + 1"
+   ]
+  },
+  {
+   "test": "send(5), then receive(1)",
+   "shows": 38,
+   "falsifiers": [
+    "R08.1-Depot: `count > balance` > becomes <",
+    "R12.1-Depot: `balance+count > 24` always applies",
+    "R13.1-Depot: `balance = balance + count` the result + 1"
+   ]
+  },
+  {
+   "test": "send(5), then receive(2)",
+   "shows": 37,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` balance is left as it was",
+    "R12.1-Depot: `balance+count > 24` > becomes <",
+    "R14.1-Depot: `balance` the result - 1"
+   ]
+  },
+  {
+   "test": "send(5), then remaining()",
+   "shows": 22,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` only balance is used"
+   ]
+  },
+  {
+   "test": "send(6), then receive(2)",
+   "shows": 37,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` only count is used",
+    "R13.1-Depot: `balance = balance + count` balance is left as it was",
+    "R14.1-Depot: `balance` the result + 1"
+   ]
+  },
+  {
+   "test": "send(6), then remaining()",
+   "shows": 22,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` - becomes +"
+   ]
+  },
+  {
+   "test": "receive(1), then send(25), then send(1.0)",
+   "shows": 23,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` a whole number as a fraction is accepted",
+    "R07.1-Depot: `raise ValueError` refuses as TypeError",
+    "R12.1-Depot: `raise OverflowError` refuses as ValueError"
+   ]
+  },
+  {
+   "test": "receive(2), then send(6), then remaining()",
+   "shows": 34,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` the two sides swapped",
+    "R12.1-Depot: `balance+count > 24` never applies",
+    "R12.1-Depot: `raise OverflowError` balance changes on a refusal"
+   ]
+  },
+  {
+   "test": "receive(True), then remaining(), then send(2)",
+   "shows": 28,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` count is used twice",
+    "R11.1-Depot: `type(count) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "remaining(), then send(25), then receive(24)",
+   "shows": 23,
+   "falsifiers": [
+    "R07.1-Depot: `count > 24` the edge moves by + 1",
+    "R11.1-Depot: `count > 24` > becomes >=",
+    "R11.1-Depot: `count > 24` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "send(1), then receive(1), then receive(1)",
+   "shows": 46,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` the result - 1",
+    "R12.1-Depot: `balance+count > 24` > becomes >=",
+    "R12.1-Depot: `raise OverflowError` refuses as TypeError",
+    ": receive remembers an old answer"
+   ]
+  },
+  {
+   "test": "send(2), then receive(2), then remaining()",
+   "shows": 40,
+   "falsifiers": [
+    "R09.1-Depot: `balance = balance - count` the result + 1",
+    "R12.1-Depot: `balance+count > 24` the edge moves by - 1",
+    "R16.1-Depot: receive does not see what send just did"
+   ]
+  },
+  {
+   "test": "send(3), then send(2), then remaining()",
+   "shows": 22,
+   "falsifiers": [
+    "R10.1-Depot: `balance` the result - 1"
+   ]
+  },
+  {
+   "test": "send(5), then receive(2), then remaining()",
+   "shows": 39,
+   "falsifiers": [
+    "R10.1-Depot: `balance` the result + 1",
+    "R13.1-Depot: `balance = balance + count` only balance is used"
+   ]
+  },
+  {
+   "test": "send(6), then receive(2), then remaining()",
+   "shows": 39,
+   "falsifiers": [
+    "R11.1-Depot: `type(count) not in (int,)` what is asked for is refused",
+    "R13.1-Depot: `balance = balance + count` only count is used"
+   ]
+  },
+  {
+   "test": "send(6), then receive(3), then remaining()",
+   "shows": 39,
+   "falsifiers": [
+    "R11.1-Depot: `count < 1` always applies",
+    "R13.1-Depot: `balance = balance + count` + becomes -"
+   ]
+  },
+  {
+   "test": "send(7), then receive(3), then remaining()",
+   "shows": 39,
+   "falsifiers": [
+    "R11.1-Depot: `count < 1` < becomes >",
+    "R13.1-Depot: `balance = balance + count` count is used twice"
+   ]
+  },
+  {
+   "test": "send([24]), then send(5), then remaining()",
+   "shows": 28,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` a list is accepted",
+    "R07.1-Depot: `raise ValueError` balance changes on a refusal"
+   ]
+  },
+  {
+   "test": "send(31), then receive(22), then receive([]), then send(50), then receive(21)",
+   "shows": 23,
+   "falsifiers": [
+    "R07.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R11.1-Depot: `type(count) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "send({'a': 12}), then receive(23), then send(2), then receive({'a': 24}), then send(25)",
+   "shows": 46,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` a record is accepted",
+    "R07.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R11.1-Depot: `type(count) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "send(-1), then send(5), then receive(2), then send(24), then send(24), then send(6)",
+   "shows": 52,
+   "falsifiers": [
+    "R07.1-Depot: `count < 0` the edge moves by - 1",
+    "R07.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R07.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R16.1-Depot: send does not see what receive just did"
+   ]
+  },
+  {
+   "test": "receive('25'), then receive(12), then receive(2), then remaining(), then send(0), then remaining(), then receive(33)",
+   "shows": 40,
+   "falsifiers": [
+    "R11.1-Depot: `type(count) not in (int,)` text is accepted",
+    "R11.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R11.1-Depot: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "receive(2), then receive(25), then remaining(), then receive(26), then send(False), then receive(25), then remaining()",
+   "shows": 29,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` a bool is accepted",
+    "R11.1-Depot: `count > 24` the edge moves by + 1",
+    "R11.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R11.1-Depot: `raise ValueError` balance changes on a refusal"
+   ]
+  },
+  {
+   "test": "receive(5), then send(25), then receive(2.0), then remaining(), then receive(23), then remaining(), then remaining()",
+   "shows": 31,
+   "falsifiers": [
+    "R07.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R11.1-Depot: `type(count) not in (int,)` a whole number as a fraction is accepted",
+    "R12.1-Depot: `raise OverflowError` balance changes on a refusal"
+   ]
+  },
+  {
+   "test": "remaining(), then remaining(), then remaining(), then send(2), then receive([1]), then remaining(), then send(12)",
+   "shows": 30,
+   "falsifiers": [
+    "R11.1-Depot: `type(count) not in (int,)` a list is accepted",
+    "R11.1-Depot: `raise ValueError` balance changes on a refusal",
+    ": remaining remembers an old answer"
+   ]
+  },
+  {
+   "test": "remaining(), then send(1), then send(0), then remaining(), then send(17), then remaining(), then send(0)",
+   "shows": 26,
+   "falsifiers": [
+    "R15.1-Depot: `balance` the result - 1",
+    ": send remembers an old answer"
+   ]
+  },
+  {
+   "test": "send(12), then remaining(), then receive(12.5), then send(24), then send(0), then remaining(), then remaining()",
+   "shows": 39,
+   "falsifiers": [
+    "R07.1-Depot: `count > 24` the edge moves by - 1",
+    "R08.1-Depot: `raise PermissionError` balance changes on a refusal",
+    "R08.1-Depot: `raise PermissionError` balance changes on a refusal",
+    "R11.1-Depot: `type(count) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "receive(5), then receive(-1), then receive(25), then remaining(), then remaining(), then send(1), then receive(23), then send('2')",
+   "shows": 50,
+   "falsifiers": [
+    "R07.1-Depot: `type(count) not in (int,)` text is accepted",
+    "R11.1-Depot: `raise ValueError` balance changes on a refusal",
+    "R11.1-Depot: `raise ValueError` balance changes on a refusal"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 53,
+ "endings": {
+  "R06.1-Depot: `24` left out": "told",
+  "R06.1-Depot: `24` becomes 23": "told",
+  "R06.1-Depot: `24` becomes 25": "told",
+  "R15.1-Depot: `balance` the result - 1": "told",
+  "R15.1-Depot: `balance` the result + 1": "told",
+  "R09.1-Depot: `balance = balance - count` the result + 1": "told",
+  "R10.1-Depot: `balance` the result + 1": "told",
+  "R08.1-Depot: `count > balance` always applies": "told",
+  "R08.1-Depot: `count > balance` > becomes <": "told",
+  "R07.1-Depot: `type(count) not in (int,)` what is asked for is refused": "told",
+  "R07.1-Depot: `count < 0` always applies": "told",
+  "R07.1-Depot: `count < 0` < becomes >": "told",
+  "R09.1-Depot: `balance = balance - count` balance is left as it was": "told",
+  "R09.1-Depot: `balance = balance - count` only balance is used": "told",
+  "R09.1-Depot: `balance = balance - count` only count is used": "told",
+  "R07.1-Depot: `count > 24` always applies": "told",
+  "R09.1-Depot: `balance = balance - count` - becomes +": "told",
+  "R07.1-Depot: `count > 24` > becomes <": "told",
+  "R09.1-Depot: `balance = balance - count` the two sides swapped": "told",
+  "R09.1-Depot: `balance = balance - count` count is used twice": "told",
+  "R09.1-Depot: `balance = balance - count` the result - 1": "told",
+  "R10.1-Depot: `balance` the result - 1": "told",
+  "R07.1-Depot: `count < 0` < becomes <=": "told",
+  "R07.1-Depot: `count < 0` the edge moves by + 1": "told",
+  "R07.1-Depot: `raise ValueError` gives nothing instead of refusing": "told",
+  "R07.1-Depot: `raise ValueError` refuses as TypeError": "told",
+  "R07.1-Depot: `count < 0` the edge moves by - 1": "told",
+  "R07.1-Depot: `count < 0` never applies": "told",
+  "R08.1-Depot: is asked first": "told",
+  "R07.1-Depot: `count > 24` never applies": "told",
+  "R07.1-Depot: `count > 24` the edge moves by + 1": "told",
+  "R08.1-Depot: `count > balance` never applies": "told",
+  "R08.1-Depot: `count > balance` the edge moves by + 1": "told",
+  "R08.1-Depot: `raise PermissionError` gives nothing instead of refusing": "told",
+  "R08.1-Depot: `raise PermissionError` refuses as ValueError": "told",
+  "R08.1-Depot: `raise PermissionError` refuses as TypeError": "told",
+  "R08.1-Depot: `count > balance` > becomes >=": "told",
+  "R08.1-Depot: `count > balance` the edge moves by - 1": "told",
+  "R07.1-Depot: `count > 24` the edge moves by - 1": "told",
+  "R07.1-Depot: `count > 24` > becomes >=": "told",
+  "R11.1-Depot: `count < 1` never applies": "told",
+  "R11.1-Depot: `count < 1` < becomes >": "told",
+  "R11.1-Depot: `count < 1` the edge moves by - 1": "told",
+  "R11.1-Depot: `raise ValueError` gives nothing instead of refusing": "told",
+  "R11.1-Depot: `raise ValueError` refuses as TypeError": "told",
+  "R11.1-Depot: `type(count) not in (int,)` what is asked for is refused": "told",
+  "R11.1-Depot: `count < 1` always applies": "told",
+  "R11.1-Depot: `count < 1` < becomes <=": "told",
+  "R11.1-Depot: `count < 1` the edge moves by + 1": "told",
+  "R11.1-Depot: `count > 24` always applies": "told",
+  "R11.1-Depot: `count > 24` > becomes <": "told",
+  "R12.1-Depot: `balance+count > 24` always applies": "told",
+  "R12.1-Depot: `balance+count > 24` > becomes >=": "told",
+  "R12.1-Depot: `balance+count > 24` the edge moves by - 1": "told",
+  "R13.1-Depot: `balance = balance + count` balance is left as it was": "told",
+  "R13.1-Depot: `balance = balance + count` only balance is used": "told",
+  "R13.1-Depot: `balance = balance + count` only count is used": "told",
+  "R13.1-Depot: `balance = balance + count` + becomes -": "told",
+  "R13.1-Depot: `balance = balance + count` count is used twice": "told",
+  "R13.1-Depot: `balance = balance + count` the result - 1": "told",
+  "R13.1-Depot: `balance = balance + count` the result + 1": "told",
+  "R14.1-Depot: `balance` the result - 1": "told",
+  "R14.1-Depot: `balance` the result + 1": "told",
+  "R16.1-Depot: receive does not see what send just did": "told",
+  "R11.1-Depot: `count > 24` never applies": "told",
+  "R11.1-Depot: `count > 24` the edge moves by + 1": "told",
+  "R12.1-Depot: is asked first": "told",
+  "R12.1-Depot: `balance+count > 24` > becomes <": "told",
+  "R12.1-Depot: `balance+count > 24` the edge moves by + 1": "told",
+  "R12.1-Depot: `raise OverflowError` gives nothing instead of refusing": "told",
+  "R12.1-Depot: `raise OverflowError` refuses as ValueError": "told",
+  "R12.1-Depot: `raise OverflowError` refuses as TypeError": "told",
+  "R12.1-Depot: `balance+count > 24` never applies": "told",
+  "R12.1-Depot: `raise OverflowError` balance changes on a refusal": "told",
+  "R11.1-Depot: `raise ValueError` balance changes on a refusal": "told",
+  "R11.1-Depot: `type(count) not in (int,)` text is accepted": "told",
+  "R11.1-Depot: `count > 24` the edge moves by - 1": "told",
+  "R07.1-Depot: `raise ValueError` balance changes on a refusal": "told",
+  "R11.1-Depot: `count > 24` > becomes >=": "told",
+  "R08.1-Depot: `raise PermissionError` balance changes on a refusal": "told",
+  "R16.1-Depot: send does not see what receive just did": "told",
+  ": remaining remembers an old answer": "told",
+  "R07.1-Depot: `type(count) not in (int,)` text is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` a record is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` a list is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` a record is accepted": "told",
+  ": send remembers an old answer": "told",
+  "R11.1-Depot: `type(count) not in (int,)` a fraction is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` a list is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` an empty list is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` a bool is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` a bool is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` a fraction is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` empty text is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` bytes is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` nothing is accepted": "told",
+  "R07.1-Depot: `type(count) not in (int,)` an empty list is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` empty text is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` bytes is accepted": "told",
+  "R11.1-Depot: `type(count) not in (int,)` nothing is accepted": "told",
+  ": receive remembers an old answer": "told"
+ },
+ "tried": {
+  "runs": 304,
+  "kinds_of_state": 8,
+  "aimed": 1
+ },
+ "wrong_versions": 103,
+ "verdict": "smallest"
+}

@@ -1,0 +1,197 @@
+{
+ "tests": [
+  {
+   "test": "fit(0,)",
+   "shows": 5,
+   "falsifiers": [
+    "R01.1-Fit: `width < 1` never applies",
+    "R01.1-Fit: `width < 1` the edge moves by - 1",
+    "R01.1-Fit: `raise ValueError` gives nothing instead of refusing",
+    "R01.1-Fit: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "fit(1,)",
+   "shows": 6,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` what is asked for is refused",
+    "R01.1-Fit: `width < 1` < becomes <=",
+    "R01.1-Fit: `width < 1` the edge moves by + 1"
+   ]
+  },
+  {
+   "test": "fit(159,)",
+   "shows": 6,
+   "falsifiers": [
+    "R01.1-Fit: `width < 1` always applies",
+    "R01.1-Fit: `width > 4096` > becomes <",
+    "R02.1-Fit: `min(width, 160)` the limit starts early"
+   ]
+  },
+  {
+   "test": "fit(160,)",
+   "shows": 6,
+   "falsifiers": [
+    "R01.1-Fit: `width < 1` < becomes >",
+    "R02.1-Fit: `min(width, 160)` 160 becomes 159"
+   ]
+  },
+  {
+   "test": "fit(200,)",
+   "shows": 10,
+   "falsifiers": [
+    "R01.1-Fit: `width > 4096` always applies",
+    "R02.1-Fit: `min(width, 160)` 160 becomes 161",
+    "R02.1-Fit: `min(width, 160)` no limit",
+    "R02.1-Fit: `min(width, 160)` refuses past the limit"
+   ]
+  },
+  {
+   "test": "fit(4096,)",
+   "shows": 11,
+   "falsifiers": [
+    "R01.1-Fit: `width > 4096` > becomes >=",
+    "R01.1-Fit: `width > 4096` the edge moves by - 1",
+    "R02.1-Fit: `min(width, 160)` 0 past the limit"
+   ]
+  },
+  {
+   "test": "fit(4097,)",
+   "shows": 5,
+   "falsifiers": [
+    "R01.1-Fit: `width > 4096` never applies",
+    "R01.1-Fit: `width > 4096` the edge moves by + 1",
+    "R01.1-Fit: `raise ValueError` gives nothing instead of refusing",
+    "R01.1-Fit: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "fit('',)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` empty text is accepted",
+    "R01.1-Fit: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "fit('1',)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` text is accepted",
+    "R01.1-Fit: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "fit(1.0,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "fit(1.5,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "fit(None,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "fit(True,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "fit([159],)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "fit([],)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "fit(b'5',)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "fit({'a': 159},)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Fit: `type(width) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "fit(4096,) then (0,) then (1,) then (4096,)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 18,
+ "endings": {
+  "R01.1-Fit: `width < 1` never applies": "told",
+  "R01.1-Fit: `width < 1` < becomes >": "told",
+  "R01.1-Fit: `width < 1` the edge moves by - 1": "told",
+  "R01.1-Fit: `raise ValueError` gives nothing instead of refusing": "told",
+  "R01.1-Fit: `raise ValueError` refuses as TypeError": "told",
+  "R01.1-Fit: `type(width) not in (int,)` what is asked for is refused": "told",
+  "R01.1-Fit: `width < 1` always applies": "told",
+  "R01.1-Fit: `width < 1` < becomes <=": "told",
+  "R01.1-Fit: `width < 1` the edge moves by + 1": "told",
+  "R01.1-Fit: `width > 4096` always applies": "told",
+  "R01.1-Fit: `width > 4096` > becomes <": "told",
+  "R01.1-Fit: `width > 4096` never applies": "told",
+  "R01.1-Fit: `width > 4096` the edge moves by + 1": "told",
+  "R02.1-Fit: `min(width, 160)` 0 past the limit": "told",
+  "R02.1-Fit: `min(width, 160)` refuses past the limit": "told",
+  "R02.1-Fit: `min(width, 160)` 160 becomes 159": "told",
+  "R02.1-Fit: `min(width, 160)` 160 becomes 161": "told",
+  "R02.1-Fit: `min(width, 160)` no limit": "told",
+  "R02.1-Fit: `min(width, 160)` the limit starts early": "told",
+  "R01.1-Fit: `width > 4096` > becomes >=": "told",
+  "R01.1-Fit: `width > 4096` the edge moves by - 1": "told",
+  "R01.1-Fit: `type(width) not in (int,)` text is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` a bool is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` a fraction is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` empty text is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` bytes is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` nothing is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` a list is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` an empty list is accepted": "told",
+  "R01.1-Fit: `type(width) not in (int,)` a record is accepted": "told"
+ },
+ "tried": {
+  "runs": 52,
+  "kinds_of_state": 0,
+  "aimed": 9
+ },
+ "wrong_versions": 35,
+ "verdict": "smallest"
+}

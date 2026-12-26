@@ -1,0 +1,366 @@
+{
+ "tests": [
+  {
+   "test": "net(0, 0)",
+   "shows": 17,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` what is asked for is refused",
+    "R05.1-Breaks: `duration < 0` < becomes <=",
+    "R05.1-Breaks: `duration < 0` the edge moves by + 1",
+    "R07.1-Breaks: `rest > duration` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "net(-1, 0)",
+   "shows": 2,
+   "falsifiers": [
+    "R05.1-Breaks: `raise ValueError` gives nothing instead of refusing",
+    "R05.1-Breaks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "net(0, 1)",
+   "shows": 5,
+   "falsifiers": [
+    "R07.1-Breaks: `rest > duration` never applies",
+    "R07.1-Breaks: `rest > duration` the edge moves by + 1",
+    "R07.1-Breaks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "net(4, 0)",
+   "shows": 19,
+   "falsifiers": [
+    "R05.1-Breaks: `duration < 0` always applies",
+    "R06.1-Breaks: `rest < 0` < becomes <=",
+    "R08.1-Breaks: `duration - rest` only rest is used",
+    "R08.1-Breaks: `duration - rest` duration is used for rest"
+   ]
+  },
+  {
+   "test": "net(4, -1)",
+   "shows": 5,
+   "falsifiers": [
+    "R06.1-Breaks: `rest < 0` never applies",
+    "R06.1-Breaks: `rest < 0` < becomes >",
+    "R06.1-Breaks: `rest < 0` the edge moves by - 1",
+    "R06.1-Breaks: `raise ValueError` gives nothing instead of refusing",
+    "R06.1-Breaks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "net(3, 3)",
+   "shows": 19,
+   "falsifiers": [
+    "R05.1-Breaks: `duration < 0` < becomes >",
+    "R06.1-Breaks: `rest > 1439` always applies",
+    "R07.1-Breaks: `rest > duration` > becomes >=",
+    "R08.1-Breaks: `duration - rest` the result - 1"
+   ]
+  },
+  {
+   "test": "net(3, 4)",
+   "shows": 5,
+   "falsifiers": [
+    "R07.1-Breaks: `rest > duration` > becomes <",
+    "R07.1-Breaks: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "net(60, 10)",
+   "shows": 21,
+   "falsifiers": [
+    "R05.1-Breaks: `duration > 1439` always applies",
+    "R06.1-Breaks: `rest > 1439` > becomes <",
+    "R08.1-Breaks: `duration - rest` - becomes +",
+    "R08.1-Breaks: `duration - rest` the result + 1"
+   ]
+  },
+  {
+   "test": "net(60, 11)",
+   "shows": 21,
+   "falsifiers": [
+    "R05.1-Breaks: `duration > 1439` > becomes <",
+    "R07.1-Breaks: `rest > duration` always applies",
+    "R08.1-Breaks: `duration - rest` the two sides swapped"
+   ]
+  },
+  {
+   "test": "net(70, 20)",
+   "shows": 21,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` what is asked for is refused",
+    "R08.1-Breaks: `duration - rest` only duration is used",
+    "R08.1-Breaks: `duration - rest` rest is used twice"
+   ]
+  },
+  {
+   "test": "net(1438, 0)",
+   "shows": 20,
+   "falsifiers": [
+    "R06.1-Breaks: `rest < 0` always applies",
+    "R06.1-Breaks: `rest < 0` the edge moves by + 1",
+    "R08.1-Breaks: `duration - rest` rest is used for duration",
+    "R08.1-Breaks: `duration - rest` starts again at 720"
+   ]
+  },
+  {
+   "test": "net(0, 1440)",
+   "shows": 2,
+   "falsifiers": [
+    "R06.1-Breaks: `raise ValueError` gives nothing instead of refusing",
+    "R06.1-Breaks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "net(1440, 0)",
+   "shows": 5,
+   "falsifiers": [
+    "R05.1-Breaks: `duration > 1439` never applies",
+    "R05.1-Breaks: `duration > 1439` the edge moves by + 1",
+    "R05.1-Breaks: `raise ValueError` gives nothing instead of refusing",
+    "R05.1-Breaks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "net(1439, 1439)",
+   "shows": 21,
+   "falsifiers": [
+    "R05.1-Breaks: `duration > 1439` > becomes >=",
+    "R05.1-Breaks: `duration > 1439` the edge moves by - 1",
+    "R06.1-Breaks: `rest > 1439` > becomes >=",
+    "R06.1-Breaks: `rest > 1439` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "net('', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` empty text is accepted",
+    "R05.1-Breaks: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "net('1', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` text is accepted",
+    "R05.1-Breaks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "net(0, '')",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` empty text is accepted",
+    "R06.1-Breaks: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "net(0, '1')",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` text is accepted",
+    "R06.1-Breaks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "net(0, None)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "net(0, [1438])",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "net(0, [])",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "net(0, b'5')",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "net(0, {'a': 1438})",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "net(1.0, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "net(1.5, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "net(False, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "net(None, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "net([1438], 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "net([], 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "net(b'5', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "net({'a': 1438}, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Breaks: `type(duration) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "net(4, True)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Breaks: `type(rest) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "net(1438, 0) then (-1, 0) then (0, 0) then (1438, 0)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [
+  "R05.1-Breaks: `duration < 0` never applies",
+  "R05.1-Breaks: `duration < 0` the edge moves by - 1",
+  "R06.1-Breaks: `type(rest) not in (int,)` a whole number as a fraction is accepted",
+  "R06.1-Breaks: `type(rest) not in (int,)` a fraction is accepted",
+  "R06.1-Breaks: `rest > 1439` never applies",
+  "R06.1-Breaks: `rest > 1439` the edge moves by + 1"
+ ],
+ "at_least": 33,
+ "endings": {
+  "R05.1-Breaks: `raise ValueError` gives nothing instead of refusing": "told",
+  "R05.1-Breaks: `raise ValueError` refuses as TypeError": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` what is asked for is refused": "told",
+  "R06.1-Breaks: `rest < 0` always applies": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` what is asked for is refused": "told",
+  "R06.1-Breaks: `rest < 0` < becomes <=": "told",
+  "R05.1-Breaks: `duration < 0` always applies": "told",
+  "R05.1-Breaks: `duration < 0` < becomes <=": "told",
+  "R06.1-Breaks: `rest < 0` the edge moves by + 1": "told",
+  "R06.1-Breaks: `rest > 1439` always applies": "told",
+  "R05.1-Breaks: `duration < 0` the edge moves by + 1": "told",
+  "R06.1-Breaks: `rest > 1439` > becomes <": "told",
+  "R05.1-Breaks: `duration > 1439` always applies": "told",
+  "R08.1-Breaks: `duration - rest` the result - 1": "told",
+  "R05.1-Breaks: `duration > 1439` > becomes <": "told",
+  "R08.1-Breaks: `duration - rest` the result + 1": "told",
+  "R07.1-Breaks: `rest > duration` always applies": "told",
+  "R07.1-Breaks: `rest > duration` > becomes >=": "told",
+  "R07.1-Breaks: `rest > duration` the edge moves by - 1": "told",
+  "R05.1-Breaks: `duration > 1439` never applies": "told",
+  "R05.1-Breaks: `duration > 1439` the edge moves by + 1": "told",
+  "R06.1-Breaks: `rest < 0` never applies": "told",
+  "R06.1-Breaks: `rest < 0` < becomes >": "told",
+  "R06.1-Breaks: `rest < 0` the edge moves by - 1": "told",
+  "R06.1-Breaks: `raise ValueError` gives nothing instead of refusing": "told",
+  "R06.1-Breaks: `raise ValueError` refuses as TypeError": "told",
+  "R08.1-Breaks: `duration - rest` only rest is used": "told",
+  "R08.1-Breaks: `duration - rest` the two sides swapped": "told",
+  "R08.1-Breaks: `duration - rest` rest is used for duration": "told",
+  "R08.1-Breaks: `duration - rest` duration is used for rest": "told",
+  "R05.1-Breaks: `duration < 0` < becomes >": "told",
+  "R07.1-Breaks: `rest > duration` > becomes <": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` a bool is accepted": "told",
+  "R07.1-Breaks: `raise ValueError` gives nothing instead of refusing": "told",
+  "R07.1-Breaks: `raise ValueError` refuses as TypeError": "told",
+  "R07.1-Breaks: `rest > duration` never applies": "told",
+  "R07.1-Breaks: `rest > duration` the edge moves by + 1": "told",
+  "R08.1-Breaks: `duration - rest` only duration is used": "told",
+  "R08.1-Breaks: `duration - rest` - becomes +": "told",
+  "R08.1-Breaks: `duration - rest` rest is used twice": "told",
+  "R08.1-Breaks: `duration - rest` starts again at 720": "told",
+  "R05.1-Breaks: `duration > 1439` > becomes >=": "told",
+  "R05.1-Breaks: `duration > 1439` the edge moves by - 1": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` empty text is accepted": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` a record is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` a list is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` an empty list is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` text is accepted": "told",
+  "R06.1-Breaks: `rest > 1439` > becomes >=": "told",
+  "R06.1-Breaks: `rest > 1439` the edge moves by - 1": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` a bool is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` a fraction is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` empty text is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` bytes is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` nothing is accepted": "told",
+  "R05.1-Breaks: `type(duration) not in (int,)` a record is accepted": "told",
+  "R05.1-Breaks: `duration < 0` never applies": "same",
+  "R05.1-Breaks: `duration < 0` the edge moves by - 1": "same",
+  "R06.1-Breaks: `type(rest) not in (int,)` a whole number as a fraction is accepted": "same",
+  "R06.1-Breaks: `type(rest) not in (int,)` a fraction is accepted": "same",
+  "R06.1-Breaks: `type(rest) not in (int,)` text is accepted": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` bytes is accepted": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` nothing is accepted": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` a list is accepted": "told",
+  "R06.1-Breaks: `type(rest) not in (int,)` an empty list is accepted": "told",
+  "R06.1-Breaks: `rest > 1439` never applies": "same",
+  "R06.1-Breaks: `rest > 1439` the edge moves by + 1": "same"
+ },
+ "tried": {
+  "runs": 108,
+  "kinds_of_state": 0,
+  "aimed": 18
+ },
+ "wrong_versions": 72,
+ "verdict": "smallest"
+}

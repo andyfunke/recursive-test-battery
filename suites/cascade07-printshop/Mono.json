@@ -1,0 +1,216 @@
+{
+ "tests": [
+  {
+   "test": "mono(0,)",
+   "shows": 12,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` what is asked for is refused",
+    "R01.1-Mono: `pages < 0` < becomes <=",
+    "R01.1-Mono: `pages < 0` the edge moves by + 1",
+    "R02.1-Mono: `8 * -(-pages // 2)` one more than rounded down",
+    "R02.1-Mono: `8 * -(-pages // 2)` the result - 1"
+   ]
+  },
+  {
+   "test": "mono(-1,)",
+   "shows": 5,
+   "falsifiers": [
+    "R01.1-Mono: `pages < 0` never applies",
+    "R01.1-Mono: `pages < 0` the edge moves by - 1",
+    "R01.1-Mono: `raise ValueError` gives nothing instead of refusing",
+    "R01.1-Mono: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "mono(2,)",
+   "shows": 15,
+   "falsifiers": [
+    "R01.1-Mono: `pages < 0` always applies",
+    "R01.1-Mono: `pages > 200` > becomes <",
+    "R02.1-Mono: `8 * -(-pages // 2)` * becomes +",
+    "R02.1-Mono: `8 * -(-pages // 2)` not divided",
+    "R02.1-Mono: `8 * -(-pages // 2)` the result + 1"
+   ]
+  },
+  {
+   "test": "mono(3,)",
+   "shows": 17,
+   "falsifiers": [
+    "R01.1-Mono: `pages < 0` < becomes >",
+    "R02.1-Mono: `8 * -(-pages // 2)` only 8 is used",
+    "R02.1-Mono: `8 * -(-pages // 2)` 8 becomes 7",
+    "R02.1-Mono: `8 * -(-pages // 2)` rounded down"
+   ]
+  },
+  {
+   "test": "mono(4,)",
+   "shows": 16,
+   "falsifiers": [
+    "R01.1-Mono: `pages > 200` always applies",
+    "R02.1-Mono: `8 * -(-pages // 2)` only -(-pages // 2) is used",
+    "R02.1-Mono: `8 * -(-pages // 2)` 8 becomes 9",
+    "R02.1-Mono: `8 * -(-pages // 2)` 2 becomes 1"
+   ]
+  },
+  {
+   "test": "mono(200,)",
+   "shows": 19,
+   "falsifiers": [
+    "R01.1-Mono: `pages > 200` > becomes >=",
+    "R01.1-Mono: `pages > 200` the edge moves by - 1",
+    "R02.1-Mono: `8 * -(-pages // 2)` not rounded",
+    "R02.1-Mono: `8 * -(-pages // 2)` 2 becomes 3",
+    "R02.1-Mono: `8 * -(-pages // 2)` starts again at 400"
+   ]
+  },
+  {
+   "test": "mono(201,)",
+   "shows": 5,
+   "falsifiers": [
+    "R01.1-Mono: `pages > 200` never applies",
+    "R01.1-Mono: `pages > 200` the edge moves by + 1",
+    "R01.1-Mono: `raise ValueError` gives nothing instead of refusing",
+    "R01.1-Mono: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "mono('',)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` empty text is accepted",
+    "R01.1-Mono: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "mono('1',)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` text is accepted",
+    "R01.1-Mono: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "mono(1.0,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "mono(1.5,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "mono(False,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "mono(None,)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "mono([100],)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "mono([],)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "mono(b'5',)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "mono({'a': 100},)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Mono: `type(pages) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "mono(200,) then (-1,) then (0,) then (200,)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [
+  "R02.1-Mono: `8 * -(-pages // 2)` rounded to the nearest"
+ ],
+ "at_least": 18,
+ "endings": {
+  "R01.1-Mono: `pages < 0` never applies": "told",
+  "R01.1-Mono: `pages < 0` < becomes >": "told",
+  "R01.1-Mono: `pages < 0` the edge moves by - 1": "told",
+  "R01.1-Mono: `raise ValueError` gives nothing instead of refusing": "told",
+  "R01.1-Mono: `raise ValueError` refuses as TypeError": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` not rounded": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` one more than rounded down": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` the result - 1": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` what is asked for is refused": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` the result + 1": "told",
+  "R01.1-Mono: `pages < 0` always applies": "told",
+  "R01.1-Mono: `pages < 0` < becomes <=": "told",
+  "R01.1-Mono: `pages < 0` the edge moves by + 1": "told",
+  "R01.1-Mono: `pages > 200` always applies": "told",
+  "R01.1-Mono: `pages > 200` > becomes <": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` only 8 is used": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` * becomes +": "told",
+  "R01.1-Mono: `pages > 200` never applies": "told",
+  "R01.1-Mono: `pages > 200` the edge moves by + 1": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` 8 becomes 7": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` 8 becomes 9": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` rounded down": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` not divided": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` 2 becomes 1": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` 2 becomes 3": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` only -(-pages // 2) is used": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` starts again at 400": "told",
+  "R01.1-Mono: `pages > 200` > becomes >=": "told",
+  "R01.1-Mono: `pages > 200` the edge moves by - 1": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` text is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` a bool is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` a fraction is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` empty text is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` bytes is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` nothing is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` a list is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` an empty list is accepted": "told",
+  "R01.1-Mono: `type(pages) not in (int,)` a record is accepted": "told",
+  "R02.1-Mono: `8 * -(-pages // 2)` rounded to the nearest": "same"
+ },
+ "tried": {
+  "runs": 61,
+  "kinds_of_state": 0,
+  "aimed": 9
+ },
+ "wrong_versions": 44,
+ "verdict": "smallest"
+}

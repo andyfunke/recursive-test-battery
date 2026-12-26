@@ -1,0 +1,207 @@
+{
+ "tests": [
+  {
+   "test": "postage(0,)",
+   "shows": 5,
+   "falsifiers": [
+    "R06.1-Postage: `kg < 1` never applies",
+    "R06.1-Postage: `kg < 1` the edge moves by - 1",
+    "R06.1-Postage: `raise ValueError` gives nothing instead of refusing",
+    "R06.1-Postage: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "postage(1,)",
+   "shows": 18,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` what is asked for is refused",
+    "R06.1-Postage: `kg < 1` < becomes <=",
+    "R06.1-Postage: `kg < 1` the edge moves by + 1",
+    "R07.1-Postage: `300 + 75 * kg` 75 * kg is used twice",
+    "R07.1-Postage: `300 + 75 * kg` only kg is used",
+    "R07.1-Postage: `300 + 75 * kg` the result - 1"
+   ]
+  },
+  {
+   "test": "postage(2,)",
+   "shows": 18,
+   "falsifiers": [
+    "R06.1-Postage: `kg < 1` always applies",
+    "R06.1-Postage: `kg > 20` > becomes <",
+    "R07.1-Postage: `300 + 75 * kg` only 75 * kg is used",
+    "R07.1-Postage: `300 + 75 * kg` 300 becomes 299",
+    "R07.1-Postage: `300 + 75 * kg` * becomes +",
+    "R07.1-Postage: `300 + 75 * kg` the result + 1"
+   ]
+  },
+  {
+   "test": "postage(3,)",
+   "shows": 18,
+   "falsifiers": [
+    "R06.1-Postage: `kg < 1` < becomes >",
+    "R07.1-Postage: `300 + 75 * kg` only 300 is used",
+    "R07.1-Postage: `300 + 75 * kg` + becomes -",
+    "R07.1-Postage: `300 + 75 * kg` 300 becomes 301",
+    "R07.1-Postage: `300 + 75 * kg` 75 becomes 74"
+   ]
+  },
+  {
+   "test": "postage(20,)",
+   "shows": 20,
+   "falsifiers": [
+    "R06.1-Postage: `kg > 20` always applies",
+    "R06.1-Postage: `kg > 20` > becomes >=",
+    "R06.1-Postage: `kg > 20` the edge moves by - 1",
+    "R07.1-Postage: `300 + 75 * kg` only 75 is used",
+    "R07.1-Postage: `300 + 75 * kg` 75 becomes 76",
+    "R07.1-Postage: `300 + 75 * kg` starts again at 900"
+   ]
+  },
+  {
+   "test": "postage(21,)",
+   "shows": 5,
+   "falsifiers": [
+    "R06.1-Postage: `kg > 20` never applies",
+    "R06.1-Postage: `kg > 20` the edge moves by + 1",
+    "R06.1-Postage: `raise ValueError` gives nothing instead of refusing",
+    "R06.1-Postage: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "postage('',)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` empty text is accepted",
+    "R06.1-Postage: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "postage('1',)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` text is accepted",
+    "R06.1-Postage: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "postage(1.0,)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "postage(1.5,)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "postage(None,)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "postage(True,)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "postage([10],)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "postage([],)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "postage(b'5',)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "postage({'a': 10},)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Postage: `type(kg) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "postage(20,) then (0,) then (1,) then (20,)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 17,
+ "endings": {
+  "R06.1-Postage: `kg < 1` never applies": "told",
+  "R06.1-Postage: `kg < 1` < becomes >": "told",
+  "R06.1-Postage: `kg < 1` the edge moves by - 1": "told",
+  "R06.1-Postage: `raise ValueError` gives nothing instead of refusing": "told",
+  "R06.1-Postage: `raise ValueError` refuses as TypeError": "told",
+  "R07.1-Postage: `300 + 75 * kg` 75 * kg is used twice": "told",
+  "R07.1-Postage: `300 + 75 * kg` 300 becomes 299": "told",
+  "R07.1-Postage: `300 + 75 * kg` 300 becomes 301": "told",
+  "R07.1-Postage: `300 + 75 * kg` only kg is used": "told",
+  "R07.1-Postage: `300 + 75 * kg` * becomes +": "told",
+  "R07.1-Postage: `300 + 75 * kg` 75 becomes 74": "told",
+  "R07.1-Postage: `300 + 75 * kg` 75 becomes 76": "told",
+  "R07.1-Postage: `300 + 75 * kg` the result - 1": "told",
+  "R07.1-Postage: `300 + 75 * kg` the result + 1": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` what is asked for is refused": "told",
+  "R06.1-Postage: `kg < 1` always applies": "told",
+  "R06.1-Postage: `kg < 1` < becomes <=": "told",
+  "R06.1-Postage: `kg < 1` the edge moves by + 1": "told",
+  "R06.1-Postage: `kg > 20` always applies": "told",
+  "R06.1-Postage: `kg > 20` > becomes <": "told",
+  "R07.1-Postage: `300 + 75 * kg` only 300 is used": "told",
+  "R07.1-Postage: `300 + 75 * kg` only 75 * kg is used": "told",
+  "R07.1-Postage: `300 + 75 * kg` + becomes -": "told",
+  "R06.1-Postage: `kg > 20` never applies": "told",
+  "R06.1-Postage: `kg > 20` the edge moves by + 1": "told",
+  "R07.1-Postage: `300 + 75 * kg` only 75 is used": "told",
+  "R07.1-Postage: `300 + 75 * kg` starts again at 900": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` empty text is accepted": "told",
+  "R06.1-Postage: `kg > 20` > becomes >=": "told",
+  "R06.1-Postage: `kg > 20` the edge moves by - 1": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` a fraction is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` a bool is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` text is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` bytes is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` nothing is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` a list is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` an empty list is accepted": "told",
+  "R06.1-Postage: `type(kg) not in (int,)` a record is accepted": "told"
+ },
+ "tried": {
+  "runs": 60,
+  "kinds_of_state": 0,
+  "aimed": 8
+ },
+ "wrong_versions": 43,
+ "verdict": "smallest"
+}

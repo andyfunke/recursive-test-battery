@@ -1,0 +1,205 @@
+{
+ "tests": [
+  {
+   "test": "quarters(0,)",
+   "shows": 10,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` what is asked for is refused",
+    "R09.1-Blocks: `worked < 0` < becomes <=",
+    "R09.1-Blocks: `worked < 0` the edge moves by + 1",
+    "R10.1-Blocks: `-(-worked // 15)` the result - 1"
+   ]
+  },
+  {
+   "test": "quarters(-1,)",
+   "shows": 5,
+   "falsifiers": [
+    "R09.1-Blocks: `worked < 0` never applies",
+    "R09.1-Blocks: `worked < 0` the edge moves by - 1",
+    "R09.1-Blocks: `raise ValueError` gives nothing instead of refusing",
+    "R09.1-Blocks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "quarters(15,)",
+   "shows": 11,
+   "falsifiers": [
+    "R09.1-Blocks: `worked < 0` always applies",
+    "R09.1-Blocks: `worked > 1439` > becomes <",
+    "R10.1-Blocks: `-(-worked // 15)` one more than rounded down",
+    "R10.1-Blocks: `-(-worked // 15)` the result + 1"
+   ]
+  },
+  {
+   "test": "quarters(16,)",
+   "shows": 12,
+   "falsifiers": [
+    "R09.1-Blocks: `worked < 0` < becomes >",
+    "R10.1-Blocks: `-(-worked // 15)` rounded down",
+    "R10.1-Blocks: `-(-worked // 15)` rounded to the nearest",
+    "R10.1-Blocks: `-(-worked // 15)` 15 becomes 16"
+   ]
+  },
+  {
+   "test": "quarters(30,)",
+   "shows": 11,
+   "falsifiers": [
+    "R09.1-Blocks: `worked > 1439` always applies",
+    "R10.1-Blocks: `-(-worked // 15)` not rounded",
+    "R10.1-Blocks: `-(-worked // 15)` not divided"
+   ]
+  },
+  {
+   "test": "quarters(1439,)",
+   "shows": 14,
+   "falsifiers": [
+    "R09.1-Blocks: `worked > 1439` > becomes >=",
+    "R09.1-Blocks: `worked > 1439` the edge moves by - 1",
+    "R10.1-Blocks: `-(-worked // 15)` 15 becomes 14",
+    "R10.1-Blocks: `-(-worked // 15)` starts again at 48"
+   ]
+  },
+  {
+   "test": "quarters(1440,)",
+   "shows": 5,
+   "falsifiers": [
+    "R09.1-Blocks: `worked > 1439` never applies",
+    "R09.1-Blocks: `worked > 1439` the edge moves by + 1",
+    "R09.1-Blocks: `raise ValueError` gives nothing instead of refusing",
+    "R09.1-Blocks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "quarters('',)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` empty text is accepted",
+    "R09.1-Blocks: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "quarters('1',)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` text is accepted",
+    "R09.1-Blocks: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "quarters(1.0,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "quarters(1.5,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "quarters(False,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "quarters(None,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "quarters([1438],)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "quarters([],)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "quarters(b'5',)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "quarters({'a': 1438},)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Blocks: `type(worked) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "quarters(1439,) then (-1,) then (0,) then (1439,)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 18,
+ "endings": {
+  "R09.1-Blocks: `worked < 0` never applies": "told",
+  "R09.1-Blocks: `worked < 0` < becomes >": "told",
+  "R09.1-Blocks: `worked < 0` the edge moves by - 1": "told",
+  "R09.1-Blocks: `raise ValueError` gives nothing instead of refusing": "told",
+  "R09.1-Blocks: `raise ValueError` refuses as TypeError": "told",
+  "R10.1-Blocks: `-(-worked // 15)` one more than rounded down": "told",
+  "R10.1-Blocks: `-(-worked // 15)` the result - 1": "told",
+  "R10.1-Blocks: `-(-worked // 15)` the result + 1": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` what is asked for is refused": "told",
+  "R09.1-Blocks: `worked < 0` always applies": "told",
+  "R09.1-Blocks: `worked < 0` < becomes <=": "told",
+  "R09.1-Blocks: `worked < 0` the edge moves by + 1": "told",
+  "R09.1-Blocks: `worked > 1439` always applies": "told",
+  "R09.1-Blocks: `worked > 1439` > becomes <": "told",
+  "R10.1-Blocks: `-(-worked // 15)` not rounded": "told",
+  "R09.1-Blocks: `worked > 1439` never applies": "told",
+  "R09.1-Blocks: `worked > 1439` the edge moves by + 1": "told",
+  "R10.1-Blocks: `-(-worked // 15)` not divided": "told",
+  "R10.1-Blocks: `-(-worked // 15)` 15 becomes 16": "told",
+  "R10.1-Blocks: `-(-worked // 15)` rounded down": "told",
+  "R10.1-Blocks: `-(-worked // 15)` rounded to the nearest": "told",
+  "R10.1-Blocks: `-(-worked // 15)` 15 becomes 14": "told",
+  "R09.1-Blocks: `worked > 1439` > becomes >=": "told",
+  "R09.1-Blocks: `worked > 1439` the edge moves by - 1": "told",
+  "R10.1-Blocks: `-(-worked // 15)` starts again at 48": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` text is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` a bool is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` a fraction is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` empty text is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` bytes is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` nothing is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` a list is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` an empty list is accepted": "told",
+  "R09.1-Blocks: `type(worked) not in (int,)` a record is accepted": "told"
+ },
+ "tried": {
+  "runs": 56,
+  "kinds_of_state": 0,
+  "aimed": 8
+ },
+ "wrong_versions": 39,
+ "verdict": "smallest"
+}

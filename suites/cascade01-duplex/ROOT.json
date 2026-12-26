@@ -1,0 +1,56 @@
+{
+ "tests": [
+  {
+   "test": "ink(sheets)(2,)",
+   "shows": 4,
+   "falsifiers": [
+    "R05.1-ROOT: one more is handed on",
+    "R05.1-ROOT: sheets is skipped"
+   ]
+  },
+  {
+   "test": "ink(sheets)(3,)",
+   "shows": 4,
+   "falsifiers": [
+    "R05.1-ROOT: one less is handed on",
+    "R04.1-Ink: `units * 7` only units is used once R02.1-Sheets acted",
+    "R04.1-Ink: `units * 7` only 7 is used once R02.1-Sheets acted",
+    "R04.1-Ink: `units * 7` * becomes + once R02.1-Sheets acted"
+   ]
+  },
+  {
+   "test": "ink(sheets)(4,)",
+   "shows": 4,
+   "falsifiers": [
+    "R05.1-ROOT: ink is skipped"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 1,
+ "never_together": [
+  "R01.1-Sheets + R02.1-Sheets",
+  "R01.1-Sheets + R03.1-Ink",
+  "R03.1-Ink + R04.1-Ink",
+  "R01.1-Sheets + R02.1-Sheets + R03.1-Ink",
+  "R01.1-Sheets + R02.1-Sheets + R04.1-Ink",
+  "R01.1-Sheets + R03.1-Ink + R04.1-Ink",
+  "R02.1-Sheets + R03.1-Ink + R04.1-Ink"
+ ],
+ "never_shown": [],
+ "at_least": 3,
+ "endings": {
+  "R05.1-ROOT: one more is handed on": "told",
+  "R05.1-ROOT: one less is handed on": "told",
+  "R05.1-ROOT: ink is skipped": "told",
+  "R05.1-ROOT: sheets is skipped": "told"
+ },
+ "tried": {
+  "runs": 3,
+  "kinds_of_state": 0,
+  "aimed": 0
+ },
+ "wrong_versions": 7,
+ "verdict": "smallest"
+}

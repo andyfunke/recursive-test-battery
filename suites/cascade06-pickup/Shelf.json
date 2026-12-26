@@ -1,0 +1,557 @@
+{
+ "tests": [
+  {
+   "test": "available()",
+   "shows": 5,
+   "falsifiers": [
+    "R03.1-Shelf: `48` left out"
+   ]
+  },
+  {
+   "test": "release('')",
+   "shows": 4,
+   "falsifiers": [
+    "R08.1-Shelf: `type(qty) not in (int,)` empty text is accepted",
+    "R08.1-Shelf: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "release(0)",
+   "shows": 5,
+   "falsifiers": [
+    "R08.1-Shelf: `qty < 1` never applies",
+    "R08.1-Shelf: `qty < 1` < becomes >",
+    "R08.1-Shelf: `qty < 1` the edge moves by - 1",
+    "R08.1-Shelf: `raise ValueError` gives nothing instead of refusing",
+    "R08.1-Shelf: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "release(1)",
+   "shows": 14,
+   "falsifiers": [
+    "R03.1-Shelf: `48` becomes 47",
+    "R08.1-Shelf: `qty < 1` < becomes <=",
+    "R09.1-Shelf: `stock+qty > 48` the edge moves by + 1"
+   ]
+  },
+  {
+   "test": "release(49)",
+   "shows": 6,
+   "falsifiers": [
+    "R08.1-Shelf: `qty > 48` never applies",
+    "R08.1-Shelf: `qty > 48` > becomes <",
+    "R08.1-Shelf: `raise ValueError` gives nothing instead of refusing",
+    "R08.1-Shelf: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "release(None)",
+   "shows": 4,
+   "falsifiers": [
+    "R08.1-Shelf: `type(qty) not in (int,)` nothing is accepted",
+    "R08.1-Shelf: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "release(b'5')",
+   "shows": 4,
+   "falsifiers": [
+    "R08.1-Shelf: `type(qty) not in (int,)` bytes is accepted",
+    "R09.1-Shelf: is asked first"
+   ]
+  },
+  {
+   "test": "reserve('')",
+   "shows": 4,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` empty text is accepted",
+    "R04.1-Shelf: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "reserve(0)",
+   "shows": 5,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` never applies",
+    "R04.1-Shelf: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "reserve(1)",
+   "shows": 21,
+   "falsifiers": [
+    "R03.1-Shelf: `48` becomes 49"
+   ]
+  },
+  {
+   "test": "reserve(4)",
+   "shows": 20,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` what is asked for is refused"
+   ]
+  },
+  {
+   "test": "reserve(49)",
+   "shows": 6,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` never applies",
+    "R04.1-Shelf: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "reserve(5)",
+   "shows": 20,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` always applies"
+   ]
+  },
+  {
+   "test": "reserve(None)",
+   "shows": 4,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` nothing is accepted",
+    "R04.1-Shelf: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "reserve(True)",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "reserve([])",
+   "shows": 4,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` an empty list is accepted",
+    "R05.1-Shelf: is asked first"
+   ]
+  },
+  {
+   "test": "reserve(b'5')",
+   "shows": 4,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "available(), then available()",
+   "shows": 5,
+   "falsifiers": [
+    "R12.1-Shelf: `stock` the result - 1"
+   ]
+  },
+  {
+   "test": "reserve(1), then available()",
+   "shows": 23,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` < becomes <="
+   ]
+  },
+  {
+   "test": "reserve(1), then release(1)",
+   "shows": 40,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` the edge moves by + 1",
+    "R08.1-Shelf: `qty < 1` the edge moves by + 1",
+    "R10.1-Shelf: `stock = stock + qty` the result + 1"
+   ]
+  },
+  {
+   "test": "reserve(1), then release(2)",
+   "shows": 32,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` always applies",
+    "R08.1-Shelf: `qty > 48` always applies",
+    "R09.1-Shelf: `raise OverflowError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "reserve(1), then reserve(4)",
+   "shows": 22,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` < becomes >"
+   ]
+  },
+  {
+   "test": "reserve(11), then available()",
+   "shows": 22,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` > becomes <"
+   ]
+  },
+  {
+   "test": "reserve(12), then available()",
+   "shows": 22,
+   "falsifiers": [
+    "R05.1-Shelf: `qty > stock` always applies"
+   ]
+  },
+  {
+   "test": "reserve(2), then available()",
+   "shows": 22,
+   "falsifiers": [
+    "R05.1-Shelf: `qty > stock` > becomes <"
+   ]
+  },
+  {
+   "test": "reserve(2), then release(1)",
+   "shows": 38,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` stock is left as it was",
+    "R09.1-Shelf: `stock+qty > 48` always applies",
+    "R11.1-Shelf: `stock` the result - 1"
+   ]
+  },
+  {
+   "test": "reserve(42), then reserve(6)",
+   "shows": 22,
+   "falsifiers": [
+    "R05.1-Shelf: `qty > stock` > becomes >=",
+    "R05.1-Shelf: `qty > stock` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "reserve(42), then reserve(7)",
+   "shows": 25,
+   "falsifiers": [
+    "R05.1-Shelf: `qty > stock` never applies",
+    "R05.1-Shelf: `qty > stock` the edge moves by + 1",
+    "R05.1-Shelf: `raise PermissionError` refuses as ValueError"
+   ]
+  },
+  {
+   "test": "reserve(48), then reserve(1)",
+   "shows": 30,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` > becomes >=",
+    "R05.1-Shelf: `raise PermissionError` gives nothing instead of refusing",
+    "R05.1-Shelf: `raise PermissionError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "reserve(5), then release(3)",
+   "shows": 37,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` only stock is used",
+    "R09.1-Shelf: `stock+qty > 48` > becomes <",
+    "R11.1-Shelf: `stock` the result + 1"
+   ]
+  },
+  {
+   "test": "reserve(5), then release(4)",
+   "shows": 37,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` only qty is used",
+    "R10.1-Shelf: `stock = stock + qty` stock is left as it was",
+    "R13.1-Shelf: release does not see what reserve just did"
+   ]
+  },
+  {
+   "test": "release(1), then reserve(49), then reserve(1.0)",
+   "shows": 23,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` a whole number as a fraction is accepted",
+    "R04.1-Shelf: `raise ValueError` refuses as TypeError",
+    "R09.1-Shelf: `raise OverflowError` refuses as ValueError"
+   ]
+  },
+  {
+   "test": "release(2), then reserve(4), then available()",
+   "shows": 34,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` - becomes +",
+    "R09.1-Shelf: `stock+qty > 48` never applies",
+    "R09.1-Shelf: `raise OverflowError` stock changes on a refusal",
+    "R09.1-Shelf: `raise OverflowError` stock changes on a refusal"
+   ]
+  },
+  {
+   "test": "release(True), then available(), then reserve(2)",
+   "shows": 28,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` the two sides swapped",
+    "R08.1-Shelf: `type(qty) not in (int,)` a bool is accepted",
+    "R08.1-Shelf: `raise ValueError` stock changes on a refusal"
+   ]
+  },
+  {
+   "test": "reserve(1), then release(1), then release(1)",
+   "shows": 47,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` qty is used twice",
+    "R09.1-Shelf: `stock+qty > 48` > becomes >=",
+    "R09.1-Shelf: `raise OverflowError` refuses as TypeError",
+    ": release remembers an old answer"
+   ]
+  },
+  {
+   "test": "reserve(2), then release(2), then available()",
+   "shows": 40,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` the result - 1",
+    "R09.1-Shelf: `stock+qty > 48` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "reserve(3), then release(1), then available()",
+   "shows": 40,
+   "falsifiers": [
+    "R06.1-Shelf: `stock = stock - qty` the result + 1",
+    "R10.1-Shelf: `stock = stock + qty` only stock is used"
+   ]
+  },
+  {
+   "test": "reserve(4), then release(2), then available()",
+   "shows": 39,
+   "falsifiers": [
+    "R07.1-Shelf: `stock` the result - 1",
+    "R10.1-Shelf: `stock = stock + qty` only qty is used"
+   ]
+  },
+  {
+   "test": "reserve(5), then release(2), then available()",
+   "shows": 39,
+   "falsifiers": [
+    "R07.1-Shelf: `stock` the result + 1",
+    "R10.1-Shelf: `stock = stock + qty` + becomes -"
+   ]
+  },
+  {
+   "test": "reserve(5), then release(3), then available()",
+   "shows": 39,
+   "falsifiers": [
+    "R08.1-Shelf: `type(qty) not in (int,)` what is asked for is refused",
+    "R10.1-Shelf: `stock = stock + qty` qty is used twice"
+   ]
+  },
+  {
+   "test": "reserve(6), then release(4), then available()",
+   "shows": 39,
+   "falsifiers": [
+    "R08.1-Shelf: `qty < 1` always applies",
+    "R10.1-Shelf: `stock = stock + qty` the result - 1"
+   ]
+  },
+  {
+   "test": "reserve(6), then reserve(6), then available()",
+   "shows": 23,
+   "falsifiers": [
+    "R12.1-Shelf: `stock` the result + 1",
+    ": reserve remembers an old answer"
+   ]
+  },
+  {
+   "test": "reserve([48]), then reserve(5), then available()",
+   "shows": 28,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` a list is accepted",
+    "R04.1-Shelf: `raise ValueError` stock changes on a refusal"
+   ]
+  },
+  {
+   "test": "reserve(64), then release(46), then release([]), then reserve(51), then reserve(55)",
+   "shows": 21,
+   "falsifiers": [
+    "R04.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R08.1-Shelf: `type(qty) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "reserve({'a': 24}), then release(47), then reserve(2), then release({'a': 48}), then reserve(49)",
+   "shows": 46,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` a record is accepted",
+    "R04.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R08.1-Shelf: `type(qty) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "reserve(-1), then reserve(11), then release(2), then reserve(48), then reserve(48), then reserve(14)",
+   "shows": 51,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` the edge moves by - 1",
+    "R04.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R13.1-Shelf: reserve does not see what release just did"
+   ]
+  },
+  {
+   "test": "reserve(35), then reserve(2.5), then reserve(48), then release(0), then available(), then release(48)",
+   "shows": 52,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` a fraction is accepted",
+    "R05.1-Shelf: `raise PermissionError` stock changes on a refusal",
+    "R08.1-Shelf: `qty > 48` > becomes >=",
+    "R08.1-Shelf: `qty > 48` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "available(), then available(), then available(), then reserve(2), then release([1]), then available(), then reserve(24)",
+   "shows": 30,
+   "falsifiers": [
+    "R08.1-Shelf: `type(qty) not in (int,)` a list is accepted",
+    "R08.1-Shelf: `raise ValueError` stock changes on a refusal",
+    ": available remembers an old answer"
+   ]
+  },
+  {
+   "test": "release('49'), then release(24), then release(2), then available(), then reserve(0), then available(), then release(67)",
+   "shows": 33,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1",
+    "R04.1-Shelf: `raise ValueError` refuses as TypeError",
+    "R08.1-Shelf: `type(qty) not in (int,)` text is accepted"
+   ]
+  },
+  {
+   "test": "release(12), then reserve(49), then release(2.0), then available(), then release(47), then available(), then available()",
+   "shows": 31,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` the edge moves by + 1",
+    "R04.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R08.1-Shelf: `type(qty) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "reserve(24), then available(), then release(24.5), then reserve(48), then reserve(0), then available(), then available()",
+   "shows": 42,
+   "falsifiers": [
+    "R04.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R05.1-Shelf: `raise PermissionError` stock changes on a refusal",
+    "R08.1-Shelf: `type(qty) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "release(5), then release(-1), then release(49), then available(), then available(), then reserve(1), then release(47), then reserve('2')",
+   "shows": 51,
+   "falsifiers": [
+    "R04.1-Shelf: `type(qty) not in (int,)` text is accepted",
+    "R08.1-Shelf: `qty > 48` the edge moves by + 1",
+    "R08.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R08.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R08.1-Shelf: `raise ValueError` stock changes on a refusal",
+    "R08.1-Shelf: `raise ValueError` stock changes on a refusal"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 52,
+ "endings": {
+  "R03.1-Shelf: `48` left out": "told",
+  "R03.1-Shelf: `48` becomes 47": "told",
+  "R03.1-Shelf: `48` becomes 49": "told",
+  "R12.1-Shelf: `stock` the result - 1": "told",
+  "R12.1-Shelf: `stock` the result + 1": "told",
+  "R07.1-Shelf: `stock` the result + 1": "told",
+  "R05.1-Shelf: `qty > stock` always applies": "told",
+  "R05.1-Shelf: `qty > stock` > becomes <": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` what is asked for is refused": "told",
+  "R04.1-Shelf: `qty < 1` always applies": "told",
+  "R04.1-Shelf: `qty < 1` < becomes <=": "told",
+  "R06.1-Shelf: `stock = stock - qty` stock is left as it was": "told",
+  "R06.1-Shelf: `stock = stock - qty` only stock is used": "told",
+  "R04.1-Shelf: `qty < 1` the edge moves by + 1": "told",
+  "R06.1-Shelf: `stock = stock - qty` only qty is used": "told",
+  "R04.1-Shelf: `qty > 48` always applies": "told",
+  "R06.1-Shelf: `stock = stock - qty` - becomes +": "told",
+  "R04.1-Shelf: `qty > 48` > becomes <": "told",
+  "R06.1-Shelf: `stock = stock - qty` the result + 1": "told",
+  "R06.1-Shelf: `stock = stock - qty` the two sides swapped": "told",
+  "R06.1-Shelf: `stock = stock - qty` qty is used twice": "told",
+  "R06.1-Shelf: `stock = stock - qty` the result - 1": "told",
+  "R07.1-Shelf: `stock` the result - 1": "told",
+  "R04.1-Shelf: `raise ValueError` gives nothing instead of refusing": "told",
+  "R04.1-Shelf: `raise ValueError` refuses as TypeError": "told",
+  "R04.1-Shelf: `qty < 1` never applies": "told",
+  "R04.1-Shelf: `qty < 1` < becomes >": "told",
+  "R04.1-Shelf: `qty < 1` the edge moves by - 1": "told",
+  "R05.1-Shelf: is asked first": "told",
+  "R04.1-Shelf: `qty > 48` never applies": "told",
+  "R04.1-Shelf: `qty > 48` the edge moves by + 1": "told",
+  "R05.1-Shelf: `qty > stock` never applies": "told",
+  "R05.1-Shelf: `qty > stock` the edge moves by + 1": "told",
+  "R05.1-Shelf: `raise PermissionError` gives nothing instead of refusing": "told",
+  "R05.1-Shelf: `raise PermissionError` refuses as ValueError": "told",
+  "R05.1-Shelf: `raise PermissionError` refuses as TypeError": "told",
+  "R05.1-Shelf: `qty > stock` > becomes >=": "told",
+  "R05.1-Shelf: `qty > stock` the edge moves by - 1": "told",
+  "R04.1-Shelf: `qty > 48` the edge moves by - 1": "told",
+  "R04.1-Shelf: `qty > 48` > becomes >=": "told",
+  ": reserve remembers an old answer": "told",
+  "R08.1-Shelf: `qty < 1` never applies": "told",
+  "R08.1-Shelf: `qty < 1` < becomes >": "told",
+  "R08.1-Shelf: `qty < 1` the edge moves by - 1": "told",
+  "R08.1-Shelf: `raise ValueError` gives nothing instead of refusing": "told",
+  "R08.1-Shelf: `raise ValueError` refuses as TypeError": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` what is asked for is refused": "told",
+  "R08.1-Shelf: `qty < 1` always applies": "told",
+  "R08.1-Shelf: `qty < 1` < becomes <=": "told",
+  "R08.1-Shelf: `qty < 1` the edge moves by + 1": "told",
+  "R08.1-Shelf: `qty > 48` always applies": "told",
+  "R08.1-Shelf: `qty > 48` > becomes <": "told",
+  "R09.1-Shelf: `stock+qty > 48` always applies": "told",
+  "R09.1-Shelf: `stock+qty > 48` > becomes >=": "told",
+  "R09.1-Shelf: `stock+qty > 48` the edge moves by - 1": "told",
+  "R10.1-Shelf: `stock = stock + qty` stock is left as it was": "told",
+  "R10.1-Shelf: `stock = stock + qty` only stock is used": "told",
+  "R10.1-Shelf: `stock = stock + qty` only qty is used": "told",
+  "R10.1-Shelf: `stock = stock + qty` + becomes -": "told",
+  "R10.1-Shelf: `stock = stock + qty` qty is used twice": "told",
+  "R10.1-Shelf: `stock = stock + qty` the result - 1": "told",
+  "R10.1-Shelf: `stock = stock + qty` the result + 1": "told",
+  "R11.1-Shelf: `stock` the result - 1": "told",
+  "R11.1-Shelf: `stock` the result + 1": "told",
+  "R13.1-Shelf: release does not see what reserve just did": "told",
+  "R08.1-Shelf: `qty > 48` never applies": "told",
+  "R08.1-Shelf: `qty > 48` the edge moves by + 1": "told",
+  "R09.1-Shelf: is asked first": "told",
+  "R09.1-Shelf: `stock+qty > 48` > becomes <": "told",
+  "R09.1-Shelf: `stock+qty > 48` the edge moves by + 1": "told",
+  "R09.1-Shelf: `raise OverflowError` gives nothing instead of refusing": "told",
+  "R09.1-Shelf: `raise OverflowError` refuses as ValueError": "told",
+  "R09.1-Shelf: `raise OverflowError` refuses as TypeError": "told",
+  "R09.1-Shelf: `stock+qty > 48` never applies": "told",
+  "R09.1-Shelf: `raise OverflowError` stock changes on a refusal": "told",
+  "R08.1-Shelf: `raise ValueError` stock changes on a refusal": "told",
+  "R04.1-Shelf: `raise ValueError` stock changes on a refusal": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` text is accepted": "told",
+  "R08.1-Shelf: `qty > 48` the edge moves by - 1": "told",
+  "R08.1-Shelf: `qty > 48` > becomes >=": "told",
+  "R13.1-Shelf: reserve does not see what release just did": "told",
+  "R05.1-Shelf: `raise PermissionError` stock changes on a refusal": "told",
+  ": available remembers an old answer": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` text is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` a record is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` a list is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` a record is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` a fraction is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` a fraction is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` a list is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` an empty list is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` a bool is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` a bool is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` empty text is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` bytes is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` nothing is accepted": "told",
+  "R04.1-Shelf: `type(qty) not in (int,)` an empty list is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` empty text is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` bytes is accepted": "told",
+  "R08.1-Shelf: `type(qty) not in (int,)` nothing is accepted": "told",
+  ": release remembers an old answer": "told"
+ },
+ "tried": {
+  "runs": 304,
+  "kinds_of_state": 8,
+  "aimed": 1
+ },
+ "wrong_versions": 103,
+ "verdict": "smallest"
+}

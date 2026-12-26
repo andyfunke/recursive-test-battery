@@ -1,0 +1,335 @@
+{
+ "tests": [
+  {
+   "test": "right(1, 0)",
+   "shows": 5,
+   "falsifiers": [
+    "R06.1-Edge: `size < 1` never applies",
+    "R06.1-Edge: `size < 1` < becomes >",
+    "R06.1-Edge: `size < 1` the edge moves by - 1",
+    "R06.1-Edge: `raise ValueError` gives nothing instead of refusing",
+    "R06.1-Edge: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "right(0, 2)",
+   "shows": 18,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` what is asked for is refused",
+    "R05.1-Edge: `left < 0` < becomes <=",
+    "R05.1-Edge: `left < 0` the edge moves by + 1",
+    "R07.1-Edge: `left + size` size is used twice",
+    "R07.1-Edge: `left + size` the result + 1"
+   ]
+  },
+  {
+   "test": "right(1, 1)",
+   "shows": 17,
+   "falsifiers": [
+    "R05.1-Edge: `left < 0` always applies",
+    "R06.1-Edge: `type(size) not in (int,)` what is asked for is refused",
+    "R06.1-Edge: `size < 1` < becomes <=",
+    "R06.1-Edge: `size < 1` the edge moves by + 1"
+   ]
+  },
+  {
+   "test": "right(-1, 2)",
+   "shows": 5,
+   "falsifiers": [
+    "R05.1-Edge: `left < 0` never applies",
+    "R05.1-Edge: `left < 0` the edge moves by - 1",
+    "R05.1-Edge: `raise ValueError` gives nothing instead of refusing",
+    "R05.1-Edge: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "right(80, 2)",
+   "shows": 5,
+   "falsifiers": [
+    "R05.1-Edge: `left > 79` never applies",
+    "R05.1-Edge: `left > 79` the edge moves by + 1",
+    "R05.1-Edge: `raise ValueError` gives nothing instead of refusing",
+    "R05.1-Edge: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "right(29, 100)",
+   "shows": 19,
+   "falsifiers": [
+    "R05.1-Edge: `left < 0` < becomes >",
+    "R06.1-Edge: `size < 1` always applies",
+    "R07.1-Edge: `left + size` only left is used",
+    "R07.1-Edge: `left + size` size is used for left",
+    "R07.1-Edge: `left + size` starts again at 120"
+   ]
+  },
+  {
+   "test": "right(30, 99)",
+   "shows": 19,
+   "falsifiers": [
+    "R05.1-Edge: `left > 79` always applies",
+    "R06.1-Edge: `size > 160` always applies",
+    "R07.1-Edge: `left + size` only size is used",
+    "R07.1-Edge: `left + size` left is used for size"
+   ]
+  },
+  {
+   "test": "right(30, 100)",
+   "shows": 19,
+   "falsifiers": [
+    "R05.1-Edge: `left > 79` > becomes <",
+    "R06.1-Edge: `size > 160` > becomes <",
+    "R07.1-Edge: `left + size` + becomes -",
+    "R07.1-Edge: `left + size` the result - 1"
+   ]
+  },
+  {
+   "test": "right(1, 161)",
+   "shows": 5,
+   "falsifiers": [
+    "R06.1-Edge: `size > 160` never applies",
+    "R06.1-Edge: `size > 160` the edge moves by + 1",
+    "R06.1-Edge: `raise ValueError` gives nothing instead of refusing",
+    "R06.1-Edge: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "right(79, 160)",
+   "shows": 21,
+   "falsifiers": [
+    "R05.1-Edge: `left > 79` > becomes >=",
+    "R05.1-Edge: `left > 79` the edge moves by - 1",
+    "R06.1-Edge: `size > 160` > becomes >=",
+    "R06.1-Edge: `size > 160` the edge moves by - 1"
+   ]
+  },
+  {
+   "test": "right(0, '')",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` empty text is accepted",
+    "R06.1-Edge: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "right(0, '1')",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` text is accepted",
+    "R06.1-Edge: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "right(0, 1.0)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "right(0, 1.5)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "right(0, None)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "right(0, True)",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "right(0, [159])",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "right(0, [])",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "right(0, b'5')",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "right(0, {'a': 159})",
+   "shows": 3,
+   "falsifiers": [
+    "R06.1-Edge: `type(size) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "right('', 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` empty text is accepted",
+    "R05.1-Edge: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "right('1', 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` text is accepted",
+    "R05.1-Edge: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "right(1.0, 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "right(1.5, 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "right(False, 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "right(None, 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "right([159], 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "right([], 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "right(b'5', 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "right({'a': 159}, 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R05.1-Edge: `type(left) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "right(79, 160) then (1, 0) then (0, 2) then (79, 160)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 31,
+ "endings": {
+  "R05.1-Edge: `left < 0` never applies": "told",
+  "R05.1-Edge: `left < 0` < becomes >": "told",
+  "R05.1-Edge: `left < 0` the edge moves by - 1": "told",
+  "R05.1-Edge: `raise ValueError` gives nothing instead of refusing": "told",
+  "R05.1-Edge: `raise ValueError` refuses as TypeError": "told",
+  "R07.1-Edge: `left + size` the result - 1": "told",
+  "R07.1-Edge: `left + size` the result + 1": "told",
+  "R06.1-Edge: `type(size) not in (int,)` what is asked for is refused": "told",
+  "R06.1-Edge: `size < 1` always applies": "told",
+  "R05.1-Edge: `type(left) not in (int,)` what is asked for is refused": "told",
+  "R06.1-Edge: `size < 1` < becomes >": "told",
+  "R05.1-Edge: `left < 0` always applies": "told",
+  "R05.1-Edge: `left < 0` < becomes <=": "told",
+  "R06.1-Edge: `size > 160` always applies": "told",
+  "R05.1-Edge: `left < 0` the edge moves by + 1": "told",
+  "R06.1-Edge: `size > 160` > becomes <": "told",
+  "R05.1-Edge: `left > 79` always applies": "told",
+  "R05.1-Edge: `left > 79` > becomes <": "told",
+  "R07.1-Edge: `left + size` only left is used": "told",
+  "R07.1-Edge: `left + size` + becomes -": "told",
+  "R07.1-Edge: `left + size` size is used twice": "told",
+  "R07.1-Edge: `left + size` size is used for left": "told",
+  "R07.1-Edge: `left + size` left is used for size": "told",
+  "R05.1-Edge: `left > 79` never applies": "told",
+  "R05.1-Edge: `left > 79` the edge moves by + 1": "told",
+  "R06.1-Edge: `size < 1` never applies": "told",
+  "R06.1-Edge: `size < 1` the edge moves by - 1": "told",
+  "R06.1-Edge: `raise ValueError` gives nothing instead of refusing": "told",
+  "R06.1-Edge: `raise ValueError` refuses as TypeError": "told",
+  "R06.1-Edge: `size < 1` < becomes <=": "told",
+  "R07.1-Edge: `left + size` only size is used": "told",
+  "R06.1-Edge: `size < 1` the edge moves by + 1": "told",
+  "R06.1-Edge: `size > 160` the edge moves by + 1": "told",
+  "R06.1-Edge: `size > 160` never applies": "told",
+  "R07.1-Edge: `left + size` starts again at 120": "told",
+  "R05.1-Edge: `left > 79` > becomes >=": "told",
+  "R05.1-Edge: `left > 79` the edge moves by - 1": "told",
+  "R06.1-Edge: `type(size) not in (int,)` a record is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` text is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` a list is accepted": "told",
+  "R06.1-Edge: `size > 160` > becomes >=": "told",
+  "R06.1-Edge: `size > 160` the edge moves by - 1": "told",
+  "R06.1-Edge: `type(size) not in (int,)` text is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` a bool is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` a fraction is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` empty text is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` bytes is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` nothing is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` a list is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` an empty list is accepted": "told",
+  "R05.1-Edge: `type(left) not in (int,)` a record is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` a bool is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` a fraction is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` empty text is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` bytes is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` nothing is accepted": "told",
+  "R06.1-Edge: `type(size) not in (int,)` an empty list is accepted": "told"
+ },
+ "tried": {
+  "runs": 98,
+  "kinds_of_state": 0,
+  "aimed": 15
+ },
+ "wrong_versions": 63,
+ "verdict": "smallest"
+}

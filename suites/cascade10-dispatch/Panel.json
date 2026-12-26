@@ -1,0 +1,322 @@
+{
+ "tests": [
+  {
+   "test": "pixels(0, 10)",
+   "shows": 17,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` what is asked for is refused",
+    "R21.1-Panel: `slots < 0` < becomes <=",
+    "R21.1-Panel: `slots < 0` the edge moves by + 1",
+    "R22.1-Panel: `step < 10` the edge moves by + 1",
+    "R23.1-Panel: `slots * step` the result - 1"
+   ]
+  },
+  {
+   "test": "pixels(1, 9)",
+   "shows": 5,
+   "falsifiers": [
+    "R22.1-Panel: `step < 10` never applies",
+    "R22.1-Panel: `step < 10` < becomes >",
+    "R22.1-Panel: `step < 10` the edge moves by - 1",
+    "R22.1-Panel: `raise ValueError` gives nothing instead of refusing",
+    "R22.1-Panel: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "pixels(-1, 10)",
+   "shows": 5,
+   "falsifiers": [
+    "R21.1-Panel: `slots < 0` never applies",
+    "R21.1-Panel: `slots < 0` the edge moves by - 1",
+    "R21.1-Panel: `raise ValueError` gives nothing instead of refusing",
+    "R21.1-Panel: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "pixels(3, 10)",
+   "shows": 18,
+   "falsifiers": [
+    "R21.1-Panel: `slots < 0` always applies",
+    "R22.1-Panel: `type(step) not in (int,)` what is asked for is refused",
+    "R22.1-Panel: `step < 10` < becomes <=",
+    "R23.1-Panel: `slots * step` only slots is used",
+    "R23.1-Panel: `slots * step` slots is used for step"
+   ]
+  },
+  {
+   "test": "pixels(6, 10)",
+   "shows": 20,
+   "falsifiers": [
+    "R21.1-Panel: `slots < 0` < becomes >",
+    "R21.1-Panel: `slots > 6` > becomes >=",
+    "R21.1-Panel: `slots > 6` the edge moves by - 1",
+    "R23.1-Panel: `slots * step` only step is used",
+    "R23.1-Panel: `slots * step` the result + 1"
+   ]
+  },
+  {
+   "test": "pixels(7, 10)",
+   "shows": 5,
+   "falsifiers": [
+    "R21.1-Panel: `slots > 6` never applies",
+    "R21.1-Panel: `slots > 6` the edge moves by + 1",
+    "R21.1-Panel: `raise ValueError` gives nothing instead of refusing",
+    "R21.1-Panel: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "pixels(1, 20)",
+   "shows": 17,
+   "falsifiers": [
+    "R21.1-Panel: `slots > 6` always applies",
+    "R22.1-Panel: `step < 10` always applies",
+    "R22.1-Panel: `step > 20` > becomes >=",
+    "R23.1-Panel: `slots * step` * becomes +"
+   ]
+  },
+  {
+   "test": "pixels(1, 21)",
+   "shows": 5,
+   "falsifiers": [
+    "R22.1-Panel: `step > 20` never applies",
+    "R22.1-Panel: `step > 20` > becomes <",
+    "R22.1-Panel: `step > 20` the edge moves by + 1",
+    "R22.1-Panel: `raise ValueError` gives nothing instead of refusing",
+    "R22.1-Panel: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "pixels(3, 20)",
+   "shows": 19,
+   "falsifiers": [
+    "R21.1-Panel: `slots > 6` > becomes <",
+    "R22.1-Panel: `step > 20` always applies",
+    "R22.1-Panel: `step > 20` the edge moves by - 1",
+    "R23.1-Panel: `slots * step` step is used for slots",
+    "R23.1-Panel: `slots * step` starts again at 60"
+   ]
+  },
+  {
+   "test": "pixels(0, '')",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` empty text is accepted",
+    "R22.1-Panel: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "pixels(0, '1')",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` text is accepted",
+    "R22.1-Panel: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "pixels(0, 10.0)",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "pixels(0, 10.5)",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "pixels(0, None)",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "pixels(0, [10])",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "pixels(0, [])",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "pixels(0, b'5')",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "pixels(0, {'a': 10})",
+   "shows": 3,
+   "falsifiers": [
+    "R22.1-Panel: `type(step) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "pixels('', 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` empty text is accepted",
+    "R21.1-Panel: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "pixels('1', 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` text is accepted",
+    "R21.1-Panel: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "pixels(1.0, 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "pixels(1.5, 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "pixels(False, 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "pixels(None, 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "pixels([10], 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "pixels([], 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "pixels(b'5', 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "pixels({'a': 10}, 10)",
+   "shows": 3,
+   "falsifiers": [
+    "R21.1-Panel: `type(slots) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "pixels(6, 10) then (1, 9) then (0, 10) then (6, 10)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [
+  "R22.1-Panel: `type(step) not in (int,)` a bool is accepted"
+ ],
+ "at_least": 29,
+ "endings": {
+  "R21.1-Panel: `slots > 6` never applies": "told",
+  "R21.1-Panel: `slots > 6` > becomes <": "told",
+  "R21.1-Panel: `slots > 6` the edge moves by + 1": "told",
+  "R21.1-Panel: `raise ValueError` gives nothing instead of refusing": "told",
+  "R21.1-Panel: `raise ValueError` refuses as TypeError": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` what is asked for is refused": "told",
+  "R21.1-Panel: `slots < 0` always applies": "told",
+  "R21.1-Panel: `slots < 0` < becomes >": "told",
+  "R21.1-Panel: `slots > 6` always applies": "told",
+  "R21.1-Panel: `slots > 6` > becomes >=": "told",
+  "R21.1-Panel: `slots > 6` the edge moves by - 1": "told",
+  "R22.1-Panel: `type(step) not in (int,)` what is asked for is refused": "told",
+  "R22.1-Panel: `step < 10` always applies": "told",
+  "R22.1-Panel: `step < 10` < becomes <=": "told",
+  "R22.1-Panel: `step < 10` the edge moves by + 1": "told",
+  "R22.1-Panel: `step > 20` always applies": "told",
+  "R22.1-Panel: `step > 20` > becomes <": "told",
+  "R23.1-Panel: `slots * step` only slots is used": "told",
+  "R23.1-Panel: `slots * step` only step is used": "told",
+  "R23.1-Panel: `slots * step` * becomes +": "told",
+  "R23.1-Panel: `slots * step` step is used for slots": "told",
+  "R23.1-Panel: `slots * step` slots is used for step": "told",
+  "R23.1-Panel: `slots * step` the result - 1": "told",
+  "R23.1-Panel: `slots * step` the result + 1": "told",
+  "R23.1-Panel: `slots * step` starts again at 60": "told",
+  "R21.1-Panel: `slots < 0` never applies": "told",
+  "R21.1-Panel: `slots < 0` the edge moves by - 1": "told",
+  "R22.1-Panel: `raise ValueError` gives nothing instead of refusing": "told",
+  "R22.1-Panel: `raise ValueError` refuses as TypeError": "told",
+  "R22.1-Panel: `step > 20` the edge moves by + 1": "told",
+  "R22.1-Panel: `step > 20` never applies": "told",
+  "R22.1-Panel: `step > 20` > becomes >=": "told",
+  "R22.1-Panel: `step > 20` the edge moves by - 1": "told",
+  "R22.1-Panel: `step < 10` < becomes >": "told",
+  "R22.1-Panel: `step < 10` never applies": "told",
+  "R22.1-Panel: `step < 10` the edge moves by - 1": "told",
+  "R22.1-Panel: `type(step) not in (int,)` a record is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` text is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R21.1-Panel: `slots < 0` the edge moves by + 1": "told",
+  "R21.1-Panel: `slots < 0` < becomes <=": "told",
+  "R22.1-Panel: `type(step) not in (int,)` a list is accepted": "told",
+  "R22.1-Panel: `type(step) not in (int,)` text is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` a bool is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` a fraction is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` empty text is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` bytes is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` nothing is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` a list is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` an empty list is accepted": "told",
+  "R21.1-Panel: `type(slots) not in (int,)` a record is accepted": "told",
+  "R22.1-Panel: `type(step) not in (int,)` a bool is accepted": "same",
+  "R22.1-Panel: `type(step) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R22.1-Panel: `type(step) not in (int,)` a fraction is accepted": "told",
+  "R22.1-Panel: `type(step) not in (int,)` empty text is accepted": "told",
+  "R22.1-Panel: `type(step) not in (int,)` bytes is accepted": "told",
+  "R22.1-Panel: `type(step) not in (int,)` nothing is accepted": "told",
+  "R22.1-Panel: `type(step) not in (int,)` an empty list is accepted": "told"
+ },
+ "tried": {
+  "runs": 94,
+  "kinds_of_state": 0,
+  "aimed": 15
+ },
+ "wrong_versions": 62,
+ "verdict": "smallest"
+}

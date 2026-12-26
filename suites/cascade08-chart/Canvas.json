@@ -1,0 +1,199 @@
+{
+ "tests": [
+  {
+   "test": "top(0,)",
+   "shows": 13,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` what is asked for is refused",
+    "R09.1-Canvas: `pixels < 0` < becomes <=",
+    "R09.1-Canvas: `pixels < 0` the edge moves by + 1",
+    "R10.1-Canvas: `110 - pixels` the two sides swapped",
+    "R10.1-Canvas: `110 - pixels` the result - 1"
+   ]
+  },
+  {
+   "test": "top(-1,)",
+   "shows": 5,
+   "falsifiers": [
+    "R09.1-Canvas: `pixels < 0` never applies",
+    "R09.1-Canvas: `pixels < 0` the edge moves by - 1",
+    "R09.1-Canvas: `raise ValueError` gives nothing instead of refusing",
+    "R09.1-Canvas: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "top(25,)",
+   "shows": 15,
+   "falsifiers": [
+    "R09.1-Canvas: `pixels < 0` always applies",
+    "R09.1-Canvas: `pixels > 100` > becomes <",
+    "R10.1-Canvas: `110 - pixels` only pixels is used",
+    "R10.1-Canvas: `110 - pixels` pixels is used twice",
+    "R10.1-Canvas: `110 - pixels` the result + 1"
+   ]
+  },
+  {
+   "test": "top(26,)",
+   "shows": 15,
+   "falsifiers": [
+    "R09.1-Canvas: `pixels < 0` < becomes >",
+    "R10.1-Canvas: `110 - pixels` only 110 is used",
+    "R10.1-Canvas: `110 - pixels` - becomes +",
+    "R10.1-Canvas: `110 - pixels` 110 becomes 109",
+    "R10.1-Canvas: `110 - pixels` starts again at 55"
+   ]
+  },
+  {
+   "test": "top(100,)",
+   "shows": 15,
+   "falsifiers": [
+    "R09.1-Canvas: `pixels > 100` always applies",
+    "R09.1-Canvas: `pixels > 100` > becomes >=",
+    "R09.1-Canvas: `pixels > 100` the edge moves by - 1",
+    "R10.1-Canvas: `110 - pixels` 110 becomes 111"
+   ]
+  },
+  {
+   "test": "top(101,)",
+   "shows": 5,
+   "falsifiers": [
+    "R09.1-Canvas: `pixels > 100` never applies",
+    "R09.1-Canvas: `pixels > 100` the edge moves by + 1",
+    "R09.1-Canvas: `raise ValueError` gives nothing instead of refusing",
+    "R09.1-Canvas: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "top('',)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` empty text is accepted",
+    "R09.1-Canvas: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "top('1',)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` text is accepted",
+    "R09.1-Canvas: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "top(1.0,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "top(1.5,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "top(False,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "top(None,)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "top([100],)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "top([],)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "top(b'5',)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "top({'a': 100},)",
+   "shows": 3,
+   "falsifiers": [
+    "R09.1-Canvas: `type(pixels) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "top(0,) then (-1,) then (25,) then (0,)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 17,
+ "endings": {
+  "R09.1-Canvas: `pixels < 0` never applies": "told",
+  "R09.1-Canvas: `pixels < 0` < becomes >": "told",
+  "R09.1-Canvas: `pixels < 0` the edge moves by - 1": "told",
+  "R09.1-Canvas: `raise ValueError` gives nothing instead of refusing": "told",
+  "R09.1-Canvas: `raise ValueError` refuses as TypeError": "told",
+  "R10.1-Canvas: `110 - pixels` the two sides swapped": "told",
+  "R10.1-Canvas: `110 - pixels` 110 becomes 109": "told",
+  "R10.1-Canvas: `110 - pixels` 110 becomes 111": "told",
+  "R10.1-Canvas: `110 - pixels` the result - 1": "told",
+  "R10.1-Canvas: `110 - pixels` the result + 1": "told",
+  "R10.1-Canvas: `110 - pixels` starts again at 55": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` what is asked for is refused": "told",
+  "R09.1-Canvas: `pixels < 0` always applies": "told",
+  "R09.1-Canvas: `pixels < 0` < becomes <=": "told",
+  "R09.1-Canvas: `pixels < 0` the edge moves by + 1": "told",
+  "R09.1-Canvas: `pixels > 100` always applies": "told",
+  "R09.1-Canvas: `pixels > 100` > becomes <": "told",
+  "R10.1-Canvas: `110 - pixels` only pixels is used": "told",
+  "R09.1-Canvas: `pixels > 100` never applies": "told",
+  "R09.1-Canvas: `pixels > 100` the edge moves by + 1": "told",
+  "R10.1-Canvas: `110 - pixels` pixels is used twice": "told",
+  "R10.1-Canvas: `110 - pixels` only 110 is used": "told",
+  "R10.1-Canvas: `110 - pixels` - becomes +": "told",
+  "R09.1-Canvas: `pixels > 100` > becomes >=": "told",
+  "R09.1-Canvas: `pixels > 100` the edge moves by - 1": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` text is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` a bool is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` a fraction is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` empty text is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` bytes is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` nothing is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` a list is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` an empty list is accepted": "told",
+  "R09.1-Canvas: `type(pixels) not in (int,)` a record is accepted": "told"
+ },
+ "tried": {
+  "runs": 55,
+  "kinds_of_state": 0,
+  "aimed": 8
+ },
+ "wrong_versions": 39,
+ "verdict": "smallest"
+}

@@ -1,0 +1,215 @@
+{
+ "tests": [
+  {
+   "test": "inset(0,)",
+   "shows": 5,
+   "falsifiers": [
+    "R03.1-Inset: `px < 1` never applies",
+    "R03.1-Inset: `px < 1` the edge moves by - 1",
+    "R03.1-Inset: `raise ValueError` gives nothing instead of refusing",
+    "R03.1-Inset: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "inset(1,)",
+   "shows": 19,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` what is asked for is refused",
+    "R03.1-Inset: `px < 1` < becomes <=",
+    "R03.1-Inset: `px < 1` the edge moves by + 1",
+    "R04.1-Inset: `(160 - px) // 2` the two sides swapped",
+    "R04.1-Inset: `(160 - px) // 2` 160 becomes 161",
+    "R04.1-Inset: `(160 - px) // 2` starts again at 40"
+   ]
+  },
+  {
+   "test": "inset(98,)",
+   "shows": 18,
+   "falsifiers": [
+    "R03.1-Inset: `px < 1` always applies",
+    "R03.1-Inset: `px > 160` > becomes <",
+    "R04.1-Inset: `(160 - px) // 2` // becomes +",
+    "R04.1-Inset: `(160 - px) // 2` px is used twice",
+    "R04.1-Inset: `(160 - px) // 2` the result - 1"
+   ]
+  },
+  {
+   "test": "inset(99,)",
+   "shows": 18,
+   "falsifiers": [
+    "R03.1-Inset: `px < 1` < becomes >",
+    "R04.1-Inset: `(160 - px) // 2` only 160 - px is used",
+    "R04.1-Inset: `(160 - px) // 2` only 160 is used",
+    "R04.1-Inset: `(160 - px) // 2` 2 becomes 1",
+    "R04.1-Inset: `(160 - px) // 2` the result + 1"
+   ]
+  },
+  {
+   "test": "inset(100,)",
+   "shows": 18,
+   "falsifiers": [
+    "R03.1-Inset: `px > 160` always applies",
+    "R04.1-Inset: `(160 - px) // 2` only 2 is used",
+    "R04.1-Inset: `(160 - px) // 2` only px is used",
+    "R04.1-Inset: `(160 - px) // 2` 2 becomes 3"
+   ]
+  },
+  {
+   "test": "inset(160,)",
+   "shows": 15,
+   "falsifiers": [
+    "R03.1-Inset: `px > 160` > becomes >=",
+    "R03.1-Inset: `px > 160` the edge moves by - 1",
+    "R04.1-Inset: `(160 - px) // 2` - becomes +",
+    "R04.1-Inset: `(160 - px) // 2` 160 becomes 159"
+   ]
+  },
+  {
+   "test": "inset(161,)",
+   "shows": 5,
+   "falsifiers": [
+    "R03.1-Inset: `px > 160` never applies",
+    "R03.1-Inset: `px > 160` the edge moves by + 1",
+    "R03.1-Inset: `raise ValueError` gives nothing instead of refusing",
+    "R03.1-Inset: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "inset('',)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` empty text is accepted",
+    "R03.1-Inset: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "inset('1',)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` text is accepted",
+    "R03.1-Inset: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "inset(1.0,)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "inset(1.5,)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "inset(None,)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "inset(True,)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "inset([159],)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "inset([],)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "inset(b'5',)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "inset({'a': 159},)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Inset: `type(px) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "inset(1,) then (0,) then (98,) then (1,)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 18,
+ "endings": {
+  "R03.1-Inset: `px < 1` never applies": "told",
+  "R03.1-Inset: `px < 1` < becomes >": "told",
+  "R03.1-Inset: `px < 1` the edge moves by - 1": "told",
+  "R03.1-Inset: `raise ValueError` gives nothing instead of refusing": "told",
+  "R03.1-Inset: `raise ValueError` refuses as TypeError": "told",
+  "R03.1-Inset: `type(px) not in (int,)` what is asked for is refused": "told",
+  "R03.1-Inset: `px < 1` always applies": "told",
+  "R03.1-Inset: `px < 1` < becomes <=": "told",
+  "R03.1-Inset: `px < 1` the edge moves by + 1": "told",
+  "R03.1-Inset: `px > 160` always applies": "told",
+  "R03.1-Inset: `px > 160` > becomes <": "told",
+  "R04.1-Inset: `(160 - px) // 2` only 160 - px is used": "told",
+  "R04.1-Inset: `(160 - px) // 2` only 2 is used": "told",
+  "R04.1-Inset: `(160 - px) // 2` // becomes +": "told",
+  "R04.1-Inset: `(160 - px) // 2` only 160 is used": "told",
+  "R04.1-Inset: `(160 - px) // 2` only px is used": "told",
+  "R04.1-Inset: `(160 - px) // 2` - becomes +": "told",
+  "R04.1-Inset: `(160 - px) // 2` the two sides swapped": "told",
+  "R04.1-Inset: `(160 - px) // 2` 2 becomes 1": "told",
+  "R04.1-Inset: `(160 - px) // 2` 2 becomes 3": "told",
+  "R04.1-Inset: `(160 - px) // 2` 160 becomes 161": "told",
+  "R04.1-Inset: `(160 - px) // 2` the result - 1": "told",
+  "R04.1-Inset: `(160 - px) // 2` the result + 1": "told",
+  "R04.1-Inset: `(160 - px) // 2` starts again at 40": "told",
+  "R03.1-Inset: `px > 160` never applies": "told",
+  "R03.1-Inset: `px > 160` the edge moves by + 1": "told",
+  "R04.1-Inset: `(160 - px) // 2` px is used twice": "told",
+  "R04.1-Inset: `(160 - px) // 2` 160 becomes 159": "told",
+  "R03.1-Inset: `type(px) not in (int,)` a fraction is accepted": "told",
+  "R03.1-Inset: `px > 160` > becomes >=": "told",
+  "R03.1-Inset: `px > 160` the edge moves by - 1": "told",
+  "R03.1-Inset: `type(px) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` text is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` a bool is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` empty text is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` bytes is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` nothing is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` a list is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` an empty list is accepted": "told",
+  "R03.1-Inset: `type(px) not in (int,)` a record is accepted": "told"
+ },
+ "tried": {
+  "runs": 61,
+  "kinds_of_state": 0,
+  "aimed": 7
+ },
+ "wrong_versions": 44,
+ "verdict": "smallest"
+}

@@ -1,0 +1,122 @@
+{
+ "tests": [
+  {
+   "test": "inset(fit)(99,)",
+   "shows": 2,
+   "falsifiers": [
+    "R08.1-ROOT: one less is handed on"
+   ]
+  },
+  {
+   "test": "inset(fit)(100,)",
+   "shows": 2,
+   "falsifiers": [
+    "R08.1-ROOT: one more is handed on"
+   ]
+  },
+  {
+   "test": "inset(fit)(101,)",
+   "shows": 2,
+   "falsifiers": [
+    "R08.1-ROOT: inset is skipped"
+   ]
+  },
+  {
+   "test": "inset(fit)(161,)",
+   "shows": 3,
+   "falsifiers": [
+    "R08.1-ROOT: fit is skipped",
+    "R04.1-Inset: `(160 - px) // 2` only 2 is used once R02.1-Fit+ acted",
+    "R04.1-Inset: `(160 - px) // 2` // becomes + once R02.1-Fit+ acted",
+    "R04.1-Inset: `(160 - px) // 2` only 160 is used once R02.1-Fit+ acted"
+   ]
+  },
+  {
+   "test": "inset(fit)(2)",
+   "shows": 13,
+   "falsifiers": [
+    "R04.1-Inset: `(160 - px) // 2` only 160 - px is used once R02.1-Fit acted",
+    "R04.1-Inset: `(160 - px) // 2` only 2 is used once R02.1-Fit acted",
+    "R04.1-Inset: `(160 - px) // 2` // becomes + once R02.1-Fit acted"
+   ]
+  },
+  {
+   "test": "inset(fit)(1)",
+   "shows": 1,
+   "falsifiers": [
+    "R04.1-Inset: `(160 - px) // 2` 160 becomes 161 once R02.1-Fit acted"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 2,
+ "never_together": [
+  "R01.1-Fit + R02.1-Fit",
+  "R01.1-Fit + R02.1-Fit+",
+  "R01.1-Fit + R03.1-Inset",
+  "R01.1-Fit + R05.1-Edge",
+  "R01.1-Fit + R06.1-Edge",
+  "R02.1-Fit + R02.1-Fit+",
+  "R02.1-Fit + R07.1-Edge",
+  "R02.1-Fit+ + R07.1-Edge",
+  "R03.1-Inset + R04.1-Inset",
+  "R03.1-Inset + R05.1-Edge",
+  "R03.1-Inset + R06.1-Edge",
+  "R04.1-Inset + R07.1-Edge",
+  "R05.1-Edge + R06.1-Edge",
+  "R05.1-Edge + R07.1-Edge",
+  "R06.1-Edge + R07.1-Edge",
+  "R01.1-Fit + R02.1-Fit + R02.1-Fit+",
+  "R01.1-Fit + R02.1-Fit + R03.1-Inset",
+  "R01.1-Fit + R02.1-Fit + R04.1-Inset",
+  "R01.1-Fit + R02.1-Fit + R05.1-Edge",
+  "R01.1-Fit + R02.1-Fit + R06.1-Edge",
+  "R01.1-Fit + R02.1-Fit + R07.1-Edge",
+  "R01.1-Fit + R02.1-Fit+ + R03.1-Inset",
+  "R01.1-Fit + R02.1-Fit+ + R04.1-Inset",
+  "R01.1-Fit + R02.1-Fit+ + R05.1-Edge",
+  "R01.1-Fit + R02.1-Fit+ + R06.1-Edge",
+  "R01.1-Fit + R02.1-Fit+ + R07.1-Edge",
+  "R01.1-Fit + R03.1-Inset + R04.1-Inset",
+  "R01.1-Fit + R03.1-Inset + R05.1-Edge",
+  "R01.1-Fit + R03.1-Inset + R06.1-Edge",
+  "R01.1-Fit + R05.1-Edge + R06.1-Edge",
+  "R01.1-Fit + R05.1-Edge + R07.1-Edge",
+  "R01.1-Fit + R06.1-Edge + R07.1-Edge",
+  "R02.1-Fit + R02.1-Fit+ + R04.1-Inset",
+  "R02.1-Fit + R02.1-Fit+ + R07.1-Edge",
+  "R02.1-Fit + R03.1-Inset + R04.1-Inset",
+  "R02.1-Fit + R04.1-Inset + R07.1-Edge",
+  "R02.1-Fit + R05.1-Edge + R07.1-Edge",
+  "R02.1-Fit + R06.1-Edge + R07.1-Edge",
+  "R02.1-Fit+ + R03.1-Inset + R04.1-Inset",
+  "R02.1-Fit+ + R04.1-Inset + R07.1-Edge",
+  "R02.1-Fit+ + R05.1-Edge + R07.1-Edge",
+  "R02.1-Fit+ + R06.1-Edge + R07.1-Edge",
+  "R03.1-Inset + R04.1-Inset + R05.1-Edge",
+  "R03.1-Inset + R04.1-Inset + R06.1-Edge",
+  "R03.1-Inset + R04.1-Inset + R07.1-Edge",
+  "R03.1-Inset + R05.1-Edge + R06.1-Edge",
+  "R03.1-Inset + R05.1-Edge + R07.1-Edge",
+  "R03.1-Inset + R06.1-Edge + R07.1-Edge",
+  "R04.1-Inset + R05.1-Edge + R07.1-Edge",
+  "R04.1-Inset + R06.1-Edge + R07.1-Edge",
+  "R05.1-Edge + R06.1-Edge + R07.1-Edge"
+ ],
+ "never_shown": [],
+ "at_least": 4,
+ "endings": {
+  "R08.1-ROOT: one more is handed on": "told",
+  "R08.1-ROOT: inset is skipped": "told",
+  "R08.1-ROOT: one less is handed on": "told",
+  "R08.1-ROOT: fit is skipped": "told"
+ },
+ "tried": {
+  "runs": 8,
+  "kinds_of_state": 0,
+  "aimed": 1
+ },
+ "wrong_versions": 11,
+ "verdict": "best found"
+}

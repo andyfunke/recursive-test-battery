@@ -1,0 +1,162 @@
+{
+ "tests": [
+  {
+   "test": "due(combine)(38, 0)",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-ROOT: one more is handed on",
+    "R11.1-ROOT: combine is skipped"
+   ]
+  },
+  {
+   "test": "due(combine)(8, 30)",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-ROOT: one less is handed on"
+   ]
+  },
+  {
+   "test": "due(combine)(8, 60)",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-ROOT: due is skipped"
+   ]
+  },
+  {
+   "test": "due(combine)(1, 801)",
+   "shows": 5,
+   "falsifiers": [
+    "R11.1-ROOT: the inputs are swapped"
+   ]
+  },
+  {
+   "test": "due(combine)(0, 1)",
+   "shows": 10,
+   "falsifiers": [
+    "R09.1-Invoice: `subtotal == 0` always applies once R07.1-Subtotal acted",
+    "R09.1-Invoice: `subtotal == 0` the edge moves by + 1 once R07.1-Subtotal acted",
+    "R10.1-Invoice: `subtotal + 25` only subtotal is used once R07.1-Subtotal acted"
+   ]
+  },
+  {
+   "test": "due(combine)(0, 0)",
+   "shows": 5,
+   "falsifiers": [
+    "R09.1-Invoice: `subtotal == 0` never applies once R07.1-Subtotal acted",
+    "R09.1-Invoice: `subtotal == 0` the edge moves by - 1 once R07.1-Subtotal acted",
+    "R09.1-Invoice: `0` left out once R07.1-Subtotal acted"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 2,
+ "never_together": [
+  "R01.1-Mono + R02.1-Mono",
+  "R01.1-Mono + R03.1-Colour",
+  "R01.1-Mono + R05.1-Subtotal",
+  "R01.1-Mono + R06.1-Subtotal",
+  "R01.1-Mono + R08.1-Invoice",
+  "R02.1-Mono + R04.1-Colour",
+  "R02.1-Mono + R07.1-Subtotal",
+  "R02.1-Mono + R09.1-Invoice",
+  "R02.1-Mono + R10.1-Invoice",
+  "R03.1-Colour + R04.1-Colour",
+  "R03.1-Colour + R05.1-Subtotal",
+  "R03.1-Colour + R06.1-Subtotal",
+  "R03.1-Colour + R08.1-Invoice",
+  "R04.1-Colour + R07.1-Subtotal",
+  "R04.1-Colour + R09.1-Invoice",
+  "R04.1-Colour + R10.1-Invoice",
+  "R05.1-Subtotal + R06.1-Subtotal",
+  "R05.1-Subtotal + R07.1-Subtotal",
+  "R05.1-Subtotal + R08.1-Invoice",
+  "R06.1-Subtotal + R07.1-Subtotal",
+  "R06.1-Subtotal + R08.1-Invoice",
+  "R08.1-Invoice + R09.1-Invoice",
+  "R08.1-Invoice + R10.1-Invoice",
+  "R09.1-Invoice + R10.1-Invoice",
+  "R01.1-Mono + R02.1-Mono + R03.1-Colour",
+  "R01.1-Mono + R02.1-Mono + R04.1-Colour",
+  "R01.1-Mono + R02.1-Mono + R05.1-Subtotal",
+  "R01.1-Mono + R02.1-Mono + R06.1-Subtotal",
+  "R01.1-Mono + R02.1-Mono + R07.1-Subtotal",
+  "R01.1-Mono + R02.1-Mono + R08.1-Invoice",
+  "R01.1-Mono + R02.1-Mono + R09.1-Invoice",
+  "R01.1-Mono + R02.1-Mono + R10.1-Invoice",
+  "R01.1-Mono + R03.1-Colour + R04.1-Colour",
+  "R01.1-Mono + R03.1-Colour + R05.1-Subtotal",
+  "R01.1-Mono + R03.1-Colour + R06.1-Subtotal",
+  "R01.1-Mono + R03.1-Colour + R08.1-Invoice",
+  "R01.1-Mono + R05.1-Subtotal + R06.1-Subtotal",
+  "R01.1-Mono + R05.1-Subtotal + R07.1-Subtotal",
+  "R01.1-Mono + R05.1-Subtotal + R08.1-Invoice",
+  "R01.1-Mono + R06.1-Subtotal + R07.1-Subtotal",
+  "R01.1-Mono + R06.1-Subtotal + R08.1-Invoice",
+  "R01.1-Mono + R08.1-Invoice + R09.1-Invoice",
+  "R01.1-Mono + R08.1-Invoice + R10.1-Invoice",
+  "R02.1-Mono + R03.1-Colour + R04.1-Colour",
+  "R02.1-Mono + R04.1-Colour + R07.1-Subtotal",
+  "R02.1-Mono + R04.1-Colour + R09.1-Invoice",
+  "R02.1-Mono + R04.1-Colour + R10.1-Invoice",
+  "R02.1-Mono + R05.1-Subtotal + R07.1-Subtotal",
+  "R02.1-Mono + R06.1-Subtotal + R07.1-Subtotal",
+  "R02.1-Mono + R07.1-Subtotal + R09.1-Invoice",
+  "R02.1-Mono + R07.1-Subtotal + R10.1-Invoice",
+  "R02.1-Mono + R08.1-Invoice + R09.1-Invoice",
+  "R02.1-Mono + R08.1-Invoice + R10.1-Invoice",
+  "R02.1-Mono + R09.1-Invoice + R10.1-Invoice",
+  "R03.1-Colour + R04.1-Colour + R05.1-Subtotal",
+  "R03.1-Colour + R04.1-Colour + R06.1-Subtotal",
+  "R03.1-Colour + R04.1-Colour + R07.1-Subtotal",
+  "R03.1-Colour + R04.1-Colour + R08.1-Invoice",
+  "R03.1-Colour + R04.1-Colour + R09.1-Invoice",
+  "R03.1-Colour + R04.1-Colour + R10.1-Invoice",
+  "R03.1-Colour + R05.1-Subtotal + R06.1-Subtotal",
+  "R03.1-Colour + R05.1-Subtotal + R07.1-Subtotal",
+  "R03.1-Colour + R05.1-Subtotal + R08.1-Invoice",
+  "R03.1-Colour + R06.1-Subtotal + R07.1-Subtotal",
+  "R03.1-Colour + R06.1-Subtotal + R08.1-Invoice",
+  "R03.1-Colour + R08.1-Invoice + R09.1-Invoice",
+  "R03.1-Colour + R08.1-Invoice + R10.1-Invoice",
+  "R04.1-Colour + R05.1-Subtotal + R07.1-Subtotal",
+  "R04.1-Colour + R06.1-Subtotal + R07.1-Subtotal",
+  "R04.1-Colour + R07.1-Subtotal + R09.1-Invoice",
+  "R04.1-Colour + R07.1-Subtotal + R10.1-Invoice",
+  "R04.1-Colour + R08.1-Invoice + R09.1-Invoice",
+  "R04.1-Colour + R08.1-Invoice + R10.1-Invoice",
+  "R04.1-Colour + R09.1-Invoice + R10.1-Invoice",
+  "R05.1-Subtotal + R06.1-Subtotal + R07.1-Subtotal",
+  "R05.1-Subtotal + R06.1-Subtotal + R08.1-Invoice",
+  "R05.1-Subtotal + R07.1-Subtotal + R08.1-Invoice",
+  "R05.1-Subtotal + R07.1-Subtotal + R09.1-Invoice",
+  "R05.1-Subtotal + R07.1-Subtotal + R10.1-Invoice",
+  "R05.1-Subtotal + R08.1-Invoice + R09.1-Invoice",
+  "R05.1-Subtotal + R08.1-Invoice + R10.1-Invoice",
+  "R06.1-Subtotal + R07.1-Subtotal + R08.1-Invoice",
+  "R06.1-Subtotal + R07.1-Subtotal + R09.1-Invoice",
+  "R06.1-Subtotal + R07.1-Subtotal + R10.1-Invoice",
+  "R06.1-Subtotal + R08.1-Invoice + R09.1-Invoice",
+  "R06.1-Subtotal + R08.1-Invoice + R10.1-Invoice",
+  "R07.1-Subtotal + R08.1-Invoice + R09.1-Invoice",
+  "R07.1-Subtotal + R08.1-Invoice + R10.1-Invoice",
+  "R07.1-Subtotal + R09.1-Invoice + R10.1-Invoice",
+  "R08.1-Invoice + R09.1-Invoice + R10.1-Invoice"
+ ],
+ "never_shown": [],
+ "at_least": 4,
+ "endings": {
+  "R11.1-ROOT: one more is handed on": "told",
+  "R11.1-ROOT: one less is handed on": "told",
+  "R11.1-ROOT: due is skipped": "told",
+  "R11.1-ROOT: combine is skipped": "told",
+  "R11.1-ROOT: the inputs are swapped": "told"
+ },
+ "tried": {
+  "runs": 9,
+  "kinds_of_state": 0,
+  "aimed": 0
+ },
+ "wrong_versions": 11,
+ "verdict": "best found"
+}

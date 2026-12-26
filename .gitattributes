@@ -1,0 +1,6 @@
+* text=auto eol=lf
+samples/** -text
+specs/** -text
+suites/** -text
+*.json -text
+*.csv -text

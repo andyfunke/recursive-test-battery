@@ -1,0 +1,2493 @@
+[
+  {
+    "slug": "cascade01-duplex",
+    "title": "Duplex desk",
+    "intent": "Price one two-sided print job by physical sheet. A blank order is allowed.",
+    "features": {
+      "Sheets": {
+        "goal": "count two-sided sheets",
+        "after": [],
+        "ops": [
+          "sheets(pages)"
+        ]
+      },
+      "Ink": {
+        "goal": "price physical sheets",
+        "after": [
+          "Sheets"
+        ],
+        "ops": [
+          "ink(units)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Sheets",
+        "owner": "Sheets",
+        "kind": "Refusal",
+        "op": "sheets(pages)",
+        "when": "type(pages) is not int or pages < 0 or pages > 500",
+        "expr": "ValueError",
+        "description": "pages must be an integer from 0 through 500 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "sheets(501) -> ValueError",
+          "sheets(500) -> 250",
+          "sheets(True) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`sheets(pages)` pages must be an integer from 0 through 500 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Sheets",
+        "owner": "Sheets",
+        "kind": "Calculation",
+        "op": "sheets(pages)",
+        "when": "-",
+        "expr": "result = ceil(pages / 2)",
+        "description": "uses two pages per sheet, rounding a partial sheet up.",
+        "tests": [
+          "sheets(3) -> 2",
+          "sheets(2) -> 1",
+          "sheets(4) -> 2"
+        ],
+        "witness": "val",
+        "source": "`sheets(pages)` uses two pages per sheet, rounding a partial sheet up."
+      },
+      {
+        "id": "R03.1-Ink",
+        "owner": "Ink",
+        "kind": "Refusal",
+        "op": "ink(units)",
+        "when": "type(units) is not int or units < 0 or units > 250",
+        "expr": "ValueError",
+        "description": "units must be an integer from 0 through 250 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "ink(-1) -> ValueError",
+          "ink(0) -> 0",
+          "ink(251) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`ink(units)` units must be an integer from 0 through 250 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R04.1-Ink",
+        "owner": "Ink",
+        "kind": "Calculation",
+        "op": "ink(units)",
+        "when": "-",
+        "expr": "result = units * 7",
+        "description": "charges 7 cents per sheet.",
+        "tests": [
+          "ink(2) -> 14",
+          "ink(1) -> 7",
+          "ink(1); ink(2) -> 14"
+        ],
+        "witness": "val",
+        "source": "`ink(units)` charges 7 cents per sheet."
+      },
+      {
+        "id": "R05.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "ink(sheets(pages))",
+        "description": "returns the total in cents for one order.",
+        "tests": [
+          "ink(sheets(3)) -> 14",
+          "ink(sheets(2)) -> 7",
+          "ink(sheets(4)) -> 14"
+        ],
+        "witness": "val",
+        "source": "`ink(sheets(pages))` returns the total in cents for one order."
+      }
+    ],
+    "faults": [
+      {
+        "function": "sheets",
+        "original": "ceil(pages / 2)",
+        "replacement": "pages // 2",
+        "story": "Odd final sheet dropped",
+        "witness": "ink(sheets(5)) -> 21"
+      },
+      {
+        "function": "ink",
+        "original": "units * 7",
+        "replacement": "units * 6",
+        "story": "Previous rate cached",
+        "witness": "ink(sheets(10)) -> 35"
+      }
+    ],
+    "checks": [
+      "ink(sheets(500)) -> 1750",
+      "sheets(1.5) -> ValueError"
+    ],
+    "root": {
+      "expression": "ink(sheets(pages))",
+      "tests": [
+        "ink(sheets(3)) -> 14",
+        "ink(sheets(2)) -> 7",
+        "ink(sheets(4)) -> 14"
+      ],
+      "purpose": "returns the total in cents for one order."
+    }
+  },
+  {
+    "slug": "cascade02-locker",
+    "title": "Station locker",
+    "intent": "Compute a locker charge after the free interval. Partial hours count. Apply the cap once.",
+    "features": {
+      "Meter": {
+        "goal": "remove free minutes",
+        "after": [],
+        "ops": [
+          "metered(minutes)"
+        ]
+      },
+      "Tariff": {
+        "goal": "apply hourly rate and daily ceiling",
+        "after": [
+          "Meter"
+        ],
+        "ops": [
+          "charge(elapsed)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Meter",
+        "owner": "Meter",
+        "kind": "Refusal",
+        "op": "metered(minutes)",
+        "when": "type(minutes) is not int or minutes < 0 or minutes > 1440",
+        "expr": "ValueError",
+        "description": "minutes must be an integer from 0 through 1440 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "metered(1441) -> ValueError",
+          "metered(1440) -> 1425",
+          "metered(-1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`metered(minutes)` minutes must be an integer from 0 through 1440 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Meter",
+        "owner": "Meter",
+        "kind": "Calculation",
+        "op": "metered(minutes)",
+        "when": "-",
+        "expr": "result = max(0, minutes - 15)",
+        "description": "deducts the first 15 minutes and clamps the rest at zero.",
+        "tests": [
+          "metered(15) -> 0",
+          "metered(16) -> 1",
+          "metered(10) -> 0"
+        ],
+        "witness": "val",
+        "source": "`metered(minutes)` deducts the first 15 minutes and clamps the rest at zero."
+      },
+      {
+        "id": "R03.1-Tariff",
+        "owner": "Tariff",
+        "kind": "Refusal",
+        "op": "charge(elapsed)",
+        "when": "type(elapsed) is not int or elapsed < 0 or elapsed > 1440",
+        "expr": "ValueError",
+        "description": "elapsed must be an integer from 0 through 1440 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "charge(-1) -> ValueError",
+          "charge(0) -> 0",
+          "charge(False) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`charge(elapsed)` elapsed must be an integer from 0 through 1440 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R04.1-Tariff",
+        "owner": "Tariff",
+        "kind": "Part",
+        "op": "charge(elapsed)",
+        "when": "-",
+        "expr": "raw = 120 * ceil(elapsed / 60)",
+        "description": "uses 120 cents per started hour.",
+        "tests": [
+          "charge(60) -> 120",
+          "charge(61) -> 240",
+          "charge(59) -> 120"
+        ],
+        "witness": "val",
+        "source": "`charge(elapsed)` uses 120 cents per started hour."
+      },
+      {
+        "id": "R05.1-Tariff",
+        "owner": "Tariff",
+        "kind": "Calculation",
+        "op": "charge(elapsed)",
+        "when": "-",
+        "expr": "result = min(raw, 550)",
+        "description": "caps one charge at 550 cents.",
+        "tests": [
+          "charge(241) -> 550",
+          "charge(240) -> 480",
+          "charge(900) -> 550"
+        ],
+        "witness": "val",
+        "source": "`charge(elapsed)` caps one charge at 550 cents."
+      },
+      {
+        "id": "R06.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "charge(metered(minutes))",
+        "description": "computes a single visit charge in cents.",
+        "tests": [
+          "charge(metered(76)) -> 240",
+          "charge(metered(75)) -> 120",
+          "charge(metered(90)) -> 240"
+        ],
+        "witness": "val",
+        "source": "`charge(metered(minutes))` computes a single visit charge in cents."
+      }
+    ],
+    "faults": [
+      {
+        "function": "metered",
+        "original": "minutes - 15",
+        "replacement": "minutes - 10",
+        "story": "Old grace window",
+        "witness": "charge(metered(13)) -> 0"
+      },
+      {
+        "function": "charge",
+        "original": "min(raw, 550)",
+        "replacement": "min(raw, 600)",
+        "story": "Cap rounded to a whole hour",
+        "witness": "charge(metered(256)) -> 550"
+      }
+    ],
+    "checks": [
+      "charge(metered(0)) -> 0",
+      "charge(metered(255)) -> 480"
+    ],
+    "root": {
+      "expression": "charge(metered(minutes))",
+      "tests": [
+        "charge(metered(76)) -> 240",
+        "charge(metered(75)) -> 120",
+        "charge(metered(90)) -> 240"
+      ],
+      "purpose": "computes a single visit charge in cents."
+    }
+  },
+  {
+    "slug": "cascade03-parcel",
+    "title": "Parcel console",
+    "intent": "Bill the larger of scale weight and dimensional weight. Convert cubic centimetres into billable kilograms exactly once.",
+    "features": {
+      "Volume": {
+        "goal": "convert volume to kilograms",
+        "after": [],
+        "ops": [
+          "bulk(cc)"
+        ]
+      },
+      "Mass": {
+        "goal": "select billable kilograms",
+        "after": [
+          "Volume"
+        ],
+        "ops": [
+          "heavier(measured, dimensional)"
+        ]
+      },
+      "Postage": {
+        "goal": "quote one parcel",
+        "after": [
+          "Mass"
+        ],
+        "ops": [
+          "postage(kg)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Volume",
+        "owner": "Volume",
+        "kind": "Refusal",
+        "op": "bulk(cc)",
+        "when": "type(cc) is not int or cc < 0 or cc > 50000",
+        "expr": "ValueError",
+        "description": "cc must be an integer from 0 through 50000 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "bulk(50001) -> ValueError",
+          "bulk(50000) -> 10",
+          "bulk(-1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`bulk(cc)` cc must be an integer from 0 through 50000 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Volume",
+        "owner": "Volume",
+        "kind": "Calculation",
+        "op": "bulk(cc)",
+        "when": "-",
+        "expr": "result = ceil(cc / 5000)",
+        "description": "allows 5000 cubic centimetres per kilogram, rounding up.",
+        "tests": [
+          "bulk(5001) -> 2",
+          "bulk(5000) -> 1",
+          "bulk(8000) -> 2"
+        ],
+        "witness": "val",
+        "source": "`bulk(cc)` allows 5000 cubic centimetres per kilogram, rounding up."
+      },
+      {
+        "id": "R03.1-Mass",
+        "owner": "Mass",
+        "kind": "Refusal",
+        "op": "heavier(measured, dimensional)",
+        "when": "type(measured) is not int or measured < 1 or measured > 20",
+        "expr": "ValueError",
+        "description": "measured must be an integer from 1 through 20 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "heavier(0, 1) -> ValueError",
+          "heavier(1, 1) -> 1",
+          "heavier(21, 2) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`heavier(measured, dimensional)` measured must be an integer from 1 through 20 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R04.1-Mass",
+        "owner": "Mass",
+        "kind": "Refusal",
+        "op": "heavier(measured, dimensional)",
+        "when": "type(dimensional) is not int or dimensional < 0 or dimensional > 10",
+        "expr": "ValueError",
+        "description": "dimensional must be an integer from 0 through 10 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "heavier(1, 11) -> ValueError",
+          "heavier(1, 10) -> 10",
+          "heavier(1, -1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`heavier(measured, dimensional)` dimensional must be an integer from 0 through 10 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R05.1-Mass",
+        "owner": "Mass",
+        "kind": "Calculation",
+        "op": "heavier(measured, dimensional)",
+        "when": "-",
+        "expr": "result = max(measured, dimensional)",
+        "description": "chooses the greater weight.",
+        "tests": [
+          "heavier(3, 1) -> 3",
+          "heavier(3, 4) -> 4",
+          "heavier(1, 3) -> 3"
+        ],
+        "witness": "val",
+        "source": "`heavier(measured, dimensional)` chooses the greater weight."
+      },
+      {
+        "id": "R06.1-Postage",
+        "owner": "Postage",
+        "kind": "Refusal",
+        "op": "postage(kg)",
+        "when": "type(kg) is not int or kg < 1 or kg > 20",
+        "expr": "ValueError",
+        "description": "kg must be an integer from 1 through 20 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "postage(0) -> ValueError",
+          "postage(1) -> 375",
+          "postage(21) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`postage(kg)` kg must be an integer from 1 through 20 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R07.1-Postage",
+        "owner": "Postage",
+        "kind": "Calculation",
+        "op": "postage(kg)",
+        "when": "-",
+        "expr": "result = 300 + 75 * kg",
+        "description": "adds a flat 300 cents to 75 cents per kilogram.",
+        "tests": [
+          "postage(2) -> 450",
+          "postage(3) -> 525",
+          "postage(3); postage(2) -> 450"
+        ],
+        "witness": "val",
+        "source": "`postage(kg)` adds a flat 300 cents to 75 cents per kilogram."
+      },
+      {
+        "id": "R08.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "postage(heavier(measured, dimensional))",
+        "description": "is a required intermediate handoff in the complete ROOT expression below.",
+        "tests": [
+          "postage(heavier(2, 3)) -> 525",
+          "postage(heavier(2, 2)) -> 450",
+          "postage(heavier(3, 1)) -> 525"
+        ],
+        "witness": "val",
+        "source": "`postage(heavier(measured, dimensional))` is a required intermediate handoff in the complete ROOT expression below."
+      }
+    ],
+    "faults": [
+      {
+        "function": "bulk",
+        "original": "5000)",
+        "replacement": "4000)",
+        "story": "Carrier divisor from another service",
+        "witness": "postage(heavier(1, bulk(4500))) -> 375"
+      },
+      {
+        "function": "heavier",
+        "original": "max(measured, dimensional)",
+        "replacement": "measured",
+        "story": "Box dimensions ignored",
+        "witness": "postage(heavier(2, bulk(12500))) -> 525"
+      }
+    ],
+    "checks": [
+      "postage(heavier(20, bulk(0))) -> 1800"
+    ],
+    "root": {
+      "expression": "postage(heavier(measured, bulk(cc)))",
+      "tests": [
+        "postage(heavier(1, bulk(5001))) -> 450",
+        "postage(heavier(1, bulk(5000))) -> 375",
+        "postage(heavier(2, bulk(0))) -> 450"
+      ],
+      "purpose": "quotes cents from measured kilograms and volume."
+    }
+  },
+  {
+    "slug": "cascade04-shift",
+    "title": "Shift clock",
+    "intent": "Settle a shift in a repeating 24-hour rota. Equal clock times mean a zero shift. Breaks must fit in the shift.",
+    "features": {
+      "Clock": {
+        "goal": "resolve overnight duration",
+        "after": [],
+        "ops": [
+          "span(start, finish)"
+        ]
+      },
+      "Breaks": {
+        "goal": "remove recorded break",
+        "after": [
+          "Clock"
+        ],
+        "ops": [
+          "net(duration, rest)"
+        ]
+      },
+      "Blocks": {
+        "goal": "report started quarter hours",
+        "after": [
+          "Breaks"
+        ],
+        "ops": [
+          "quarters(worked)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Clock",
+        "owner": "Clock",
+        "kind": "Refusal",
+        "op": "span(start, finish)",
+        "when": "type(start) is not int or start < 0 or start > 1439",
+        "expr": "ValueError",
+        "description": "start must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "span(-1, 0) -> ValueError",
+          "span(0, 0) -> 0",
+          "span(1440, 0) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`span(start, finish)` start must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Clock",
+        "owner": "Clock",
+        "kind": "Refusal",
+        "op": "span(start, finish)",
+        "when": "type(finish) is not int or finish < 0 or finish > 1439",
+        "expr": "ValueError",
+        "description": "finish must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "span(0, -1) -> ValueError",
+          "span(0, 0) -> 0",
+          "span(0, 1440) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`span(start, finish)` finish must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R03.1-Clock",
+        "owner": "Clock",
+        "kind": "Calculation",
+        "op": "span(start, finish)",
+        "when": "finish < start",
+        "expr": "result = finish - start + 1440",
+        "description": "wraps once at midnight when finish precedes start.",
+        "tests": [
+          "span(1400, 10) -> 50",
+          "span(1400, 11) -> 51",
+          "span(1410, 20) -> 50"
+        ],
+        "witness": "val",
+        "source": "`span(start, finish)` wraps once at midnight when finish precedes start."
+      },
+      {
+        "id": "R04.1-Clock",
+        "owner": "Clock",
+        "kind": "Calculation",
+        "op": "span(start, finish)",
+        "when": "otherwise",
+        "expr": "result = finish - start",
+        "description": "otherwise returns the direct difference.",
+        "tests": [
+          "span(20, 20) -> 0",
+          "span(20, 21) -> 1",
+          "span(30, 30) -> 0"
+        ],
+        "witness": "val",
+        "source": "`span(start, finish)` otherwise returns the direct difference."
+      },
+      {
+        "id": "R05.1-Breaks",
+        "owner": "Breaks",
+        "kind": "Refusal",
+        "op": "net(duration, rest)",
+        "when": "type(duration) is not int or duration < 0 or duration > 1439",
+        "expr": "ValueError",
+        "description": "duration must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "net(-1, 0) -> ValueError",
+          "net(0, 0) -> 0",
+          "net(1440, 0) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`net(duration, rest)` duration must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R06.1-Breaks",
+        "owner": "Breaks",
+        "kind": "Refusal",
+        "op": "net(duration, rest)",
+        "when": "type(rest) is not int or rest < 0 or rest > 1439",
+        "expr": "ValueError",
+        "description": "rest must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "net(4, -1) -> ValueError",
+          "net(4, 0) -> 4",
+          "net(4, True) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`net(duration, rest)` rest must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R07.1-Breaks",
+        "owner": "Breaks",
+        "kind": "Refusal",
+        "op": "net(duration, rest)",
+        "when": "rest > duration",
+        "expr": "ValueError",
+        "description": "raises ValueError for a break longer than the shift.",
+        "tests": [
+          "net(3, 4) -> ValueError",
+          "net(3, 3) -> 0",
+          "net(0, 1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`net(duration, rest)` raises ValueError for a break longer than the shift."
+      },
+      {
+        "id": "R08.1-Breaks",
+        "owner": "Breaks",
+        "kind": "Calculation",
+        "op": "net(duration, rest)",
+        "when": "-",
+        "expr": "result = duration - rest",
+        "description": "returns minutes actually worked.",
+        "tests": [
+          "net(60, 10) -> 50",
+          "net(60, 11) -> 49",
+          "net(70, 20) -> 50"
+        ],
+        "witness": "val",
+        "source": "`net(duration, rest)` returns minutes actually worked."
+      },
+      {
+        "id": "R09.1-Blocks",
+        "owner": "Blocks",
+        "kind": "Refusal",
+        "op": "quarters(worked)",
+        "when": "type(worked) is not int or worked < 0 or worked > 1439",
+        "expr": "ValueError",
+        "description": "worked must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "quarters(-1) -> ValueError",
+          "quarters(0) -> 0",
+          "quarters(1440) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`quarters(worked)` worked must be an integer from 0 through 1439 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R10.1-Blocks",
+        "owner": "Blocks",
+        "kind": "Calculation",
+        "op": "quarters(worked)",
+        "when": "-",
+        "expr": "result = ceil(worked / 15)",
+        "description": "rounds worked minutes up to quarter hours.",
+        "tests": [
+          "quarters(16) -> 2",
+          "quarters(15) -> 1",
+          "quarters(30) -> 2"
+        ],
+        "witness": "val",
+        "source": "`quarters(worked)` rounds worked minutes up to quarter hours."
+      },
+      {
+        "id": "R11.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "quarters(net(duration, rest))",
+        "description": "is a required intermediate handoff in the complete ROOT expression below.",
+        "tests": [
+          "quarters(net(30, 14)) -> 2",
+          "quarters(net(30, 15)) -> 1",
+          "quarters(net(20, 4)) -> 2"
+        ],
+        "witness": "val",
+        "source": "`quarters(net(duration, rest))` is a required intermediate handoff in the complete ROOT expression below."
+      }
+    ],
+    "faults": [
+      {
+        "function": "span",
+        "original": "finish < start",
+        "replacement": "finish <= start",
+        "story": "Equal ends interpreted as next day",
+        "witness": "span(300, 300) -> 0"
+      },
+      {
+        "function": "net",
+        "original": "rest > duration",
+        "replacement": "rest >= duration",
+        "story": "Fully unpaid shift rejected",
+        "witness": "quarters(net(span(5, 20), 15)) -> 0"
+      }
+    ],
+    "checks": [
+      "quarters(net(span(1439, 0), 2)) -> ValueError"
+    ],
+    "root": {
+      "expression": "quarters(net(span(start, finish), rest))",
+      "tests": [
+        "quarters(net(span(1430, 20), 14)) -> 2",
+        "quarters(net(span(1430, 20), 15)) -> 1",
+        "quarters(net(span(10, 40), 14)) -> 2"
+      ],
+      "purpose": "subtracts the break before rounding."
+    }
+  },
+  {
+    "slug": "cascade05-gallery",
+    "title": "Gallery wall",
+    "intent": "Project image sizes onto a thumbnail strip. Fit the width into a 160 px cell, centre it, and calculate the right boundary exclusive of the last pixel.",
+    "features": {
+      "Fit": {
+        "goal": "clamp image width",
+        "after": [],
+        "ops": [
+          "fit(width)"
+        ]
+      },
+      "Inset": {
+        "goal": "compute left padding",
+        "after": [
+          "Fit"
+        ],
+        "ops": [
+          "inset(px)"
+        ]
+      },
+      "Edge": {
+        "goal": "project right boundary",
+        "after": [
+          "Fit",
+          "Inset"
+        ],
+        "ops": [
+          "right(left, size)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Fit",
+        "owner": "Fit",
+        "kind": "Refusal",
+        "op": "fit(width)",
+        "when": "type(width) is not int or width < 1 or width > 4096",
+        "expr": "ValueError",
+        "description": "width must be an integer from 1 through 4096 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "fit(0) -> ValueError",
+          "fit(1) -> 1",
+          "fit(4097) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`fit(width)` width must be an integer from 1 through 4096 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Fit",
+        "owner": "Fit",
+        "kind": "Calculation",
+        "op": "fit(width)",
+        "when": "-",
+        "expr": "result = min(width, 160)",
+        "description": "preserves smaller widths and clips larger widths at 160 pixels.",
+        "tests": [
+          "fit(200) -> 160",
+          "fit(159) -> 159",
+          "fit(160) -> 160"
+        ],
+        "witness": "val",
+        "source": "`fit(width)` preserves smaller widths and clips larger widths at 160 pixels."
+      },
+      {
+        "id": "R03.1-Inset",
+        "owner": "Inset",
+        "kind": "Refusal",
+        "op": "inset(px)",
+        "when": "type(px) is not int or px < 1 or px > 160",
+        "expr": "ValueError",
+        "description": "px must be an integer from 1 through 160 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "inset(0) -> ValueError",
+          "inset(1) -> 79",
+          "inset(161) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`inset(px)` px must be an integer from 1 through 160 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R04.1-Inset",
+        "owner": "Inset",
+        "kind": "Calculation",
+        "op": "inset(px)",
+        "when": "-",
+        "expr": "result = (160 - px) // 2",
+        "description": "puts any spare odd pixel on the right.",
+        "tests": [
+          "inset(99) -> 30",
+          "inset(98) -> 31",
+          "inset(100) -> 30"
+        ],
+        "witness": "val",
+        "source": "`inset(px)` puts any spare odd pixel on the right."
+      },
+      {
+        "id": "R05.1-Edge",
+        "owner": "Edge",
+        "kind": "Refusal",
+        "op": "right(left, size)",
+        "when": "type(left) is not int or left < 0 or left > 79",
+        "expr": "ValueError",
+        "description": "left must be an integer from 0 through 79 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "right(-1, 2) -> ValueError",
+          "right(0, 2) -> 2",
+          "right(80, 2) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`right(left, size)` left must be an integer from 0 through 79 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R06.1-Edge",
+        "owner": "Edge",
+        "kind": "Refusal",
+        "op": "right(left, size)",
+        "when": "type(size) is not int or size < 1 or size > 160",
+        "expr": "ValueError",
+        "description": "size must be an integer from 1 through 160 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "right(1, 0) -> ValueError",
+          "right(1, 1) -> 2",
+          "right(1, 161) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`right(left, size)` size must be an integer from 1 through 160 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R07.1-Edge",
+        "owner": "Edge",
+        "kind": "Calculation",
+        "op": "right(left, size)",
+        "when": "-",
+        "expr": "result = left + size",
+        "description": "adds the fitted width to its left inset without subtracting one.",
+        "tests": [
+          "right(30, 99) -> 129",
+          "right(30, 100) -> 130",
+          "right(29, 100) -> 129"
+        ],
+        "witness": "val",
+        "source": "`right(left, size)` adds the fitted width to its left inset without subtracting one."
+      },
+      {
+        "id": "R08.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "inset(fit(width))",
+        "description": "is a required intermediate handoff in the complete ROOT expression below.",
+        "tests": [
+          "inset(fit(100)) -> 30",
+          "inset(fit(101)) -> 29",
+          "inset(fit(99)) -> 30"
+        ],
+        "witness": "val",
+        "source": "`inset(fit(width))` is a required intermediate handoff in the complete ROOT expression below."
+      }
+    ],
+    "faults": [
+      {
+        "function": "inset",
+        "original": "(160 - px) // 2",
+        "replacement": "(161 - px) // 2",
+        "story": "Odd gap placed on the left",
+        "witness": "right(inset(fit(101)), fit(101)) -> 130"
+      },
+      {
+        "function": "right",
+        "original": "left + size",
+        "replacement": "left + size - 1",
+        "story": "Inclusive edge sent to a half-open drawing API",
+        "witness": "right(inset(fit(900)), fit(900)) -> 160"
+      }
+    ],
+    "checks": [
+      "right(inset(fit(1)), fit(1)) -> 80"
+    ],
+    "root": {
+      "expression": "right(inset(fit(width)), fit(width))",
+      "tests": [
+        "right(inset(fit(99)), fit(99)) -> 129",
+        "right(inset(fit(100)), fit(100)) -> 130",
+        "right(inset(fit(98)), fit(98)) -> 129"
+      ],
+      "purpose": "passes the same fitted width to both uses."
+    }
+  },
+  {
+    "slug": "cascade06-pickup",
+    "title": "Pickup desk",
+    "intent": "Convert requested cartons to pieces, reserve from the same shelf across orders, and allow cancellations up to its original capacity.",
+    "features": {
+      "Pack": {
+        "goal": "convert cartons to pieces",
+        "after": [],
+        "ops": [
+          "pieces(cartons)"
+        ]
+      },
+      "Shelf": {
+        "goal": "hold stock between requests",
+        "after": [
+          "Pack"
+        ],
+        "ops": [
+          "reserve(qty)",
+          "release(qty)",
+          "available()"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Pack",
+        "owner": "Pack",
+        "kind": "Refusal",
+        "op": "pieces(cartons)",
+        "when": "type(cartons) is not int or cartons < 1 or cartons > 8",
+        "expr": "ValueError",
+        "description": "cartons must be an integer from 1 through 8 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "pieces(0) -> ValueError",
+          "pieces(1) -> 6",
+          "pieces(9) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`pieces(cartons)` cartons must be an integer from 1 through 8 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Pack",
+        "owner": "Pack",
+        "kind": "Calculation",
+        "op": "pieces(cartons)",
+        "when": "-",
+        "expr": "result = cartons * 6",
+        "description": "returns six pieces per carton.",
+        "tests": [
+          "pieces(2) -> 12",
+          "pieces(1) -> 6",
+          "pieces(1); pieces(2) -> 12"
+        ],
+        "witness": "val",
+        "source": "`pieces(cartons)` returns six pieces per carton."
+      },
+      {
+        "id": "R03.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Kept thing",
+        "op": "-",
+        "when": "-",
+        "expr": "stock = 48",
+        "description": "starts with 48 pieces on a fresh shelf.",
+        "tests": [
+          "available() -> 48",
+          "reserve(1); available() -> 47",
+          "available(); available() -> 48"
+        ],
+        "witness": "val",
+        "source": "`stock = 48` starts with 48 pieces on a fresh shelf."
+      },
+      {
+        "id": "R04.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Refusal",
+        "op": "reserve(qty)",
+        "when": "type(qty) is not int or qty < 1 or qty > 48",
+        "expr": "ValueError",
+        "description": "qty must be an integer from 1 through 48 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "reserve(0) -> ValueError",
+          "reserve(1) -> 47",
+          "reserve(49) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`reserve(qty)` qty must be an integer from 1 through 48 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R05.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Refusal",
+        "op": "reserve(qty)",
+        "when": "otherwise, qty > stock",
+        "expr": "PermissionError",
+        "description": "raises PermissionError when too few remain. Check input validity first.",
+        "tests": [
+          "reserve(42); reserve(7) -> PermissionError",
+          "reserve(42); reserve(6) -> 0",
+          "reserve(48); reserve(1) -> PermissionError"
+        ],
+        "witness": "sig",
+        "source": "`reserve(qty)` raises PermissionError when too few remain. Check input validity first."
+      },
+      {
+        "id": "R06.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Transition",
+        "op": "reserve(qty)",
+        "when": "-",
+        "expr": "stock = stock - qty",
+        "description": "removes requested pieces once.",
+        "tests": [
+          "reserve(12); available() -> 36",
+          "reserve(11); available() -> 37",
+          "reserve(6); reserve(6); available() -> 36"
+        ],
+        "witness": "state",
+        "source": "`reserve(qty)` removes requested pieces once."
+      },
+      {
+        "id": "R07.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Calculation",
+        "op": "reserve(qty)",
+        "when": "-",
+        "expr": "result = stock",
+        "description": "returns remaining stock.",
+        "tests": [
+          "reserve(5) -> 43",
+          "reserve(4) -> 44",
+          "reserve(1); reserve(4) -> 43"
+        ],
+        "witness": "val",
+        "source": "`reserve(qty)` returns remaining stock."
+      },
+      {
+        "id": "R08.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Refusal",
+        "op": "release(qty)",
+        "when": "type(qty) is not int or qty < 1 or qty > 48",
+        "expr": "ValueError",
+        "description": "qty must be an integer from 1 through 48 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "release(0) -> ValueError",
+          "reserve(1); release(1) -> 48",
+          "release(49) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`release(qty)` qty must be an integer from 1 through 48 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R09.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Refusal",
+        "op": "release(qty)",
+        "when": "otherwise, stock + qty > 48",
+        "expr": "OverflowError",
+        "description": "raises OverflowError if the return exceeds capacity. Check input validity first.",
+        "tests": [
+          "release(1) -> OverflowError",
+          "reserve(1); release(1) -> 48",
+          "reserve(1); release(2) -> OverflowError"
+        ],
+        "witness": "sig",
+        "source": "`release(qty)` raises OverflowError if the return exceeds capacity. Check input validity first."
+      },
+      {
+        "id": "R10.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Transition",
+        "op": "release(qty)",
+        "when": "-",
+        "expr": "stock = stock + qty",
+        "description": "restores pieces once.",
+        "tests": [
+          "reserve(5); release(3); available() -> 46",
+          "reserve(5); release(2); available() -> 45",
+          "reserve(3); release(1); available() -> 46"
+        ],
+        "witness": "state",
+        "source": "`release(qty)` restores pieces once."
+      },
+      {
+        "id": "R11.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Calculation",
+        "op": "release(qty)",
+        "when": "-",
+        "expr": "result = stock",
+        "description": "returns restored stock.",
+        "tests": [
+          "reserve(5); release(4) -> 47",
+          "reserve(5); release(3) -> 46",
+          "reserve(2); release(1) -> 47"
+        ],
+        "witness": "state",
+        "source": "`release(qty)` returns restored stock."
+      },
+      {
+        "id": "R12.1-Shelf",
+        "owner": "Shelf",
+        "kind": "Calculation",
+        "op": "available()",
+        "when": "-",
+        "expr": "result = stock",
+        "description": "observes stock without changing it.",
+        "tests": [
+          "available() -> 48",
+          "reserve(2); available() -> 46",
+          "reserve(2); release(2); available() -> 48"
+        ],
+        "witness": "val",
+        "source": "`available()` observes stock without changing it."
+      },
+      {
+        "owner": "Shelf",
+        "kind": "Order",
+        "op": "-",
+        "when": "-",
+        "expr": "reserve, release",
+        "description": "must run in request order. A refused call leaves the prior state intact.",
+        "tests": [
+          "reserve(4); release(2); available() -> 46",
+          "release(2); reserve(4); available() -> 44",
+          "reserve(6); release(4); available() -> 46"
+        ],
+        "witness": "state",
+        "id": "R13.1-Shelf",
+        "source": "`reserve, release` must run in request order. A refused call leaves the prior state intact."
+      },
+      {
+        "id": "R14.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "reserve(pieces(cartons))",
+        "description": "reserves complete cartons against current stock.",
+        "tests": [
+          "reserve(pieces(3)) -> 30",
+          "reserve(pieces(2)) -> 36",
+          "reserve(pieces(1)); reserve(pieces(2)) -> 30"
+        ],
+        "witness": "val",
+        "source": "`reserve(pieces(cartons))` reserves complete cartons against current stock."
+      }
+    ],
+    "faults": [
+      {
+        "function": "reserve",
+        "original": "qty > stock",
+        "replacement": "qty >= stock",
+        "story": "Exact sellout refused",
+        "witness": "reserve(pieces(8)) -> 0"
+      },
+      {
+        "function": "release",
+        "original": "stock + qty > 48",
+        "replacement": "stock + qty >= 48",
+        "story": "A full return fails",
+        "witness": "reserve(pieces(2)); release(12) -> 48"
+      }
+    ],
+    "checks": [
+      "reserve(47); reserve(2); available() -> 1",
+      "release(2); available() -> 48"
+    ],
+    "root": {
+      "expression": "reserve(pieces(cartons))",
+      "tests": [
+        "reserve(pieces(3)) -> 30",
+        "reserve(pieces(2)) -> 36",
+        "reserve(pieces(1)); reserve(pieces(2)) -> 30"
+      ],
+      "purpose": "reserves complete cartons against current stock."
+    }
+  },
+  {
+    "slug": "cascade07-printshop",
+    "title": "Print shop",
+    "intent": "Charge for monochrome sheets and colour pages separately. Add a handling charge once for nonempty orders. No page belongs to both counts.",
+    "features": {
+      "Mono": {
+        "goal": "price monochrome sheets",
+        "after": [],
+        "ops": [
+          "mono(pages)"
+        ]
+      },
+      "Colour": {
+        "goal": "price colour pages",
+        "after": [],
+        "ops": [
+          "colour(count)"
+        ]
+      },
+      "Subtotal": {
+        "goal": "combine independent charges",
+        "after": [
+          "Mono",
+          "Colour"
+        ],
+        "ops": [
+          "combine(black, rgb)"
+        ]
+      },
+      "Invoice": {
+        "goal": "apply one handling charge",
+        "after": [
+          "Subtotal"
+        ],
+        "ops": [
+          "due(subtotal)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Mono",
+        "owner": "Mono",
+        "kind": "Refusal",
+        "op": "mono(pages)",
+        "when": "type(pages) is not int or pages < 0 or pages > 200",
+        "expr": "ValueError",
+        "description": "pages must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "mono(-1) -> ValueError",
+          "mono(0) -> 0",
+          "mono(201) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`mono(pages)` pages must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Mono",
+        "owner": "Mono",
+        "kind": "Calculation",
+        "op": "mono(pages)",
+        "when": "-",
+        "expr": "result = 8 * ceil(pages / 2)",
+        "description": "bills 8 cents per started pair of monochrome pages.",
+        "tests": [
+          "mono(3) -> 16",
+          "mono(2) -> 8",
+          "mono(4) -> 16"
+        ],
+        "witness": "val",
+        "source": "`mono(pages)` bills 8 cents per started pair of monochrome pages."
+      },
+      {
+        "id": "R03.1-Colour",
+        "owner": "Colour",
+        "kind": "Refusal",
+        "op": "colour(count)",
+        "when": "type(count) is not int or count < 0 or count > 200",
+        "expr": "ValueError",
+        "description": "count must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "colour(201) -> ValueError",
+          "colour(200) -> 6000",
+          "colour(-1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`colour(count)` count must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R04.1-Colour",
+        "owner": "Colour",
+        "kind": "Calculation",
+        "op": "colour(count)",
+        "when": "-",
+        "expr": "result = 30 * count",
+        "description": "charges 30 cents per colour page.",
+        "tests": [
+          "colour(1) -> 30",
+          "colour(2) -> 60",
+          "colour(0); colour(1) -> 30"
+        ],
+        "witness": "val",
+        "source": "`colour(count)` charges 30 cents per colour page."
+      },
+      {
+        "id": "R05.1-Subtotal",
+        "owner": "Subtotal",
+        "kind": "Refusal",
+        "op": "combine(black, rgb)",
+        "when": "type(black) is not int or black < 0 or black > 800",
+        "expr": "ValueError",
+        "description": "black must be an integer from 0 through 800 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "combine(-1, 0) -> ValueError",
+          "combine(0, 0) -> 0",
+          "combine(801, 0) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`combine(black, rgb)` black must be an integer from 0 through 800 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R06.1-Subtotal",
+        "owner": "Subtotal",
+        "kind": "Refusal",
+        "op": "combine(black, rgb)",
+        "when": "type(rgb) is not int or rgb < 0 or rgb > 6000",
+        "expr": "ValueError",
+        "description": "rgb must be an integer from 0 through 6000 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "combine(0, 6001) -> ValueError",
+          "combine(0, 6000) -> 6000",
+          "combine(0, -1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`combine(black, rgb)` rgb must be an integer from 0 through 6000 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R07.1-Subtotal",
+        "owner": "Subtotal",
+        "kind": "Calculation",
+        "op": "combine(black, rgb)",
+        "when": "-",
+        "expr": "result = black + rgb",
+        "description": "adds both cent amounts.",
+        "tests": [
+          "combine(8, 30) -> 38",
+          "combine(8, 60) -> 68",
+          "combine(0, 38) -> 38"
+        ],
+        "witness": "val",
+        "source": "`combine(black, rgb)` adds both cent amounts."
+      },
+      {
+        "id": "R08.1-Invoice",
+        "owner": "Invoice",
+        "kind": "Refusal",
+        "op": "due(subtotal)",
+        "when": "type(subtotal) is not int or subtotal < 0 or subtotal > 6800",
+        "expr": "ValueError",
+        "description": "subtotal must be an integer from 0 through 6800 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "due(-1) -> ValueError",
+          "due(0) -> 0",
+          "due(6801) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`due(subtotal)` subtotal must be an integer from 0 through 6800 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R09.1-Invoice",
+        "owner": "Invoice",
+        "kind": "Calculation",
+        "op": "due(subtotal)",
+        "when": "subtotal == 0",
+        "expr": "result = 0",
+        "description": "returns zero for an empty order.",
+        "tests": [
+          "due(0) -> 0",
+          "due(1) -> 26",
+          "due(1); due(0) -> 0"
+        ],
+        "witness": "val",
+        "source": "`due(subtotal)` returns zero for an empty order."
+      },
+      {
+        "id": "R10.1-Invoice",
+        "owner": "Invoice",
+        "kind": "Calculation",
+        "op": "due(subtotal)",
+        "when": "otherwise",
+        "expr": "result = subtotal + 25",
+        "description": "adds 25 cents on nonempty orders.",
+        "tests": [
+          "due(38) -> 63",
+          "due(39) -> 64",
+          "due(0); due(38) -> 63"
+        ],
+        "witness": "val",
+        "source": "`due(subtotal)` adds 25 cents on nonempty orders."
+      },
+      {
+        "id": "R11.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "due(combine(black, rgb))",
+        "description": "is a required intermediate handoff in the complete ROOT expression below.",
+        "tests": [
+          "due(combine(8, 30)) -> 63",
+          "due(combine(8, 60)) -> 93",
+          "due(combine(38, 0)) -> 63"
+        ],
+        "witness": "val",
+        "source": "`due(combine(black, rgb))` is a required intermediate handoff in the complete ROOT expression below."
+      }
+    ],
+    "faults": [
+      {
+        "function": "combine",
+        "original": "black + rgb",
+        "replacement": "black",
+        "story": "Colour line lost on merge",
+        "witness": "due(combine(mono(0), colour(3))) -> 115"
+      },
+      {
+        "function": "due",
+        "original": "subtotal + 25",
+        "replacement": "subtotal + 50",
+        "story": "Handling charged by both branches",
+        "witness": "due(combine(mono(1), colour(1))) -> 63"
+      }
+    ],
+    "checks": [
+      "due(combine(mono(0), colour(0))) -> 0",
+      "due(combine(mono(200), colour(200))) -> 6825"
+    ],
+    "root": {
+      "expression": "due(combine(mono(pages), colour(count)))",
+      "tests": [
+        "due(combine(mono(3), colour(2))) -> 101",
+        "due(combine(mono(2), colour(2))) -> 93",
+        "due(combine(mono(4), colour(2))) -> 101"
+      ],
+      "purpose": "returns the complete amount in cents."
+    }
+  },
+  {
+    "slug": "cascade08-chart",
+    "title": "Activity chart",
+    "intent": "Return the top pixel of a bar in a small activity chart. A selection switches between two scales. Recompute the position even when the count is unchanged. The canvas origin is at the top.",
+    "features": {
+      "Scale": {
+        "goal": "select maximum",
+        "after": [],
+        "ops": [
+          "scale(view)"
+        ]
+      },
+      "Sample": {
+        "goal": "read current total",
+        "after": [],
+        "ops": [
+          "sample(base, extra)"
+        ]
+      },
+      "Bar": {
+        "goal": "project count into height",
+        "after": [
+          "Scale",
+          "Sample"
+        ],
+        "ops": [
+          "height(total, peak)"
+        ]
+      },
+      "Canvas": {
+        "goal": "invert into screen coordinates",
+        "after": [
+          "Bar"
+        ],
+        "ops": [
+          "top(pixels)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Scale",
+        "owner": "Scale",
+        "kind": "Refusal",
+        "op": "scale(view)",
+        "when": "type(view) is not int or view < 0 or view > 1",
+        "expr": "ValueError",
+        "description": "view must be an integer from 0 through 1 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "scale(-1) -> ValueError",
+          "scale(0) -> 100",
+          "scale(2) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`scale(view)` view must be an integer from 0 through 1 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Scale",
+        "owner": "Scale",
+        "kind": "Calculation",
+        "op": "scale(view)",
+        "when": "-",
+        "expr": "result = 100 + 100 * view",
+        "description": "uses a maximum of 100 in view zero and 200 in view one.",
+        "tests": [
+          "scale(1) -> 200",
+          "scale(0) -> 100",
+          "scale(0); scale(1) -> 200"
+        ],
+        "witness": "val",
+        "source": "`scale(view)` uses a maximum of 100 in view zero and 200 in view one."
+      },
+      {
+        "id": "R03.1-Sample",
+        "owner": "Sample",
+        "kind": "Refusal",
+        "op": "sample(base, extra)",
+        "when": "type(base) is not int or base < 0 or base > 200",
+        "expr": "ValueError",
+        "description": "base must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "sample(-1, 0) -> ValueError",
+          "sample(0, 0) -> 0",
+          "sample(201, 0) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`sample(base, extra)` base must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R04.1-Sample",
+        "owner": "Sample",
+        "kind": "Refusal",
+        "op": "sample(base, extra)",
+        "when": "type(extra) is not int or extra < 0 or extra > 200",
+        "expr": "ValueError",
+        "description": "extra must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "sample(1, -1) -> ValueError",
+          "sample(1, 0) -> 1",
+          "sample(1, 201) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`sample(base, extra)` extra must be an integer from 0 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R05.1-Sample",
+        "owner": "Sample",
+        "kind": "Calculation",
+        "op": "sample(base, extra)",
+        "when": "-",
+        "expr": "result = base + extra",
+        "description": "adds the new arrivals to the earlier count.",
+        "tests": [
+          "sample(10, 15) -> 25",
+          "sample(10, 14) -> 24",
+          "sample(25, 0) -> 25"
+        ],
+        "witness": "val",
+        "source": "`sample(base, extra)` adds the new arrivals to the earlier count."
+      },
+      {
+        "id": "R06.1-Bar",
+        "owner": "Bar",
+        "kind": "Refusal",
+        "op": "height(total, peak)",
+        "when": "type(total) is not int or total < 0 or total > 400",
+        "expr": "ValueError",
+        "description": "total must be an integer from 0 through 400 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "height(-1, 100) -> ValueError",
+          "height(0, 100) -> 0",
+          "height(401, 100) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`height(total, peak)` total must be an integer from 0 through 400 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R07.1-Bar",
+        "owner": "Bar",
+        "kind": "Refusal",
+        "op": "height(total, peak)",
+        "when": "type(peak) is not int or peak < 100 or peak > 200",
+        "expr": "ValueError",
+        "description": "peak must be an integer from 100 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "height(1, 99) -> ValueError",
+          "height(1, 100) -> 1",
+          "height(1, 201) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`height(total, peak)` peak must be an integer from 100 through 200 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R08.1-Bar",
+        "owner": "Bar",
+        "kind": "Calculation",
+        "op": "height(total, peak)",
+        "when": "-",
+        "expr": "result = min(100, (100 * total) // peak)",
+        "description": "floors proportional height in pixels and saturates at 100.",
+        "tests": [
+          "height(51, 200) -> 25",
+          "height(52, 200) -> 26",
+          "height(50, 200) -> 25"
+        ],
+        "witness": "val",
+        "source": "`height(total, peak)` floors proportional height in pixels and saturates at 100."
+      },
+      {
+        "id": "R09.1-Canvas",
+        "owner": "Canvas",
+        "kind": "Refusal",
+        "op": "top(pixels)",
+        "when": "type(pixels) is not int or pixels < 0 or pixels > 100",
+        "expr": "ValueError",
+        "description": "pixels must be an integer from 0 through 100 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "top(-1) -> ValueError",
+          "top(0) -> 110",
+          "top(101) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`top(pixels)` pixels must be an integer from 0 through 100 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R10.1-Canvas",
+        "owner": "Canvas",
+        "kind": "Calculation",
+        "op": "top(pixels)",
+        "when": "-",
+        "expr": "result = 110 - pixels",
+        "description": "uses the baseline y=110 and a top margin of ten pixels.",
+        "tests": [
+          "top(25) -> 85",
+          "top(26) -> 84",
+          "top(0); top(25) -> 85"
+        ],
+        "witness": "val",
+        "source": "`top(pixels)` uses the baseline y=110 and a top margin of ten pixels."
+      },
+      {
+        "id": "R11.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "top(height(total, peak))",
+        "description": "is a required intermediate handoff in the complete ROOT expression below.",
+        "tests": [
+          "top(height(50, 100)) -> 60",
+          "top(height(50, 200)) -> 85",
+          "top(height(100, 200)) -> 60"
+        ],
+        "witness": "val",
+        "source": "`top(height(total, peak))` is a required intermediate handoff in the complete ROOT expression below."
+      }
+    ],
+    "faults": [
+      {
+        "function": "scale",
+        "original": "100 + 100 * view",
+        "replacement": "100",
+        "story": "Scale left on the previous tab",
+        "witness": "top(height(sample(80, 10), scale(1))) -> 65"
+      },
+      {
+        "function": "top",
+        "original": "110 - pixels",
+        "replacement": "100 - pixels",
+        "story": "Top margin omitted after resize",
+        "witness": "top(height(sample(200, 199), scale(0))) -> 10"
+      }
+    ],
+    "checks": [
+      "top(height(sample(0, 0), scale(1))) -> 110",
+      "top(height(sample(100, 1), scale(1))) -> 60"
+    ],
+    "root": {
+      "expression": "top(height(sample(base, extra), scale(view)))",
+      "tests": [
+        "top(height(sample(30, 20), scale(0))) -> 60",
+        "top(height(sample(30, 20), scale(1))) -> 85",
+        "top(height(sample(25, 25), scale(0))) -> 60"
+      ],
+      "purpose": "uses the selected scale for the very same sample."
+    }
+  },
+  {
+    "slug": "cascade09-tickets",
+    "title": "Ticket window",
+    "intent": "Seat a party using a shared remaining inventory, quote in cents and undo the latest sale once. A declined sale must not replace the last accepted sale.",
+    "features": {
+      "Party": {
+        "goal": "validate group size",
+        "after": [],
+        "ops": [
+          "party(adults, minors)"
+        ]
+      },
+      "Window": {
+        "goal": "sell and undo seats",
+        "after": [
+          "Party"
+        ],
+        "ops": [
+          "sell(size)",
+          "undo()",
+          "seats()"
+        ]
+      },
+      "Boxoffice": {
+        "goal": "charge per sale",
+        "after": [
+          "Window"
+        ],
+        "ops": [
+          "price(sold)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Party",
+        "owner": "Party",
+        "kind": "Refusal",
+        "op": "party(adults, minors)",
+        "when": "type(adults) is not int or adults < 1 or adults > 6",
+        "expr": "ValueError",
+        "description": "adults must be an integer from 1 through 6 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "party(0, 1) -> ValueError",
+          "party(1, 1) -> 2",
+          "party(7, 0) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`party(adults, minors)` adults must be an integer from 1 through 6 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Party",
+        "owner": "Party",
+        "kind": "Refusal",
+        "op": "party(adults, minors)",
+        "when": "type(minors) is not int or minors < 0 or minors > 6",
+        "expr": "ValueError",
+        "description": "minors must be an integer from 0 through 6 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "party(1, -1) -> ValueError",
+          "party(1, 0) -> 1",
+          "party(1, 7) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`party(adults, minors)` minors must be an integer from 0 through 6 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R03.1-Party",
+        "owner": "Party",
+        "kind": "Calculation",
+        "op": "party(adults, minors)",
+        "when": "-",
+        "expr": "result = adults + minors",
+        "description": "counts each attendee once.",
+        "tests": [
+          "party(2, 3) -> 5",
+          "party(2, 4) -> 6",
+          "party(3, 2) -> 5"
+        ],
+        "witness": "val",
+        "source": "`party(adults, minors)` counts each attendee once."
+      },
+      {
+        "id": "R04.1-Window",
+        "owner": "Window",
+        "kind": "Kept thing",
+        "op": "-",
+        "when": "-",
+        "expr": "free = 12",
+        "description": "begins with twelve seats.",
+        "tests": [
+          "seats() -> 12",
+          "sell(2); seats() -> 10",
+          "seats(); seats() -> 12"
+        ],
+        "witness": "val",
+        "source": "`free = 12` begins with twelve seats."
+      },
+      {
+        "id": "R05.1-Window",
+        "owner": "Window",
+        "kind": "Kept thing",
+        "op": "-",
+        "when": "-",
+        "expr": "last = 0",
+        "description": "begins with no reversible sale.",
+        "tests": [
+          "undo() -> LookupError",
+          "sell(1); undo() -> 12",
+          "seats(); undo() -> LookupError"
+        ],
+        "witness": "sig",
+        "source": "`last = 0` begins with no reversible sale."
+      },
+      {
+        "id": "R06.1-Window",
+        "owner": "Window",
+        "kind": "Refusal",
+        "op": "sell(size)",
+        "when": "type(size) is not int or size < 1 or size > 12",
+        "expr": "ValueError",
+        "description": "size must be an integer from 1 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "sell(0) -> ValueError",
+          "sell(1) -> 1",
+          "sell(13) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`sell(size)` size must be an integer from 1 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R07.1-Window",
+        "owner": "Window",
+        "kind": "Refusal",
+        "op": "sell(size)",
+        "when": "otherwise, size > free",
+        "expr": "PermissionError",
+        "description": "raises PermissionError when the party will not fit. Check input validity first.",
+        "tests": [
+          "sell(10); sell(3) -> PermissionError",
+          "sell(10); sell(2) -> 2",
+          "sell(12); sell(1) -> PermissionError"
+        ],
+        "witness": "sig",
+        "source": "`sell(size)` raises PermissionError when the party will not fit. Check input validity first."
+      },
+      {
+        "id": "R08.1-Window",
+        "owner": "Window",
+        "kind": "Transition",
+        "op": "sell(size)",
+        "when": "-",
+        "expr": "free = free - size; last = size",
+        "description": "deducts seats and remembers just this party.",
+        "tests": [
+          "sell(5); seats() -> 7",
+          "sell(6); seats() -> 6",
+          "sell(2); sell(3); seats() -> 7"
+        ],
+        "witness": "state",
+        "source": "`sell(size)` deducts seats and remembers just this party."
+      },
+      {
+        "id": "R09.1-Window",
+        "owner": "Window",
+        "kind": "Calculation",
+        "op": "sell(size)",
+        "when": "-",
+        "expr": "result = size",
+        "description": "returns the number sold, never the remaining inventory.",
+        "tests": [
+          "sell(5) -> 5",
+          "sell(4) -> 4",
+          "sell(2); sell(5) -> 5"
+        ],
+        "witness": "val",
+        "source": "`sell(size)` returns the number sold, never the remaining inventory."
+      },
+      {
+        "id": "R10.1-Window",
+        "owner": "Window",
+        "kind": "Refusal",
+        "op": "undo()",
+        "when": "last == 0",
+        "expr": "LookupError",
+        "description": "raises LookupError without a reversible sale.",
+        "tests": [
+          "sell(1); undo(); undo() -> LookupError",
+          "sell(1); undo() -> 12",
+          "undo() -> LookupError"
+        ],
+        "witness": "sig",
+        "source": "`undo()` raises LookupError without a reversible sale."
+      },
+      {
+        "id": "R11.1-Window",
+        "owner": "Window",
+        "kind": "Transition",
+        "op": "undo()",
+        "when": "-",
+        "expr": "free = free + last; last = 0",
+        "description": "restores only the latest sale and clears undo history.",
+        "tests": [
+          "sell(2); sell(3); undo(); seats() -> 10",
+          "sell(1); sell(3); undo(); seats() -> 11",
+          "sell(2); sell(4); undo(); seats() -> 10"
+        ],
+        "witness": "state",
+        "source": "`undo()` restores only the latest sale and clears undo history."
+      },
+      {
+        "id": "R12.1-Window",
+        "owner": "Window",
+        "kind": "Calculation",
+        "op": "undo()",
+        "when": "-",
+        "expr": "result = free",
+        "description": "returns free seats after restoration.",
+        "tests": [
+          "sell(2); undo() -> 12",
+          "sell(1); sell(2); undo() -> 11",
+          "sell(4); undo() -> 12"
+        ],
+        "witness": "state",
+        "source": "`undo()` returns free seats after restoration."
+      },
+      {
+        "id": "R13.1-Window",
+        "owner": "Window",
+        "kind": "Calculation",
+        "op": "seats()",
+        "when": "-",
+        "expr": "result = free",
+        "description": "observes the seats without consuming the undo.",
+        "tests": [
+          "sell(4); seats() -> 8",
+          "sell(3); seats() -> 9",
+          "sell(4); seats(); seats() -> 8"
+        ],
+        "witness": "state",
+        "source": "`seats()` observes the seats without consuming the undo."
+      },
+      {
+        "owner": "Window",
+        "kind": "Order",
+        "op": "-",
+        "when": "-",
+        "expr": "sell, undo",
+        "description": "must run in request order. A refused call leaves the prior state intact.",
+        "tests": [
+          "sell(3); undo(); seats() -> 12",
+          "undo(); sell(3); seats() -> 9",
+          "sell(4); undo(); seats() -> 12"
+        ],
+        "witness": "state",
+        "id": "R14.1-Window",
+        "source": "`sell, undo` must run in request order. A refused call leaves the prior state intact."
+      },
+      {
+        "id": "R15.1-Boxoffice",
+        "owner": "Boxoffice",
+        "kind": "Refusal",
+        "op": "price(sold)",
+        "when": "type(sold) is not int or sold < 1 or sold > 12",
+        "expr": "ValueError",
+        "description": "sold must be an integer from 1 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "price(0) -> ValueError",
+          "price(1) -> 800",
+          "price(13) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`price(sold)` sold must be an integer from 1 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R16.1-Boxoffice",
+        "owner": "Boxoffice",
+        "kind": "Calculation",
+        "op": "price(sold)",
+        "when": "-",
+        "expr": "result = sold * 800",
+        "description": "charges 800 cents for each seat sold.",
+        "tests": [
+          "price(2) -> 1600",
+          "price(1) -> 800",
+          "price(1); price(2) -> 1600"
+        ],
+        "witness": "val",
+        "source": "`price(sold)` charges 800 cents for each seat sold."
+      },
+      {
+        "id": "R17.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "sell(party(adults, minors))",
+        "description": "is a required intermediate handoff in the complete ROOT expression below.",
+        "tests": [
+          "sell(party(2, 1)) -> 3",
+          "sell(party(1, 1)) -> 2",
+          "sell(party(1, 2)) -> 3"
+        ],
+        "witness": "val",
+        "source": "`sell(party(adults, minors))` is a required intermediate handoff in the complete ROOT expression below."
+      }
+    ],
+    "faults": [
+      {
+        "function": "sell",
+        "original": "last = size",
+        "replacement": "last = last + size",
+        "story": "Undo includes earlier purchases",
+        "witness": "sell(3); sell(2); undo() -> 9"
+      },
+      {
+        "function": "undo",
+        "original": "last = 0",
+        "replacement": "last = last",
+        "story": "Double cancellation accepted",
+        "witness": "sell(3); undo(); undo() -> LookupError"
+      }
+    ],
+    "checks": [
+      "sell(11); sell(2); undo() -> 12",
+      "price(sell(party(6, 6))); seats() -> 0",
+      "sell(10); sell(3); seats() -> 2"
+    ],
+    "root": {
+      "expression": "price(sell(party(adults, minors)))",
+      "tests": [
+        "price(sell(party(2, 1))) -> 2400",
+        "price(sell(party(1, 1))) -> 1600",
+        "price(sell(party(1, 2))) -> 2400"
+      ],
+      "purpose": "returns cents for the seats sold in this transaction."
+    }
+  },
+  {
+    "slug": "cascade10-dispatch",
+    "title": "Dispatch board",
+    "intent": "Build a live parcel desk projection. A dispatch consumes boxes from one depot. The panel shows remaining pallet positions in pixels. Restocking changes the next reading. Keep carton counting, stock, scale and drawing separately observable.",
+    "features": {
+      "Cartons": {
+        "goal": "convert loose units",
+        "after": [],
+        "ops": [
+          "cartons(units)"
+        ]
+      },
+      "Order": {
+        "goal": "combine prepacked and loose cartons",
+        "after": [
+          "Cartons"
+        ],
+        "ops": [
+          "boxes(packed, loose)"
+        ]
+      },
+      "Depot": {
+        "goal": "track dispatch and replenishment",
+        "after": [
+          "Order"
+        ],
+        "ops": [
+          "send(count)",
+          "receive(count)",
+          "remaining()"
+        ]
+      },
+      "Pallet": {
+        "goal": "derive occupied positions",
+        "after": [
+          "Depot"
+        ],
+        "ops": [
+          "places(left)"
+        ]
+      },
+      "Zoom": {
+        "goal": "set display scale",
+        "after": [],
+        "ops": [
+          "pitch(mode)"
+        ]
+      },
+      "Panel": {
+        "goal": "render the bar width",
+        "after": [
+          "Pallet",
+          "Zoom"
+        ],
+        "ops": [
+          "pixels(slots, step)"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "R01.1-Cartons",
+        "owner": "Cartons",
+        "kind": "Refusal",
+        "op": "cartons(units)",
+        "when": "type(units) is not int or units < 0 or units > 120",
+        "expr": "ValueError",
+        "description": "units must be an integer from 0 through 120 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "cartons(-1) -> ValueError",
+          "cartons(0) -> 0",
+          "cartons(121) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`cartons(units)` units must be an integer from 0 through 120 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R02.1-Cartons",
+        "owner": "Cartons",
+        "kind": "Calculation",
+        "op": "cartons(units)",
+        "when": "-",
+        "expr": "result = ceil(units / 10)",
+        "description": "packs up to ten loose units together.",
+        "tests": [
+          "cartons(11) -> 2",
+          "cartons(10) -> 1",
+          "cartons(20) -> 2"
+        ],
+        "witness": "val",
+        "source": "`cartons(units)` packs up to ten loose units together."
+      },
+      {
+        "id": "R03.1-Order",
+        "owner": "Order",
+        "kind": "Refusal",
+        "op": "boxes(packed, loose)",
+        "when": "type(packed) is not int or packed < 0 or packed > 12",
+        "expr": "ValueError",
+        "description": "packed must be an integer from 0 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "boxes(-1, 1) -> ValueError",
+          "boxes(0, 1) -> 1",
+          "boxes(13, 1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`boxes(packed, loose)` packed must be an integer from 0 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R04.1-Order",
+        "owner": "Order",
+        "kind": "Refusal",
+        "op": "boxes(packed, loose)",
+        "when": "type(loose) is not int or loose < 0 or loose > 12",
+        "expr": "ValueError",
+        "description": "loose must be an integer from 0 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "boxes(1, -1) -> ValueError",
+          "boxes(1, 0) -> 1",
+          "boxes(1, 13) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`boxes(packed, loose)` loose must be an integer from 0 through 12 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R05.1-Order",
+        "owner": "Order",
+        "kind": "Calculation",
+        "op": "boxes(packed, loose)",
+        "when": "-",
+        "expr": "result = packed + loose",
+        "description": "adds sealed cartons to cartons newly packed.",
+        "tests": [
+          "boxes(2, 3) -> 5",
+          "boxes(2, 2) -> 4",
+          "boxes(3, 2) -> 5"
+        ],
+        "witness": "val",
+        "source": "`boxes(packed, loose)` adds sealed cartons to cartons newly packed."
+      },
+      {
+        "id": "R06.1-Depot",
+        "owner": "Depot",
+        "kind": "Kept thing",
+        "op": "-",
+        "when": "-",
+        "expr": "balance = 24",
+        "description": "begins with 24 cartons.",
+        "tests": [
+          "remaining() -> 24",
+          "send(2); remaining() -> 22",
+          "send(0); remaining() -> 24"
+        ],
+        "witness": "val",
+        "source": "`balance = 24` begins with 24 cartons."
+      },
+      {
+        "id": "R07.1-Depot",
+        "owner": "Depot",
+        "kind": "Refusal",
+        "op": "send(count)",
+        "when": "type(count) is not int or count < 0 or count > 24",
+        "expr": "ValueError",
+        "description": "count must be an integer from 0 through 24 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "send(-1) -> ValueError",
+          "send(0) -> 24",
+          "send(25) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`send(count)` count must be an integer from 0 through 24 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R08.1-Depot",
+        "owner": "Depot",
+        "kind": "Refusal",
+        "op": "send(count)",
+        "when": "otherwise, count > balance",
+        "expr": "PermissionError",
+        "description": "raises PermissionError if stock is insufficient. Check input validity first.",
+        "tests": [
+          "send(20); send(5) -> PermissionError",
+          "send(20); send(4) -> 0",
+          "send(24); send(1) -> PermissionError"
+        ],
+        "witness": "sig",
+        "source": "`send(count)` raises PermissionError if stock is insufficient. Check input validity first."
+      },
+      {
+        "id": "R09.1-Depot",
+        "owner": "Depot",
+        "kind": "Transition",
+        "op": "send(count)",
+        "when": "-",
+        "expr": "balance = balance - count",
+        "description": "deducts exactly the combined count.",
+        "tests": [
+          "send(5); remaining() -> 19",
+          "send(6); remaining() -> 18",
+          "send(3); send(2); remaining() -> 19"
+        ],
+        "witness": "state",
+        "source": "`send(count)` deducts exactly the combined count."
+      },
+      {
+        "id": "R10.1-Depot",
+        "owner": "Depot",
+        "kind": "Calculation",
+        "op": "send(count)",
+        "when": "-",
+        "expr": "result = balance",
+        "description": "returns the stock left after dispatch. Zero is a read-only refresh.",
+        "tests": [
+          "send(3) -> 21",
+          "send(2) -> 22",
+          "send(3); send(0) -> 21"
+        ],
+        "witness": "val",
+        "source": "`send(count)` returns the stock left after dispatch. Zero is a read-only refresh."
+      },
+      {
+        "id": "R11.1-Depot",
+        "owner": "Depot",
+        "kind": "Refusal",
+        "op": "receive(count)",
+        "when": "type(count) is not int or count < 1 or count > 24",
+        "expr": "ValueError",
+        "description": "count must be an integer from 1 through 24 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "receive(0) -> ValueError",
+          "send(1); receive(1) -> 24",
+          "receive(25) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`receive(count)` count must be an integer from 1 through 24 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R12.1-Depot",
+        "owner": "Depot",
+        "kind": "Refusal",
+        "op": "receive(count)",
+        "when": "otherwise, balance + count > 24",
+        "expr": "OverflowError",
+        "description": "raises OverflowError when capacity would be exceeded. Check input validity first.",
+        "tests": [
+          "receive(1) -> OverflowError",
+          "send(1); receive(1) -> 24",
+          "send(1); receive(2) -> OverflowError"
+        ],
+        "witness": "sig",
+        "source": "`receive(count)` raises OverflowError when capacity would be exceeded. Check input validity first."
+      },
+      {
+        "id": "R13.1-Depot",
+        "owner": "Depot",
+        "kind": "Transition",
+        "op": "receive(count)",
+        "when": "-",
+        "expr": "balance = balance + count",
+        "description": "adds received cartons once.",
+        "tests": [
+          "send(6); receive(3); remaining() -> 21",
+          "send(6); receive(2); remaining() -> 20",
+          "send(5); receive(2); remaining() -> 21"
+        ],
+        "witness": "state",
+        "source": "`receive(count)` adds received cartons once."
+      },
+      {
+        "id": "R14.1-Depot",
+        "owner": "Depot",
+        "kind": "Calculation",
+        "op": "receive(count)",
+        "when": "-",
+        "expr": "result = balance",
+        "description": "returns the restocked balance.",
+        "tests": [
+          "send(5); receive(1) -> 20",
+          "send(5); receive(2) -> 21",
+          "send(6); receive(2) -> 20"
+        ],
+        "witness": "state",
+        "source": "`receive(count)` returns the restocked balance."
+      },
+      {
+        "id": "R15.1-Depot",
+        "owner": "Depot",
+        "kind": "Calculation",
+        "op": "remaining()",
+        "when": "-",
+        "expr": "result = balance",
+        "description": "observes stock without changing it.",
+        "tests": [
+          "remaining() -> 24",
+          "send(1); remaining() -> 23",
+          "send(2); receive(2); remaining() -> 24"
+        ],
+        "witness": "val",
+        "source": "`remaining()` observes stock without changing it."
+      },
+      {
+        "owner": "Depot",
+        "kind": "Order",
+        "op": "-",
+        "when": "-",
+        "expr": "send, receive",
+        "description": "must run in request order. A refused call leaves the prior state intact.",
+        "tests": [
+          "send(6); receive(2); remaining() -> 20",
+          "receive(2); send(6); remaining() -> 18",
+          "send(7); receive(3); remaining() -> 20"
+        ],
+        "witness": "state",
+        "id": "R16.1-Depot",
+        "source": "`send, receive` must run in request order. A refused call leaves the prior state intact."
+      },
+      {
+        "id": "R17.1-Pallet",
+        "owner": "Pallet",
+        "kind": "Refusal",
+        "op": "places(left)",
+        "when": "type(left) is not int or left < 0 or left > 24",
+        "expr": "ValueError",
+        "description": "left must be an integer from 0 through 24 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "places(25) -> ValueError",
+          "places(24) -> 6",
+          "places(-1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`places(left)` left must be an integer from 0 through 24 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R18.1-Pallet",
+        "owner": "Pallet",
+        "kind": "Calculation",
+        "op": "places(left)",
+        "when": "-",
+        "expr": "result = ceil(left / 4)",
+        "description": "uses one position per started group of four cartons.",
+        "tests": [
+          "places(5) -> 2",
+          "places(4) -> 1",
+          "places(8) -> 2"
+        ],
+        "witness": "val",
+        "source": "`places(left)` uses one position per started group of four cartons."
+      },
+      {
+        "id": "R19.1-Zoom",
+        "owner": "Zoom",
+        "kind": "Refusal",
+        "op": "pitch(mode)",
+        "when": "type(mode) is not int or mode < 0 or mode > 1",
+        "expr": "ValueError",
+        "description": "mode must be an integer from 0 through 1 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "pitch(2) -> ValueError",
+          "pitch(1) -> 20",
+          "pitch(-1) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`pitch(mode)` mode must be an integer from 0 through 1 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R20.1-Zoom",
+        "owner": "Zoom",
+        "kind": "Calculation",
+        "op": "pitch(mode)",
+        "when": "-",
+        "expr": "result = 10 + mode * 10",
+        "description": "sets ten pixels per position in compact mode zero and twenty in mode one.",
+        "tests": [
+          "pitch(1) -> 20",
+          "pitch(0) -> 10",
+          "pitch(0); pitch(1) -> 20"
+        ],
+        "witness": "val",
+        "source": "`pitch(mode)` sets ten pixels per position in compact mode zero and twenty in mode one."
+      },
+      {
+        "id": "R21.1-Panel",
+        "owner": "Panel",
+        "kind": "Refusal",
+        "op": "pixels(slots, step)",
+        "when": "type(slots) is not int or slots < 0 or slots > 6",
+        "expr": "ValueError",
+        "description": "slots must be an integer from 0 through 6 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "pixels(7, 10) -> ValueError",
+          "pixels(6, 10) -> 60",
+          "pixels(-1, 10) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`pixels(slots, step)` slots must be an integer from 0 through 6 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R22.1-Panel",
+        "owner": "Panel",
+        "kind": "Refusal",
+        "op": "pixels(slots, step)",
+        "when": "type(step) is not int or step < 10 or step > 20",
+        "expr": "ValueError",
+        "description": "step must be an integer from 10 through 20 inclusive. Reject booleans and out-of-range or non-integer values with ValueError.",
+        "tests": [
+          "pixels(1, 21) -> ValueError",
+          "pixels(1, 20) -> 20",
+          "pixels(1, 9) -> ValueError"
+        ],
+        "witness": "sig",
+        "source": "`pixels(slots, step)` step must be an integer from 10 through 20 inclusive. Reject booleans and out-of-range or non-integer values with ValueError."
+      },
+      {
+        "id": "R23.1-Panel",
+        "owner": "Panel",
+        "kind": "Calculation",
+        "op": "pixels(slots, step)",
+        "when": "-",
+        "expr": "result = slots * step",
+        "description": "returns occupied bar width in pixels.",
+        "tests": [
+          "pixels(3, 20) -> 60",
+          "pixels(3, 10) -> 30",
+          "pixels(6, 10) -> 60"
+        ],
+        "witness": "val",
+        "source": "`pixels(slots, step)` returns occupied bar width in pixels."
+      },
+      {
+        "id": "R24.1-ROOT",
+        "owner": "ROOT",
+        "kind": "Join",
+        "op": "-",
+        "when": "-",
+        "expr": "places(send(count))",
+        "description": "is a required intermediate handoff in the complete ROOT expression below.",
+        "tests": [
+          "places(send(4)) -> 5",
+          "places(send(3)) -> 6",
+          "places(send(5)) -> 5"
+        ],
+        "witness": "val",
+        "source": "`places(send(count))` is a required intermediate handoff in the complete ROOT expression below."
+      }
+    ],
+    "faults": [
+      {
+        "function": "places",
+        "original": "ceil(left / 4)",
+        "replacement": "left // 4",
+        "story": "Partly full pallet disappears",
+        "witness": "pixels(places(send(boxes(0, cartons(1)))), pitch(1)) -> 120"
+      },
+      {
+        "function": "send",
+        "original": "balance - count",
+        "replacement": "balance - 1",
+        "story": "Batch deducted as one order",
+        "witness": "pixels(places(send(boxes(5, cartons(0)))), pitch(0)) -> 50"
+      }
+    ],
+    "checks": [
+      "send(23); send(2); remaining() -> 1",
+      "send(22); receive(5); pixels(places(send(boxes(0, cartons(0)))), pitch(1)) -> 40",
+      "send(24); receive(24); remaining() -> 24"
+    ],
+    "root": {
+      "expression": "pixels(places(send(boxes(packed, cartons(units)))), pitch(mode))",
+      "tests": [
+        "pixels(places(send(boxes(2, cartons(11)))), pitch(1)) -> 100",
+        "pixels(places(send(boxes(2, cartons(11)))), pitch(0)) -> 50",
+        "pixels(places(send(boxes(3, cartons(10)))), pitch(1)) -> 100"
+      ],
+      "purpose": "publishes the post-dispatch bar at the selected scale. Pass a valid mode. Refresh using zero packed and zero loose units."
+    }
+  }
+]

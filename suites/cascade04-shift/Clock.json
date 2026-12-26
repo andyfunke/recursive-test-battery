@@ -1,0 +1,399 @@
+{
+ "tests": [
+  {
+   "test": "span(0, 0)",
+   "shows": 17,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` what is asked for is refused",
+    "R01.1-Clock: `start < 0` the edge moves by + 1",
+    "R02.1-Clock: `finish < 0` < becomes <=",
+    "R02.1-Clock: `finish < 0` the edge moves by + 1",
+    "R04.1-Clock: `finish - start` the result - 1"
+   ]
+  },
+  {
+   "test": "span(-1, 0)",
+   "shows": 5,
+   "falsifiers": [
+    "R01.1-Clock: `start < 0` never applies",
+    "R01.1-Clock: `start < 0` the edge moves by - 1",
+    "R01.1-Clock: `raise ValueError` gives nothing instead of refusing",
+    "R01.1-Clock: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "span(0, -1)",
+   "shows": 5,
+   "falsifiers": [
+    "R02.1-Clock: `finish < 0` never applies",
+    "R02.1-Clock: `finish < 0` < becomes >",
+    "R02.1-Clock: `finish < 0` the edge moves by - 1",
+    "R02.1-Clock: `raise ValueError` gives nothing instead of refusing",
+    "R02.1-Clock: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "span(20, 20)",
+   "shows": 19,
+   "falsifiers": [
+    "R01.1-Clock: `start < 0` always applies",
+    "R02.1-Clock: `finish > 1439` always applies",
+    "R03.1-Clock: `finish < start` < becomes <=",
+    "R04.1-Clock: `finish - start` only start is used",
+    "R04.1-Clock: `finish - start` the result + 1"
+   ]
+  },
+  {
+   "test": "span(20, 21)",
+   "shows": 21,
+   "falsifiers": [
+    "R01.1-Clock: `start < 0` < becomes >",
+    "R02.1-Clock: `finish > 1439` > becomes <",
+    "R04.1-Clock: `finish - start` only finish is used",
+    "R04.1-Clock: `finish - start` - becomes +",
+    "R04.1-Clock: `finish - start` start is used for finish"
+   ]
+  },
+  {
+   "test": "span(30, 30)",
+   "shows": 19,
+   "falsifiers": [
+    "R01.1-Clock: `start > 1439` always applies",
+    "R03.1-Clock: `finish < start` always applies",
+    "R03.1-Clock: `finish < start` the edge moves by + 1",
+    "R04.1-Clock: `finish - start` start is used twice"
+   ]
+  },
+  {
+   "test": "span(1400, 10)",
+   "shows": 27,
+   "falsifiers": [
+    "R01.1-Clock: `start > 1439` > becomes <",
+    "R03.1-Clock: `finish < start` never applies",
+    "R03.1-Clock: `finish - start + 1440` only 1440 is used",
+    "R03.1-Clock: `finish - start + 1440` only finish is used",
+    "R03.1-Clock: `finish - start + 1440` start is used twice",
+    "R03.1-Clock: `finish - start + 1440` finish is used for start"
+   ]
+  },
+  {
+   "test": "span(1400, 11)",
+   "shows": 27,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` what is asked for is refused",
+    "R03.1-Clock: `finish < start` < becomes >",
+    "R03.1-Clock: `finish - start + 1440` + becomes -",
+    "R03.1-Clock: `finish - start + 1440` only start is used",
+    "R03.1-Clock: `finish - start + 1440` 1440 becomes 1439",
+    "R03.1-Clock: `finish - start + 1440` the result - 1"
+   ]
+  },
+  {
+   "test": "span(1410, 20)",
+   "shows": 27,
+   "falsifiers": [
+    "R02.1-Clock: `finish < 0` always applies",
+    "R03.1-Clock: `finish - start + 1440` only finish - start is used",
+    "R03.1-Clock: `finish - start + 1440` 1440 is used twice",
+    "R03.1-Clock: `finish - start + 1440` - becomes +",
+    "R03.1-Clock: `finish - start + 1440` 1440 becomes 1441",
+    "R03.1-Clock: `finish - start + 1440` the result + 1"
+   ]
+  },
+  {
+   "test": "span(0, 1439)",
+   "shows": 21,
+   "falsifiers": [
+    "R01.1-Clock: `start < 0` < becomes <=",
+    "R02.1-Clock: `finish > 1439` > becomes >=",
+    "R02.1-Clock: `finish > 1439` the edge moves by - 1",
+    "R04.1-Clock: `finish - start` the two sides swapped",
+    "R04.1-Clock: `finish - start` finish is used for start",
+    "R04.1-Clock: `finish - start` starts again at 720"
+   ]
+  },
+  {
+   "test": "span(0, 1440)",
+   "shows": 5,
+   "falsifiers": [
+    "R02.1-Clock: `finish > 1439` never applies",
+    "R02.1-Clock: `finish > 1439` the edge moves by + 1",
+    "R02.1-Clock: `raise ValueError` gives nothing instead of refusing",
+    "R02.1-Clock: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "span(1440, 0)",
+   "shows": 5,
+   "falsifiers": [
+    "R01.1-Clock: `start > 1439` never applies",
+    "R01.1-Clock: `start > 1439` the edge moves by + 1",
+    "R01.1-Clock: `raise ValueError` gives nothing instead of refusing",
+    "R01.1-Clock: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "span(1439, 1438)",
+   "shows": 30,
+   "falsifiers": [
+    "R01.1-Clock: `start > 1439` > becomes >=",
+    "R01.1-Clock: `start > 1439` the edge moves by - 1",
+    "R03.1-Clock: `finish < start` the edge moves by - 1",
+    "R03.1-Clock: `finish - start + 1440` the two sides swapped",
+    "R03.1-Clock: `finish - start + 1440` start is used for finish",
+    "R03.1-Clock: `finish - start + 1440` starts again at 720"
+   ]
+  },
+  {
+   "test": "span('', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` empty text is accepted",
+    "R01.1-Clock: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "span('1', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` text is accepted",
+    "R01.1-Clock: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "span(0, '')",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` empty text is accepted",
+    "R02.1-Clock: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "span(0, '1')",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` text is accepted",
+    "R02.1-Clock: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "span(0, 1.0)",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "span(0, 1.5)",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "span(0, False)",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "span(0, None)",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "span(0, [1438])",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "span(0, [])",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "span(0, b'5')",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "span(0, {'a': 1438})",
+   "shows": 3,
+   "falsifiers": [
+    "R02.1-Clock: `type(finish) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "span(1.0, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "span(1.5, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "span(False, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "span(None, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "span([1438], 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "span([], 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "span(b'5', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "span({'a': 1438}, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R01.1-Clock: `type(start) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "span(1439, 1438) then (-1, 0) then (0, 0) then (1439, 1438)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 34,
+ "endings": {
+  "R01.1-Clock: `start < 0` never applies": "told",
+  "R01.1-Clock: `start < 0` < becomes >": "told",
+  "R01.1-Clock: `start < 0` the edge moves by - 1": "told",
+  "R01.1-Clock: `raise ValueError` gives nothing instead of refusing": "told",
+  "R01.1-Clock: `raise ValueError` refuses as TypeError": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` what is asked for is refused": "told",
+  "R02.1-Clock: `finish < 0` always applies": "told",
+  "R01.1-Clock: `type(start) not in (int,)` what is asked for is refused": "told",
+  "R02.1-Clock: `finish < 0` < becomes <=": "told",
+  "R01.1-Clock: `start < 0` always applies": "told",
+  "R01.1-Clock: `start < 0` < becomes <=": "told",
+  "R02.1-Clock: `finish < 0` the edge moves by + 1": "told",
+  "R02.1-Clock: `finish > 1439` always applies": "told",
+  "R01.1-Clock: `start < 0` the edge moves by + 1": "told",
+  "R02.1-Clock: `finish > 1439` > becomes <": "told",
+  "R01.1-Clock: `start > 1439` always applies": "told",
+  "R01.1-Clock: `start > 1439` > becomes <": "told",
+  "R04.1-Clock: `finish - start` the result - 1": "told",
+  "R04.1-Clock: `finish - start` the result + 1": "told",
+  "R03.1-Clock: `finish < start` always applies": "told",
+  "R03.1-Clock: `finish < start` < becomes <=": "told",
+  "R03.1-Clock: `finish < start` the edge moves by + 1": "told",
+  "R01.1-Clock: `start > 1439` never applies": "told",
+  "R01.1-Clock: `start > 1439` the edge moves by + 1": "told",
+  "R02.1-Clock: `finish < 0` never applies": "told",
+  "R02.1-Clock: `finish < 0` < becomes >": "told",
+  "R02.1-Clock: `finish < 0` the edge moves by - 1": "told",
+  "R02.1-Clock: `raise ValueError` gives nothing instead of refusing": "told",
+  "R02.1-Clock: `raise ValueError` refuses as TypeError": "told",
+  "R02.1-Clock: `finish > 1439` the edge moves by + 1": "told",
+  "R02.1-Clock: `finish > 1439` never applies": "told",
+  "R03.1-Clock: `finish - start + 1440` only finish - start is used": "told",
+  "R03.1-Clock: `finish - start + 1440` only 1440 is used": "told",
+  "R03.1-Clock: `finish - start + 1440` + becomes -": "told",
+  "R03.1-Clock: `finish - start + 1440` 1440 is used twice": "told",
+  "R03.1-Clock: `finish - start + 1440` only finish is used": "told",
+  "R03.1-Clock: `finish - start + 1440` only start is used": "told",
+  "R03.1-Clock: `finish - start + 1440` - becomes +": "told",
+  "R03.1-Clock: `finish - start + 1440` the two sides swapped": "told",
+  "R03.1-Clock: `finish - start + 1440` start is used twice": "told",
+  "R03.1-Clock: `finish - start + 1440` 1440 becomes 1439": "told",
+  "R03.1-Clock: `finish - start + 1440` 1440 becomes 1441": "told",
+  "R03.1-Clock: `finish - start + 1440` start is used for finish": "told",
+  "R03.1-Clock: `finish - start + 1440` finish is used for start": "told",
+  "R03.1-Clock: `finish - start + 1440` the result - 1": "told",
+  "R03.1-Clock: `finish - start + 1440` the result + 1": "told",
+  "R03.1-Clock: `finish < start` never applies": "told",
+  "R03.1-Clock: `finish < start` < becomes >": "told",
+  "R04.1-Clock: `finish - start` only finish is used": "told",
+  "R04.1-Clock: `finish - start` only start is used": "told",
+  "R04.1-Clock: `finish - start` - becomes +": "told",
+  "R04.1-Clock: `finish - start` start is used twice": "told",
+  "R04.1-Clock: `finish - start` the two sides swapped": "told",
+  "R04.1-Clock: `finish - start` start is used for finish": "told",
+  "R04.1-Clock: `finish - start` finish is used for start": "told",
+  "R01.1-Clock: `start > 1439` > becomes >=": "told",
+  "R01.1-Clock: `start > 1439` the edge moves by - 1": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` a record is accepted": "told",
+  "R02.1-Clock: `finish > 1439` > becomes >=": "told",
+  "R02.1-Clock: `finish > 1439` the edge moves by - 1": "told",
+  "R01.1-Clock: `type(start) not in (int,)` a fraction is accepted": "told",
+  "R03.1-Clock: `finish - start + 1440` starts again at 720": "told",
+  "R03.1-Clock: `finish < start` the edge moves by - 1": "told",
+  "R01.1-Clock: `type(start) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R01.1-Clock: `type(start) not in (int,)` text is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` a list is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` text is accepted": "told",
+  "R04.1-Clock: `finish - start` starts again at 720": "told",
+  "R01.1-Clock: `type(start) not in (int,)` a list is accepted": "told",
+  "R01.1-Clock: `type(start) not in (int,)` bytes is accepted": "told",
+  "R01.1-Clock: `type(start) not in (int,)` a record is accepted": "told",
+  "R01.1-Clock: `type(start) not in (int,)` a bool is accepted": "told",
+  "R01.1-Clock: `type(start) not in (int,)` empty text is accepted": "told",
+  "R01.1-Clock: `type(start) not in (int,)` nothing is accepted": "told",
+  "R01.1-Clock: `type(start) not in (int,)` an empty list is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` a bool is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` a fraction is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` empty text is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` bytes is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` nothing is accepted": "told",
+  "R02.1-Clock: `type(finish) not in (int,)` an empty list is accepted": "told"
+ },
+ "tried": {
+  "runs": 216,
+  "kinds_of_state": 0,
+  "aimed": 11
+ },
+ "wrong_versions": 86,
+ "verdict": "smallest"
+}

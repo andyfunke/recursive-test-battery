@@ -1,0 +1,318 @@
+{
+ "tests": [
+  {
+   "test": "sell(party)(0, 1)",
+   "shows": 2,
+   "falsifiers": [
+    "R17.1-ROOT: the inputs are swapped"
+   ]
+  },
+  {
+   "test": "sell(party)(1, 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R17.1-ROOT: one more is handed on"
+   ]
+  },
+  {
+   "test": "sell(party)(1, 2)",
+   "shows": 3,
+   "falsifiers": [
+    "R17.1-ROOT: one less is handed on"
+   ]
+  },
+  {
+   "test": "sell(party)(2, 1)",
+   "shows": 3,
+   "falsifiers": [
+    "R17.1-ROOT: party is skipped"
+   ]
+  },
+  {
+   "test": "sell(party)('7', 7), then seats(), then sell(party)(2, 1), then undo(), then sell(6), then undo(), then seats()",
+   "shows": 4,
+   "falsifiers": [
+    "R17.1-ROOT: sell is skipped"
+   ]
+  },
+  {
+   "test": "sell(6), then sell(party)(5, -1), then sell(2), then undo(), then sell(party)(6, 3), then sell(1), then seats(), then undo(), then undo(), then sell(-1), then sell(party)(1, 0), then seats()",
+   "shows": 1549,
+   "falsifiers": [
+    "R01.1-Party: `type(adults) not in (int,)` what is asked for is refused once R02.1-Party and R03.1-Party acted",
+    "R01.1-Party: `adults < 1` always applies once R02.1-Party and R03.1-Party acted",
+    "R01.1-Party: `adults < 1` < becomes <= once R02.1-Party and R03.1-Party acted"
+   ]
+  },
+  {
+   "test": "sell(party)(2, 1), then sell(11), then seats(), then sell(13), then sell(party)(3, 6), then seats(), then sell(party)(-1, 5), then undo(), then sell(party)(5, 6), then sell(1), then undo(), then sell(party)(6, 2)",
+   "shows": 436,
+   "falsifiers": [
+    "R01.1-Party: `adults < 1` never applies once R03.1-Party and R06.1-Window acted",
+    "R01.1-Party: `adults < 1` < becomes > once R03.1-Party and R06.1-Window acted",
+    "R01.1-Party: `adults > 6` > becomes >= once R03.1-Party and R06.1-Window acted"
+   ]
+  },
+  {
+   "test": "undo(), then sell(party)(5, 5), then sell(party)(1, 6), then sell(party)(6, 3), then seats(), then undo(), then sell(party)(-1, 3), then seats(), then seats(), then seats(), then sell(12), then undo()",
+   "shows": 159,
+   "falsifiers": [
+    "R01.1-Party: `adults < 1` never applies once R03.1-Party and R12.1-Window acted",
+    "R06.1-Window: `size > 12` > becomes >= once R01.1-Party and R03.1-Party acted",
+    "R06.1-Window: `size > 12` the edge moves by - 1 once R01.1-Party and R03.1-Party acted"
+   ]
+  },
+  {
+   "test": "sell(party)(3, 1), then seats(), then sell(0), then sell(2), then sell(party)(1, -1), then sell(party)(3, -1), then sell(party)(0, 2), then sell(party)(5, 0), then seats(), then undo()",
+   "shows": 77,
+   "falsifiers": [
+    "R01.1-Party: `adults < 1` never applies once R02.1-Party and R03.1-Party acted",
+    "R01.1-Party: `adults < 1` < becomes > once R02.1-Party and R03.1-Party acted",
+    "R01.1-Party: `adults < 1` the edge moves by - 1 once R02.1-Party and R03.1-Party acted"
+   ]
+  },
+  {
+   "test": "undo(), then sell(party)(2, 6), then undo(), then sell(11), then undo(), then seats(), then sell(party)(3, 7), then sell(party)(1, 2), then sell(party)(1, 1), then sell(party)(5, 3), then seats(), then sell(11)",
+   "shows": 58,
+   "falsifiers": [
+    "R02.1-Party: `minors > 6` never applies once R03.1-Party and R09.1-Window acted",
+    "R02.1-Party: `minors > 6` the edge moves by + 1 once R03.1-Party and R09.1-Window acted",
+    "R02.1-Party: `minors > 6` never applies once R03.1-Party and R12.1-Window acted"
+   ]
+  },
+  {
+   "test": "sell(party)(3, -1), then seats(), then sell(party)(2, 0), then sell(party)(1, 6), then sell(party)(6, 6), then sell(party)(7, 0)",
+   "shows": 34,
+   "falsifiers": [
+    "R01.1-Party: `adults > 6` never applies once R02.1-Party and R03.1-Party acted",
+    "R01.1-Party: `adults > 6` > becomes >= once R02.1-Party and R03.1-Party acted",
+    "R01.1-Party: `adults > 6` the edge moves by - 1 once R02.1-Party and R03.1-Party acted"
+   ]
+  },
+  {
+   "test": "sell(party)(2, 6), then sell(party)(3, -1), then undo(), then sell(party)(1, -1), then seats(), then sell(11), then undo(), then sell(party)(0, 0), then sell(13), then sell(party)(3, 1)",
+   "shows": 34,
+   "falsifiers": [
+    "R03.1-Party: `adults + minors` only adults is used once R01.1-Party and R02.1-Party acted",
+    "R03.1-Party: `adults + minors` + becomes - once R01.1-Party and R02.1-Party acted",
+    "R03.1-Party: `adults + minors` minors is used twice once R01.1-Party and R02.1-Party acted"
+   ]
+  },
+  {
+   "test": "undo(), then sell(party)(-1, 7), then sell(party)(2, 1), then sell(party)(1, 3), then sell(0), then undo(), then sell(party)(-1, 1), then undo(), then sell(1), then seats(), then seats()",
+   "shows": 25,
+   "falsifiers": [
+    "R06.1-Window: `size < 1` never applies once R01.1-Party and R03.1-Party acted",
+    "R06.1-Window: `size < 1` the edge moves by - 1 once R01.1-Party and R03.1-Party acted",
+    "R06.1-Window: `size < 1` never applies once R01.1-Party and R08.1-Window acted"
+   ]
+  },
+  {
+   "test": "sell(party)(5, 3), then seats(), then sell(party)(1, 3), then sell(party)(6, 0), then undo(), then seats(), then sell(party)(6, 6), then sell(party)(6, -1), then sell(12), then sell(1), then sell(0)",
+   "shows": 22,
+   "falsifiers": [
+    "R02.1-Party: `minors < 0` never applies once R03.1-Party and R12.1-Window acted",
+    "R02.1-Party: `minors < 0` the edge moves by - 1 once R03.1-Party and R12.1-Window acted",
+    "R06.1-Window: `size < 1` the edge moves by - 1 once R02.1-Party and R03.1-Party acted"
+   ]
+  },
+  {
+   "test": "undo(), then sell(party)(6, 3), then sell(party)(1, 2), then seats(), then sell(11), then sell(13), then sell(12), then sell(party)(2, 7), then sell(party)(2, -1), then sell(party)(5, 5)",
+   "shows": 19,
+   "falsifiers": [
+    "R02.1-Party: `minors > 6` never applies once R03.1-Party and R06.1-Window acted",
+    "R02.1-Party: `minors > 6` the edge moves by + 1 once R03.1-Party and R06.1-Window acted",
+    "R02.1-Party: `minors < 0` never applies once R06.1-Window and R07.1-Window acted"
+   ]
+  },
+  {
+   "test": "seats(), then sell(party)(6, 2), then sell(0), then undo(), then sell(party)(7, 2), then sell(12), then undo(), then sell(1), then sell(party)(2, 5), then sell(1), then sell(party)(7, 6)",
+   "shows": 18,
+   "falsifiers": [
+    "R01.1-Party: `adults > 6` never applies once R03.1-Party and R06.1-Window acted",
+    "R01.1-Party: `adults > 6` the edge moves by + 1 once R03.1-Party and R06.1-Window acted",
+    "R01.1-Party: `adults > 6` never applies once R03.1-Party and R12.1-Window acted"
+   ]
+  },
+  {
+   "test": "seats(), then sell(party)(2, 6), then undo(), then seats(), then sell(party)(-1, 7), then sell(party)(6, 6), then sell(party)(3, -1), then undo(), then sell(party)(6, -1), then sell(party)(5, 1), then sell(party)(2, 7)",
+   "shows": 12,
+   "falsifiers": [
+    "R02.1-Party: `minors < 0` never applies once R01.1-Party and R03.1-Party acted",
+    "R02.1-Party: `minors < 0` the edge moves by - 1 once R01.1-Party and R03.1-Party acted",
+    "R02.1-Party: `minors > 6` never applies once R01.1-Party and R03.1-Party acted"
+   ]
+  },
+  {
+   "test": "undo(), then sell(party)(3, 5), then sell(party)(2, 1), then seats(), then undo(), then sell(2), then undo(), then undo(), then sell(party)(2, 2)",
+   "shows": 8,
+   "falsifiers": [
+    "R11.1-Window: `last = 0` last is left as it was once R10.1-Window and R12.1-Window acted",
+    "R11.1-Window: `last = 0` left out once R10.1-Window and R12.1-Window acted",
+    "R11.1-Window: `last = 0` becomes -1 once R10.1-Window and R12.1-Window acted"
+   ]
+  },
+  {
+   "test": "seats(), then undo(), then sell(party)(6, 2), then undo(), then sell(13), then sell(party)(1, 0), then sell(party)(6, 6)",
+   "shows": 7,
+   "falsifiers": [
+    "R07.1-Window: `size > free` the edge moves by + 1 once R06.1-Window and R08.1-Window acted",
+    "R07.1-Window: `size > free` the edge moves by + 1 once R06.1-Window and R09.1-Window acted",
+    "R07.1-Window: `size > free` the edge moves by + 1 once R06.1-Window and R11.1-Window acted"
+   ]
+  },
+  {
+   "test": "seats(), then seats(), then sell(party)(5, 0), then seats(), then seats(), then sell(party)(1, 3), then sell(12), then sell(party)(0, 1), then undo(), then sell(13)",
+   "shows": 7,
+   "falsifiers": [
+    "R06.1-Window: `size > 12` never applies once R01.1-Party and R07.1-Window acted",
+    "R06.1-Window: `size > 12` the edge moves by + 1 once R01.1-Party and R07.1-Window acted",
+    "R06.1-Window: `size > 12` never applies once R07.1-Window and R11.1-Window acted"
+   ]
+  },
+  {
+   "test": "seats(), then sell(party)(6, 7), then seats(), then sell(13), then seats(), then sell(party)(6, 6), then seats(), then undo(), then sell(party)(1, 1)",
+   "shows": 6,
+   "falsifiers": [
+    "R01.1-Party: `adults > 6` > becomes >= once R02.1-Party and R06.1-Window acted",
+    "R01.1-Party: `adults > 6` the edge moves by - 1 once R02.1-Party and R06.1-Window acted",
+    "R07.1-Window: `size > free` > becomes >= once R02.1-Party and R06.1-Window acted"
+   ]
+  },
+  {
+   "test": "sell(party)(5, 0), then sell(-1), then sell(1), then seats(), then sell(-1), then sell(party)(3, 5), then undo(), then seats(), then undo()",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-Window: `last = 0` last is left as it was once R06.1-Window and R07.1-Window acted",
+    "R11.1-Window: `last = 0` left out once R06.1-Window and R07.1-Window acted",
+    "R11.1-Window: `last = 0` becomes -1 once R06.1-Window and R07.1-Window acted"
+   ]
+  },
+  {
+   "test": "undo(), then sell(party)(7, 1), then sell(11), then seats(), then sell(party)(6, 6), then sell(party)(2, 2), then undo(), then undo(), then seats()",
+   "shows": 4,
+   "falsifiers": [
+    "R11.1-Window: `last = 0` last is left as it was once R07.1-Window and R10.1-Window acted",
+    "R11.1-Window: `last = 0` left out once R07.1-Window and R10.1-Window acted",
+    "R11.1-Window: `last = 0` becomes -1 once R07.1-Window and R10.1-Window acted"
+   ]
+  },
+  {
+   "test": "sell(0), then undo(), then sell(6), then seats(), then sell(party)(1, 1), then sell(1), then seats(), then undo(), then sell(party)(0, 2), then sell(1), then sell(party)(1, 0)",
+   "shows": 4,
+   "falsifiers": [
+    "R01.1-Party: `adults < 1` the edge moves by - 1 once R03.1-Party and R12.1-Window acted",
+    "R08.1-Window: `last = size` last is left as it was once R06.1-Window and R10.1-Window acted",
+    "R08.1-Window: `last = size` the result - 1 once R06.1-Window and R10.1-Window acted"
+   ]
+  },
+  {
+   "test": "sell(party)(2, 5), then undo(), then sell(party)(2, 7), then seats(), then sell(party)(-1, 7), then sell(0)",
+   "shows": 2,
+   "falsifiers": [
+    "R06.1-Window: `size < 1` never applies once R01.1-Party and R02.1-Party acted",
+    "R06.1-Window: `size < 1` the edge moves by - 1 once R01.1-Party and R02.1-Party acted"
+   ]
+  },
+  {
+   "test": "seats(), then undo(), then seats(), then seats(), then sell(party)(6, -1), then sell(party)(7, 7), then sell(12), then undo()",
+   "shows": 2,
+   "falsifiers": [
+    "R06.1-Window: `size > 12` > becomes >= once R01.1-Party and R02.1-Party acted",
+    "R06.1-Window: `size > 12` the edge moves by - 1 once R01.1-Party and R02.1-Party acted"
+   ]
+  },
+  {
+   "test": "sell(11), then seats(), then sell(party)(2, -1), then sell(6), then sell(party)(3, 0), then sell(party)(-1, 7), then undo(), then sell(party)(1, 6), then sell(1)",
+   "shows": 2,
+   "falsifiers": [
+    "R06.1-Window: `size < 1` < becomes <= once R01.1-Party and R02.1-Party acted",
+    "R06.1-Window: `size < 1` the edge moves by + 1 once R01.1-Party and R02.1-Party acted"
+   ]
+  },
+  {
+   "test": "sell(11), then sell(11), then seats(), then sell(party)(6, 7), then undo(), then sell(13), then sell(party)(5, 0), then sell(party)(2, 0), then seats(), then undo()",
+   "shows": 2,
+   "falsifiers": [
+    "R06.1-Window: `size > 12` never applies once R02.1-Party and R07.1-Window acted",
+    "R06.1-Window: `size > 12` the edge moves by + 1 once R02.1-Party and R07.1-Window acted"
+   ]
+  },
+  {
+   "test": "sell(11), then sell(6), then undo(), then sell(party)(2, 0), then sell(-1), then sell(party)(6, 2), then sell(1), then sell(party)(0, 3)",
+   "shows": 1,
+   "falsifiers": [
+    "R01.1-Party: `adults < 1` the edge moves by - 1 once R06.1-Window and R07.1-Window acted"
+   ]
+  },
+  {
+   "test": "sell(party)(3, 3), then sell(party)(3, 2), then sell(party)(2, 5), then seats(), then undo(), then sell(party)(0, 7), then undo(), then sell(party)(6, 0), then seats(), then sell(-1), then undo()",
+   "shows": 1,
+   "falsifiers": [
+    "R06.1-Window: `size < 1` never applies once R01.1-Party and R07.1-Window acted"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 139,
+ "never_together": [
+  "R01.1-Party + R15.1-Boxoffice",
+  "R02.1-Party + R15.1-Boxoffice",
+  "R03.1-Party + R16.1-Boxoffice",
+  "R06.1-Window + R15.1-Boxoffice",
+  "R09.1-Window + R16.1-Boxoffice",
+  "R12.1-Window + R16.1-Boxoffice",
+  "R13.1-Window + R16.1-Boxoffice",
+  "R15.1-Boxoffice + R16.1-Boxoffice",
+  "R01.1-Party + R02.1-Party + R15.1-Boxoffice",
+  "R01.1-Party + R03.1-Party + R15.1-Boxoffice",
+  "R01.1-Party + R03.1-Party + R16.1-Boxoffice",
+  "R01.1-Party + R06.1-Window + R15.1-Boxoffice",
+  "R01.1-Party + R15.1-Boxoffice + R16.1-Boxoffice",
+  "R02.1-Party + R03.1-Party + R15.1-Boxoffice",
+  "R02.1-Party + R03.1-Party + R16.1-Boxoffice",
+  "R02.1-Party + R06.1-Window + R15.1-Boxoffice",
+  "R02.1-Party + R15.1-Boxoffice + R16.1-Boxoffice",
+  "R03.1-Party + R09.1-Window + R16.1-Boxoffice",
+  "R03.1-Party + R12.1-Window + R16.1-Boxoffice",
+  "R03.1-Party + R13.1-Window + R16.1-Boxoffice",
+  "R03.1-Party + R15.1-Boxoffice + R16.1-Boxoffice",
+  "R06.1-Window + R07.1-Window + R15.1-Boxoffice",
+  "R06.1-Window + R08.1-Window + R15.1-Boxoffice",
+  "R06.1-Window + R09.1-Window + R15.1-Boxoffice",
+  "R06.1-Window + R09.1-Window + R16.1-Boxoffice",
+  "R06.1-Window + R15.1-Boxoffice + R16.1-Boxoffice",
+  "R07.1-Window + R09.1-Window + R16.1-Boxoffice",
+  "R07.1-Window + R12.1-Window + R16.1-Boxoffice",
+  "R07.1-Window + R13.1-Window + R16.1-Boxoffice",
+  "R08.1-Window + R09.1-Window + R16.1-Boxoffice",
+  "R08.1-Window + R12.1-Window + R16.1-Boxoffice",
+  "R08.1-Window + R13.1-Window + R16.1-Boxoffice",
+  "R09.1-Window + R12.1-Window + R16.1-Boxoffice",
+  "R09.1-Window + R13.1-Window + R16.1-Boxoffice",
+  "R09.1-Window + R15.1-Boxoffice + R16.1-Boxoffice",
+  "R10.1-Window + R12.1-Window + R16.1-Boxoffice",
+  "R11.1-Window + R12.1-Window + R16.1-Boxoffice",
+  "R11.1-Window + R13.1-Window + R16.1-Boxoffice",
+  "R12.1-Window + R13.1-Window + R16.1-Boxoffice",
+  "R12.1-Window + R15.1-Boxoffice + R16.1-Boxoffice",
+  "R13.1-Window + R15.1-Boxoffice + R16.1-Boxoffice"
+ ],
+ "never_shown": [],
+ "at_least": 5,
+ "endings": {
+  "R17.1-ROOT: one more is handed on": "told",
+  "R17.1-ROOT: one less is handed on": "told",
+  "R17.1-ROOT: party is skipped": "told",
+  "R17.1-ROOT: sell is skipped": "told",
+  "R17.1-ROOT: the inputs are swapped": "told"
+ },
+ "tried": {
+  "runs": 10,
+  "kinds_of_state": 0,
+  "aimed": 1
+ },
+ "wrong_versions": 72,
+ "verdict": "best found"
+}

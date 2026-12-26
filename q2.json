@@ -1,0 +1,292 @@
+[
+  {
+    "name": "cascade01-duplex",
+    "tests": {
+      "Sheets": {
+        "count": 18,
+        "open": [],
+        "blind": 1
+      },
+      "Ink": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 3,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 38,
+    "seconds": 1.87
+  },
+  {
+    "name": "cascade02-locker",
+    "tests": {
+      "Meter": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Tariff": {
+        "count": 21,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 44,
+    "seconds": 3.81
+  },
+  {
+    "name": "cascade03-parcel",
+    "tests": {
+      "Volume": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Mass": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Postage": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 71,
+    "seconds": 28.59
+  },
+  {
+    "name": "cascade04-shift",
+    "tests": {
+      "Clock": {
+        "count": 34,
+        "open": [],
+        "blind": 0
+      },
+      "Breaks": {
+        "count": 33,
+        "open": [],
+        "blind": 6
+      },
+      "Blocks": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 90,
+    "seconds": 2.95
+  },
+  {
+    "name": "cascade05-gallery",
+    "tests": {
+      "Fit": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Inset": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Edge": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 6,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 73,
+    "seconds": 6.01
+  },
+  {
+    "name": "cascade06-pickup",
+    "tests": {
+      "Pack": {
+        "count": 16,
+        "open": [],
+        "blind": 0
+      },
+      "Shelf": {
+        "count": 52,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 30,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 98,
+    "seconds": 13.66
+  },
+  {
+    "name": "cascade07-printshop",
+    "tests": {
+      "Mono": {
+        "count": 18,
+        "open": [],
+        "blind": 1
+      },
+      "Colour": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "Subtotal": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Invoice": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 6,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 90,
+    "seconds": 5.75
+  },
+  {
+    "name": "cascade08-chart",
+    "tests": {
+      "Scale": {
+        "count": 14,
+        "open": [],
+        "blind": 1
+      },
+      "Sample": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Bar": {
+        "count": 31,
+        "open": [],
+        "blind": 1
+      },
+      "Canvas": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 98,
+    "seconds": 2.33
+  },
+  {
+    "name": "cascade09-tickets",
+    "tests": {
+      "Party": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Window": {
+        "count": 46,
+        "open": [],
+        "blind": 1
+      },
+      "Boxoffice": {
+        "count": 16,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 30,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 123,
+    "seconds": 11.87
+  },
+  {
+    "name": "cascade10-dispatch",
+    "tests": {
+      "Cartons": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Order": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Depot": {
+        "count": 53,
+        "open": [],
+        "blind": 0
+      },
+      "Pallet": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Zoom": {
+        "count": 14,
+        "open": [],
+        "blind": 1
+      },
+      "Panel": {
+        "count": 29,
+        "open": [],
+        "blind": 1
+      },
+      "ROOT": {
+        "count": 27,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "at": "finished",
+    "passed": 190,
+    "seconds": 21.27
+  }
+]

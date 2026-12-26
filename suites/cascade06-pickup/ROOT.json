@@ -1,0 +1,279 @@
+{
+ "tests": [
+  {
+   "test": "reserve(pieces)(2)",
+   "shows": 4,
+   "falsifiers": [
+    "R14.1-ROOT: one more is handed on",
+    "R14.1-ROOT: pieces is skipped"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(3)",
+   "shows": 4,
+   "falsifiers": [
+    "R14.1-ROOT: one less is handed on"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(1), then reserve(pieces)(2)",
+   "shows": 4,
+   "falsifiers": [
+    "R14.1-ROOT: reserve is skipped"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(1), then release(2), then available(), then reserve(0), then available(), then reserve(pieces)(8), then available(), then reserve(pieces)(0), then reserve(pieces)(1), then release(47), then release(49), then reserve(pieces)(3)",
+   "shows": 1893,
+   "falsifiers": [
+    "R01.1-Pack: `type(cartons) not in (int,)` what is asked for is refused once R02.1-Pack and R04.1-Shelf acted",
+    "R01.1-Pack: `cartons < 1` always applies once R02.1-Pack and R04.1-Shelf acted",
+    "R01.1-Pack: `cartons < 1` < becomes <= once R02.1-Pack and R04.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(8), then release(1), then release(2), then reserve(48), then available(), then available(), then reserve(1), then reserve(0), then reserve(2), then available(), then release(49), then release(48)",
+   "shows": 539,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` < becomes <= once R02.1-Pack and R07.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` the edge moves by + 1 once R02.1-Pack and R07.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R05.1-Shelf and R06.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(5), then available(), then release(47), then reserve(pieces)(2), then reserve(-1), then reserve(pieces)(3), then release(2), then available(), then release(47), then reserve(pieces)(0), then available(), then release(1)",
+   "shows": 241,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` never applies once R06.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R07.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R09.1-Shelf and R12.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(-1), then reserve(pieces)(6), then reserve(pieces)(2), then reserve(49), then release(48), then available(), then reserve(1), then release(-1), then reserve(pieces)(8), then reserve(pieces)(-1), then available()",
+   "shows": 181,
+   "falsifiers": [
+    "R01.1-Pack: `cartons > 8` > becomes >= once R02.1-Pack and R08.1-Shelf acted",
+    "R01.1-Pack: `cartons > 8` the edge moves by - 1 once R02.1-Pack and R08.1-Shelf acted",
+    "R01.1-Pack: `cartons > 8` > becomes >= once R04.1-Shelf and R08.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(8), then available(), then release(0), then release(1), then release(47), then reserve(pieces)(7), then available(), then reserve(47), then reserve(49), then reserve(pieces)(1)",
+   "shows": 93,
+   "falsifiers": [
+    "R01.1-Pack: `cartons < 1` < becomes <= once R02.1-Pack and R08.1-Shelf acted",
+    "R01.1-Pack: `cartons < 1` the edge moves by + 1 once R02.1-Pack and R08.1-Shelf acted",
+    "R01.1-Pack: `cartons < 1` < becomes <= once R04.1-Shelf and R08.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(8), then reserve(pieces)(4), then release(-1), then available(), then reserve(pieces)(9), then release(47), then release(48), then reserve(1)",
+   "shows": 69,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` < becomes <= once R01.1-Pack and R05.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` the edge moves by + 1 once R01.1-Pack and R05.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` < becomes <= once R01.1-Pack and R08.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(8), then available(), then release(2), then available(), then reserve(1), then release(48), then release(0), then reserve(pieces)(7), then reserve(-1), then available(), then reserve(pieces)(2), then available()",
+   "shows": 58,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` never applies once R05.1-Shelf and R08.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R05.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R06.1-Shelf and R08.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(7), then available(), then release(47), then reserve(pieces)(5), then available(), then release(49), then available(), then release(2), then reserve(pieces)(8)",
+   "shows": 50,
+   "falsifiers": [
+    "R01.1-Pack: `cartons > 8` > becomes >= once R05.1-Shelf and R08.1-Shelf acted",
+    "R01.1-Pack: `cartons > 8` the edge moves by - 1 once R05.1-Shelf and R08.1-Shelf acted",
+    "R01.1-Pack: `cartons > 8` > becomes >= once R08.1-Shelf and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(1), then reserve(pieces)(-1), then release(1), then reserve(pieces)(3), then reserve(pieces)(4), then available(), then reserve(pieces)(6), then reserve(-1), then release(0), then release(47)",
+   "shows": 38,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` never applies once R01.1-Pack and R02.1-Pack acted",
+    "R04.1-Shelf: `qty < 1` never applies once R01.1-Pack and R05.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R01.1-Pack and R06.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(48), then release(48), then release(47), then reserve(pieces)(9), then reserve(49), then reserve(pieces)(8), then available(), then release(2), then available(), then reserve(pieces)(2), then available(), then available()",
+   "shows": 37,
+   "falsifiers": [
+    "R01.1-Pack: `cartons > 8` > becomes >= once R04.1-Shelf and R09.1-Shelf acted",
+    "R01.1-Pack: `cartons > 8` the edge moves by - 1 once R04.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty > 48` never applies once R01.1-Pack and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(2), then release(47), then available(), then available(), then reserve(pieces)(5), then available(), then reserve(pieces)(1), then available(), then reserve(0), then release(48), then available(), then available()",
+   "shows": 17,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R06.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R07.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R09.1-Shelf and R12.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(47), then available(), then release(49), then reserve(pieces)(0), then available(), then reserve(0), then reserve(1), then available()",
+   "shows": 12,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R01.1-Pack and R06.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R01.1-Pack and R07.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R01.1-Pack and R08.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(24), then release(48), then reserve(pieces)(9), then available(), then reserve(pieces)(9), then reserve(pieces)(3), then reserve(pieces)(5), then reserve(24), then available(), then available(), then release(2), then reserve(0)",
+   "shows": 8,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R01.1-Pack and R02.1-Pack acted",
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R01.1-Pack and R05.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` never applies once R01.1-Pack and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "available(), then available(), then reserve(pieces)(8), then release(1), then reserve(pieces)(1), then release(48), then release(2)",
+   "shows": 7,
+   "falsifiers": [
+    "R09.1-Shelf: `stock+qty > 48` the edge moves by + 1 once R05.1-Shelf and R06.1-Shelf acted",
+    "R09.1-Shelf: `stock+qty > 48` the edge moves by + 1 once R05.1-Shelf and R07.1-Shelf acted",
+    "R09.1-Shelf: `stock+qty > 48` the edge moves by + 1 once R05.1-Shelf and R10.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "release(1), then reserve(pieces)(3), then reserve(pieces)(5), then available(), then available(), then available(), then available(), then reserve(1), then release(24), then reserve(pieces)(0)",
+   "shows": 5,
+   "falsifiers": [
+    "R05.1-Shelf: `qty > stock` the edge moves by + 1 once R06.1-Shelf and R09.1-Shelf acted",
+    "R05.1-Shelf: `qty > stock` the edge moves by + 1 once R07.1-Shelf and R09.1-Shelf acted",
+    "R05.1-Shelf: `qty > stock` the edge moves by + 1 once R09.1-Shelf and R12.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(9), then release(48), then release(0), then reserve(pieces)(1), then available(), then reserve(2), then reserve(pieces)(9)",
+   "shows": 4,
+   "falsifiers": [
+    "R01.1-Pack: `cartons < 1` < becomes <= once R08.1-Shelf and R09.1-Shelf acted",
+    "R01.1-Pack: `cartons < 1` the edge moves by + 1 once R08.1-Shelf and R09.1-Shelf acted",
+    "R08.1-Shelf: `qty < 1` never applies once R01.1-Pack and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(1), then release(47), then release(2), then release(49), then reserve(2), then available(), then available(), then reserve(pieces)(2), then reserve(49)",
+   "shows": 4,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` never applies once R08.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty > 48` the edge moves by + 1 once R08.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty > 48` never applies once R09.1-Shelf and R12.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "available(), then release(47), then reserve(pieces)(8), then release(24), then release(1), then reserve(pieces)(1), then reserve(pieces)(3), then release(48), then available()",
+   "shows": 4,
+   "falsifiers": [
+    "R08.1-Shelf: `qty > 48` > becomes >= once R09.1-Shelf and R10.1-Shelf acted",
+    "R08.1-Shelf: `qty > 48` the edge moves by - 1 once R09.1-Shelf and R10.1-Shelf acted",
+    "R08.1-Shelf: `qty > 48` > becomes >= once R09.1-Shelf and R11.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(6), then reserve(pieces)(2), then reserve(pieces)(4), then available(), then reserve(49), then reserve(pieces)(0), then available(), then available(), then reserve(pieces)(8), then available()",
+   "shows": 4,
+   "falsifiers": [
+    "R01.1-Pack: `cartons > 8` > becomes >= once R04.1-Shelf and R05.1-Shelf acted",
+    "R01.1-Pack: `cartons > 8` the edge moves by - 1 once R04.1-Shelf and R05.1-Shelf acted",
+    "R04.1-Shelf: `qty > 48` > becomes >= once R01.1-Pack and R05.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(4), then release(24), then available(), then reserve(2), then reserve(pieces)(4), then reserve(pieces)(1), then reserve(1), then available(), then reserve(1), then release(0), then reserve(0), then release(1)",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R08.1-Shelf and R10.1-Shelf acted",
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R08.1-Shelf and R11.1-Shelf acted",
+    "R09.1-Shelf: `stock+qty > 48` > becomes < once R04.1-Shelf and R08.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(24), then release(48), then release(0), then release(2), then reserve(pieces)(4), then reserve(2)",
+   "shows": 2,
+   "falsifiers": [
+    "R05.1-Shelf: `qty > stock` > becomes >= once R08.1-Shelf and R09.1-Shelf acted",
+    "R05.1-Shelf: `qty > stock` the edge moves by - 1 once R08.1-Shelf and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(1), then reserve(pieces)(1), then release(24), then reserve(-1), then available(), then reserve(1), then reserve(pieces)(1)",
+   "shows": 2,
+   "falsifiers": [
+    "R01.1-Pack: `cartons < 1` < becomes <= once R04.1-Shelf and R09.1-Shelf acted",
+    "R01.1-Pack: `cartons < 1` the edge moves by + 1 once R04.1-Shelf and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(24), then available(), then reserve(pieces)(-1), then reserve(pieces)(3), then reserve(24), then release(2), then available(), then reserve(49), then available()",
+   "shows": 2,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` never applies once R01.1-Pack and R05.1-Shelf acted",
+    "R04.1-Shelf: `qty > 48` the edge moves by + 1 once R01.1-Pack and R05.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "release(48), then reserve(48), then reserve(pieces)(6), then release(1), then release(0), then reserve(24), then available(), then release(24), then reserve(24), then release(49)",
+   "shows": 2,
+   "falsifiers": [
+    "R08.1-Shelf: `qty < 1` never applies once R05.1-Shelf and R09.1-Shelf acted",
+    "R08.1-Shelf: `qty < 1` the edge moves by - 1 once R05.1-Shelf and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "release(2), then reserve(pieces)(3), then reserve(pieces)(2), then reserve(pieces)(5), then release(47), then available(), then release(47), then reserve(49), then reserve(2), then reserve(pieces)(7)",
+   "shows": 2,
+   "falsifiers": [
+    "R04.1-Shelf: `qty > 48` never applies once R05.1-Shelf and R09.1-Shelf acted",
+    "R04.1-Shelf: `qty > 48` the edge moves by + 1 once R05.1-Shelf and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "release(2), then available(), then release(49), then reserve(0)",
+   "shows": 1,
+   "falsifiers": [
+    "R04.1-Shelf: `qty < 1` the edge moves by - 1 once R08.1-Shelf and R09.1-Shelf acted"
+   ]
+  },
+  {
+   "test": "reserve(pieces)(1), then release(0), then available(), then reserve(2), then reserve(pieces)(4), then reserve(49), then release(48), then available(), then available(), then available()",
+   "shows": 1,
+   "falsifiers": [
+    "R09.1-Shelf: `stock+qty > 48` never applies once R04.1-Shelf and R08.1-Shelf acted"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 193,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 3,
+ "endings": {
+  "R14.1-ROOT: one more is handed on": "told",
+  "R14.1-ROOT: one less is handed on": "told",
+  "R14.1-ROOT: reserve is skipped": "told",
+  "R14.1-ROOT: pieces is skipped": "told"
+ },
+ "tried": {
+  "runs": 3,
+  "kinds_of_state": 0,
+  "aimed": 0
+ },
+ "wrong_versions": 76,
+ "verdict": "best found"
+}

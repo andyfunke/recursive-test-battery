@@ -1,0 +1,100 @@
+{
+ "tests": [
+  {
+   "test": "postage(heavier)(1, 0)",
+   "shows": 5,
+   "falsifiers": [
+    "R08.1-ROOT: one more is handed on",
+    "R08.1-ROOT: the inputs are swapped"
+   ]
+  },
+  {
+   "test": "postage(heavier)(2, 2)",
+   "shows": 3,
+   "falsifiers": [
+    "R08.1-ROOT: one less is handed on"
+   ]
+  },
+  {
+   "test": "postage(heavier)(3, 1)",
+   "shows": 4,
+   "falsifiers": [
+    "R08.1-ROOT: postage is skipped",
+    "R08.1-ROOT: heavier is skipped"
+   ]
+  },
+  {
+   "test": "postage(heavier)(2, 3)",
+   "shows": 3,
+   "falsifiers": [
+    "R08.1-ROOT: one more is handed on"
+   ]
+  },
+  {
+   "test": "postage(heavier)(1, 2)",
+   "shows": 13,
+   "falsifiers": [
+    "R07.1-Postage: `300 + 75 * kg` only 300 is used once R05.1-Mass acted",
+    "R07.1-Postage: `300 + 75 * kg` only 75 * kg is used once R05.1-Mass acted",
+    "R07.1-Postage: `300 + 75 * kg` + becomes - once R05.1-Mass acted"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 1,
+ "never_together": [
+  "R01.1-Volume + R02.1-Volume",
+  "R01.1-Volume + R03.1-Mass",
+  "R01.1-Volume + R04.1-Mass",
+  "R01.1-Volume + R06.1-Postage",
+  "R02.1-Volume + R05.1-Mass",
+  "R02.1-Volume + R07.1-Postage",
+  "R03.1-Mass + R04.1-Mass",
+  "R03.1-Mass + R05.1-Mass",
+  "R03.1-Mass + R06.1-Postage",
+  "R04.1-Mass + R05.1-Mass",
+  "R04.1-Mass + R06.1-Postage",
+  "R06.1-Postage + R07.1-Postage",
+  "R01.1-Volume + R02.1-Volume + R03.1-Mass",
+  "R01.1-Volume + R02.1-Volume + R04.1-Mass",
+  "R01.1-Volume + R02.1-Volume + R05.1-Mass",
+  "R01.1-Volume + R02.1-Volume + R06.1-Postage",
+  "R01.1-Volume + R02.1-Volume + R07.1-Postage",
+  "R01.1-Volume + R03.1-Mass + R04.1-Mass",
+  "R01.1-Volume + R03.1-Mass + R05.1-Mass",
+  "R01.1-Volume + R03.1-Mass + R06.1-Postage",
+  "R01.1-Volume + R04.1-Mass + R05.1-Mass",
+  "R01.1-Volume + R04.1-Mass + R06.1-Postage",
+  "R01.1-Volume + R06.1-Postage + R07.1-Postage",
+  "R02.1-Volume + R03.1-Mass + R05.1-Mass",
+  "R02.1-Volume + R04.1-Mass + R05.1-Mass",
+  "R02.1-Volume + R05.1-Mass + R07.1-Postage",
+  "R02.1-Volume + R06.1-Postage + R07.1-Postage",
+  "R03.1-Mass + R04.1-Mass + R05.1-Mass",
+  "R03.1-Mass + R04.1-Mass + R06.1-Postage",
+  "R03.1-Mass + R05.1-Mass + R06.1-Postage",
+  "R03.1-Mass + R05.1-Mass + R07.1-Postage",
+  "R03.1-Mass + R06.1-Postage + R07.1-Postage",
+  "R04.1-Mass + R05.1-Mass + R06.1-Postage",
+  "R04.1-Mass + R05.1-Mass + R07.1-Postage",
+  "R04.1-Mass + R06.1-Postage + R07.1-Postage",
+  "R05.1-Mass + R06.1-Postage + R07.1-Postage"
+ ],
+ "never_shown": [],
+ "at_least": 4,
+ "endings": {
+  "R08.1-ROOT: one more is handed on": "told",
+  "R08.1-ROOT: one less is handed on": "told",
+  "R08.1-ROOT: postage is skipped": "told",
+  "R08.1-ROOT: heavier is skipped": "told",
+  "R08.1-ROOT: the inputs are swapped": "told"
+ },
+ "tried": {
+  "runs": 9,
+  "kinds_of_state": 0,
+  "aimed": 0
+ },
+ "wrong_versions": 8,
+ "verdict": "best found"
+}

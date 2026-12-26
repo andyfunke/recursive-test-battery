@@ -1,0 +1,335 @@
+{
+ "tests": [
+  {
+   "test": "boxes(0, 1)",
+   "shows": 18,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` what is asked for is refused",
+    "R03.1-Order: `packed < 0` < becomes <=",
+    "R03.1-Order: `packed < 0` the edge moves by + 1",
+    "R05.1-Order: `packed + loose` loose is used twice",
+    "R05.1-Order: `packed + loose` the result + 1"
+   ]
+  },
+  {
+   "test": "boxes(1, 0)",
+   "shows": 16,
+   "falsifiers": [
+    "R03.1-Order: `packed < 0` always applies",
+    "R04.1-Order: `type(loose) not in (int,)` what is asked for is refused",
+    "R04.1-Order: `loose < 0` < becomes <=",
+    "R04.1-Order: `loose < 0` the edge moves by + 1"
+   ]
+  },
+  {
+   "test": "boxes(-1, 1)",
+   "shows": 5,
+   "falsifiers": [
+    "R03.1-Order: `packed < 0` never applies",
+    "R03.1-Order: `packed < 0` the edge moves by - 1",
+    "R03.1-Order: `raise ValueError` gives nothing instead of refusing",
+    "R03.1-Order: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "boxes(1, -1)",
+   "shows": 5,
+   "falsifiers": [
+    "R04.1-Order: `loose < 0` never applies",
+    "R04.1-Order: `loose < 0` < becomes >",
+    "R04.1-Order: `loose < 0` the edge moves by - 1",
+    "R04.1-Order: `raise ValueError` gives nothing instead of refusing",
+    "R04.1-Order: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "boxes(2, 2)",
+   "shows": 16,
+   "falsifiers": [
+    "R03.1-Order: `packed < 0` < becomes >",
+    "R04.1-Order: `loose < 0` always applies",
+    "R05.1-Order: `packed + loose` only packed is used",
+    "R05.1-Order: `packed + loose` the result - 1"
+   ]
+  },
+  {
+   "test": "boxes(2, 3)",
+   "shows": 18,
+   "falsifiers": [
+    "R03.1-Order: `packed > 12` always applies",
+    "R04.1-Order: `loose > 12` always applies",
+    "R05.1-Order: `packed + loose` only loose is used",
+    "R05.1-Order: `packed + loose` loose is used for packed"
+   ]
+  },
+  {
+   "test": "boxes(3, 2)",
+   "shows": 18,
+   "falsifiers": [
+    "R03.1-Order: `packed > 12` > becomes <",
+    "R04.1-Order: `loose > 12` > becomes <",
+    "R05.1-Order: `packed + loose` + becomes -",
+    "R05.1-Order: `packed + loose` packed is used for loose"
+   ]
+  },
+  {
+   "test": "boxes(1, 13)",
+   "shows": 5,
+   "falsifiers": [
+    "R04.1-Order: `loose > 12` never applies",
+    "R04.1-Order: `loose > 12` the edge moves by + 1",
+    "R04.1-Order: `raise ValueError` gives nothing instead of refusing",
+    "R04.1-Order: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "boxes(13, 1)",
+   "shows": 5,
+   "falsifiers": [
+    "R03.1-Order: `packed > 12` never applies",
+    "R03.1-Order: `packed > 12` the edge moves by + 1",
+    "R03.1-Order: `raise ValueError` gives nothing instead of refusing",
+    "R03.1-Order: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "boxes(12, 12)",
+   "shows": 19,
+   "falsifiers": [
+    "R03.1-Order: `packed > 12` > becomes >=",
+    "R03.1-Order: `packed > 12` the edge moves by - 1",
+    "R04.1-Order: `loose > 12` > becomes >=",
+    "R04.1-Order: `loose > 12` the edge moves by - 1",
+    "R05.1-Order: `packed + loose` starts again at 12"
+   ]
+  },
+  {
+   "test": "boxes('', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` empty text is accepted",
+    "R03.1-Order: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "boxes('1', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` text is accepted",
+    "R03.1-Order: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "boxes(0, '')",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` empty text is accepted",
+    "R04.1-Order: `raise ValueError` gives nothing instead of refusing"
+   ]
+  },
+  {
+   "test": "boxes(0, '1')",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` text is accepted",
+    "R04.1-Order: `raise ValueError` refuses as TypeError"
+   ]
+  },
+  {
+   "test": "boxes(0, 1.0)",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "boxes(0, 1.5)",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "boxes(0, False)",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "boxes(0, None)",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "boxes(0, [11])",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "boxes(0, [])",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "boxes(0, b'5')",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "boxes(0, {'a': 11})",
+   "shows": 3,
+   "falsifiers": [
+    "R04.1-Order: `type(loose) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "boxes(1.0, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` a whole number as a fraction is accepted"
+   ]
+  },
+  {
+   "test": "boxes(1.5, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` a fraction is accepted"
+   ]
+  },
+  {
+   "test": "boxes(False, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` a bool is accepted"
+   ]
+  },
+  {
+   "test": "boxes(None, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` nothing is accepted"
+   ]
+  },
+  {
+   "test": "boxes([11], 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` a list is accepted"
+   ]
+  },
+  {
+   "test": "boxes([], 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` an empty list is accepted"
+   ]
+  },
+  {
+   "test": "boxes(b'5', 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` bytes is accepted"
+   ]
+  },
+  {
+   "test": "boxes({'a': 11}, 0)",
+   "shows": 3,
+   "falsifiers": [
+    "R03.1-Order: `type(packed) not in (int,)` a record is accepted"
+   ]
+  },
+  {
+   "test": "boxes(12, 12) then (-1, 1) then (0, 1) then (12, 12)",
+   "shows": 4,
+   "falsifiers": [
+    "keeps its first answer",
+    "keeps its last answer",
+    "keeps refusing after one refusal",
+    "answers a repeated input with one more"
+   ]
+  }
+ ],
+ "open": [],
+ "untold": [],
+ "met_together": 0,
+ "never_together": [],
+ "never_shown": [],
+ "at_least": 31,
+ "endings": {
+  "R03.1-Order: `packed < 0` never applies": "told",
+  "R03.1-Order: `packed < 0` < becomes >": "told",
+  "R03.1-Order: `packed < 0` the edge moves by - 1": "told",
+  "R03.1-Order: `raise ValueError` gives nothing instead of refusing": "told",
+  "R03.1-Order: `raise ValueError` refuses as TypeError": "told",
+  "R05.1-Order: `packed + loose` the result - 1": "told",
+  "R05.1-Order: `packed + loose` the result + 1": "told",
+  "R04.1-Order: `type(loose) not in (int,)` what is asked for is refused": "told",
+  "R04.1-Order: `loose < 0` always applies": "told",
+  "R03.1-Order: `type(packed) not in (int,)` what is asked for is refused": "told",
+  "R04.1-Order: `loose < 0` < becomes >": "told",
+  "R03.1-Order: `packed < 0` always applies": "told",
+  "R03.1-Order: `packed < 0` < becomes <=": "told",
+  "R04.1-Order: `loose > 12` always applies": "told",
+  "R03.1-Order: `packed < 0` the edge moves by + 1": "told",
+  "R04.1-Order: `loose > 12` > becomes <": "told",
+  "R03.1-Order: `packed > 12` always applies": "told",
+  "R03.1-Order: `packed > 12` > becomes <": "told",
+  "R05.1-Order: `packed + loose` only packed is used": "told",
+  "R05.1-Order: `packed + loose` + becomes -": "told",
+  "R05.1-Order: `packed + loose` loose is used twice": "told",
+  "R05.1-Order: `packed + loose` loose is used for packed": "told",
+  "R05.1-Order: `packed + loose` packed is used for loose": "told",
+  "R03.1-Order: `packed > 12` never applies": "told",
+  "R03.1-Order: `packed > 12` the edge moves by + 1": "told",
+  "R04.1-Order: `loose < 0` never applies": "told",
+  "R04.1-Order: `loose < 0` the edge moves by - 1": "told",
+  "R04.1-Order: `raise ValueError` gives nothing instead of refusing": "told",
+  "R04.1-Order: `raise ValueError` refuses as TypeError": "told",
+  "R04.1-Order: `loose < 0` < becomes <=": "told",
+  "R05.1-Order: `packed + loose` only loose is used": "told",
+  "R04.1-Order: `loose < 0` the edge moves by + 1": "told",
+  "R04.1-Order: `loose > 12` the edge moves by + 1": "told",
+  "R04.1-Order: `loose > 12` never applies": "told",
+  "R04.1-Order: `type(loose) not in (int,)` a bool is accepted": "told",
+  "R05.1-Order: `packed + loose` starts again at 12": "told",
+  "R03.1-Order: `packed > 12` > becomes >=": "told",
+  "R03.1-Order: `packed > 12` the edge moves by - 1": "told",
+  "R04.1-Order: `type(loose) not in (int,)` empty text is accepted": "told",
+  "R04.1-Order: `type(loose) not in (int,)` a record is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` a list is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` an empty list is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` text is accepted": "told",
+  "R04.1-Order: `loose > 12` > becomes >=": "told",
+  "R04.1-Order: `loose > 12` the edge moves by - 1": "told",
+  "R04.1-Order: `type(loose) not in (int,)` a fraction is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` a bool is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` a record is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` a fraction is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` empty text is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` bytes is accepted": "told",
+  "R03.1-Order: `type(packed) not in (int,)` nothing is accepted": "told",
+  "R04.1-Order: `type(loose) not in (int,)` a whole number as a fraction is accepted": "told",
+  "R04.1-Order: `type(loose) not in (int,)` text is accepted": "told",
+  "R04.1-Order: `type(loose) not in (int,)` bytes is accepted": "told",
+  "R04.1-Order: `type(loose) not in (int,)` nothing is accepted": "told",
+  "R04.1-Order: `type(loose) not in (int,)` a list is accepted": "told",
+  "R04.1-Order: `type(loose) not in (int,)` an empty list is accepted": "told"
+ },
+ "tried": {
+  "runs": 165,
+  "kinds_of_state": 0,
+  "aimed": 10
+ },
+ "wrong_versions": 63,
+ "verdict": "smallest"
+}
