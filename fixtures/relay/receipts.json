@@ -1,0 +1,47 @@
+[
+  {
+    "dispatch": [
+      {
+        "actor": "worker-1",
+        "bound": "PASS",
+        "end": 1.01,
+        "exchange": "x/1",
+        "matched": true,
+        "operator": "horus.swarm_dispatch",
+        "outcome": "returned",
+        "receipt_ms": 1010,
+        "reply": false,
+        "reply_sha": null,
+        "request": false,
+        "request_sha": null,
+        "start": 1.0,
+        "timed": false
+      }
+    ],
+    "summary": {
+      "bound": {
+        "PASS": 1
+      },
+      "contracts": 4,
+      "dispatches": 1,
+      "distinct": 1,
+      "exchanges": 1,
+      "fails": {},
+      "head": "63163c09144b98791aab1cb74a58a4f7d2064998486e4272683fa12c2c1bfdcb",
+      "hold_reasons": {},
+      "holds": {},
+      "matched": 1,
+      "outcomes": {
+        "returned": 1
+      },
+      "reply": 0,
+      "request": 0,
+      "ticket": "relay251",
+      "timed": 0,
+      "timestamped": 4,
+      "verdicts": {
+        "PASS": 4
+      }
+    }
+  }
+]

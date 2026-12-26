@@ -1,0 +1,122 @@
+{
+  "schema": "recursive-test-battery.samples-content-manifest.v1",
+  "audit": {
+    "reviewed_for": [
+      "real credentials and token-like values",
+      "personal email and phone values",
+      "machine-specific user paths",
+      "personal attribution not needed for sample semantics"
+    ],
+    "findings": [
+      "Postmark contains four synthetic .test email strings in examples and controls.",
+      "Postmark contains a deliberately fake secret marker in a data-directory/log scan challenge; the distributed sample substitutes public-test-secret-marker.",
+      "RHA Prime contains public GitHub project URLs and pinned revisions used as authority references; no private workspace path or credential was found.",
+      "Ride Card had one model attribution in its introductory note; it was replaced with a neutral label while preserving the unresolved issues.",
+      "No real credential, personal email, phone number, or Windows/Unix home path was found in the included specs or the ten Cascade examples."
+    ],
+    "limitations": "This is a pattern-based content review, not a legal ownership or license determination. No license grant is included."
+  },
+  "files": [
+    {
+      "file": "postmark-uberspec.md",
+      "source": "Postmark_Uberspec.md (draft 0.1)",
+      "source_sha256": "efa4e17ebc8a91b0c40b882fe603af0765f564c9174eacf60fb6f30c2f9226d2",
+      "copy_sha256": "5ebf335b77e86a3b8c982243c2321052f839b7a19886f629c29d52e8f242c808",
+      "sanitization": "Replaced synthetic s3cret-marker with public-test-secret-marker."
+    },
+    {
+      "file": "ide-prime-uberspec.md",
+      "source": "Downloads/IDE_Uberspec_0.2_draft.md",
+      "source_sha256": "3e94c24da1f0d258977aeb0c85c99733254c32e80697d865a144e5710c20ca75",
+      "copy_sha256": "3e94c24da1f0d258977aeb0c85c99733254c32e80697d865a144e5710c20ca75",
+      "sanitization": "None; exact byte copy."
+    },
+    {
+      "file": "rha-prime-uberspec.md",
+      "source": "Downloads/RHA_Prime_uberspec_Gods_20261222.md",
+      "source_sha256": "5b2112ef0281cc5243e43f66f6a4dc256f99849c978172a0298be1fa816421be",
+      "copy_sha256": "5b2112ef0281cc5243e43f66f6a4dc256f99849c978172a0298be1fa816421be",
+      "sanitization": "None; exact byte copy."
+    },
+    {
+      "file": "parking.md",
+      "source": "Bedtime Christmas/tests/rows/parking.md",
+      "source_sha256": "b38072b17c8cc4d5210c8498de1699cff86745e456b26c4477294ccca2af1f1d",
+      "copy_sha256": "b38072b17c8cc4d5210c8498de1699cff86745e456b26c4477294ccca2af1f1d",
+      "sanitization": "None; exact byte copy."
+    },
+    {
+      "file": "ride-card.md",
+      "source": "Bedtime Christmas/tests/rows/ride-card.md",
+      "source_sha256": "b78e5875858a0d6212a4fea03d25ab7af4eec781a27feb3ab2ddfa57c21e0e6c",
+      "copy_sha256": "5d43e792c9c010cb0e2ad64a1264e22e52271edc259c03c04159c1bec552f6e2",
+      "sanitization": "Removed model attribution from introductory note; open questions and all normative rules remain unchanged."
+    },
+    {
+      "file": "../postmark/work-orders.json",
+      "source": "Prepared work-order proposal derived from the sanitized Postmark sample and historical bounded observations.",
+      "copy_sha256": "e9523793e70b36f14a182ca29c575f0e3032b06e2636b76917dc6485ff130ea8",
+      "sanitization": "Structured proposed cases; all eight require host integration and are not run results. This digest is the Postmark scenario pin used by registry.json and the queue."
+    },
+    {
+      "file": "cascade/cascade01-duplex.md",
+      "source": "specs/cascade01-duplex.md",
+      "source_sha256": "1e553f8742660e4fff9789b59e52583293b3e0909328da2c7e8b355f29f4b803",
+      "copy_sha256": "1e553f8742660e4fff9789b59e52583293b3e0909328da2c7e8b355f29f4b803"
+    },
+    {
+      "file": "cascade/cascade02-locker.md",
+      "source": "specs/cascade02-locker.md",
+      "source_sha256": "5e2126fd8c79942bbd54ae9373e6e11b926eb0d0a82122a18a237e9b96a5af15",
+      "copy_sha256": "5e2126fd8c79942bbd54ae9373e6e11b926eb0d0a82122a18a237e9b96a5af15"
+    },
+    {
+      "file": "cascade/cascade03-parcel.md",
+      "source": "specs/cascade03-parcel.md",
+      "source_sha256": "f068a351e7e0043e8cdd73f1ffe92061c2e9e4922e8162f239da5199e571c515",
+      "copy_sha256": "f068a351e7e0043e8cdd73f1ffe92061c2e9e4922e8162f239da5199e571c515"
+    },
+    {
+      "file": "cascade/cascade04-shift.md",
+      "source": "specs/cascade04-shift.md",
+      "source_sha256": "251cc5615d5610bb886e7b8cec50808de1cc9e2e70115c83a7ceeaf77434c491",
+      "copy_sha256": "251cc5615d5610bb886e7b8cec50808de1cc9e2e70115c83a7ceeaf77434c491"
+    },
+    {
+      "file": "cascade/cascade05-gallery.md",
+      "source": "specs/cascade05-gallery.md",
+      "source_sha256": "60b139def76606aa34ce5ffe2611976a6dd7d9c28843ccbf2bb0ce5fc4f83d53",
+      "copy_sha256": "60b139def76606aa34ce5ffe2611976a6dd7d9c28843ccbf2bb0ce5fc4f83d53"
+    },
+    {
+      "file": "cascade/cascade06-pickup.md",
+      "source": "specs/cascade06-pickup.md",
+      "source_sha256": "c3a3ced63e27bc7937a2314f0e85836a401d8192f4bb720560789c56930cc4dc",
+      "copy_sha256": "c3a3ced63e27bc7937a2314f0e85836a401d8192f4bb720560789c56930cc4dc"
+    },
+    {
+      "file": "cascade/cascade07-printshop.md",
+      "source": "specs/cascade07-printshop.md",
+      "source_sha256": "012fa9fce32ad5482c0dd33f83048edc0f28e29c322cec6d521461465e9352cb",
+      "copy_sha256": "012fa9fce32ad5482c0dd33f83048edc0f28e29c322cec6d521461465e9352cb"
+    },
+    {
+      "file": "cascade/cascade08-chart.md",
+      "source": "specs/cascade08-chart.md",
+      "source_sha256": "2609d4275be7bf85077dc09bfdc135f99e1197b503ef498b453358c025304500",
+      "copy_sha256": "2609d4275be7bf85077dc09bfdc135f99e1197b503ef498b453358c025304500"
+    },
+    {
+      "file": "cascade/cascade09-tickets.md",
+      "source": "specs/cascade09-tickets.md",
+      "source_sha256": "a7ffd6dcc9cf979e8c9a2dbab9d6a861642e77eba711ba5d448abf4f1b6bcb20",
+      "copy_sha256": "a7ffd6dcc9cf979e8c9a2dbab9d6a861642e77eba711ba5d448abf4f1b6bcb20"
+    },
+    {
+      "file": "cascade/cascade10-dispatch.md",
+      "source": "specs/cascade10-dispatch.md",
+      "source_sha256": "277e13c8ddfd2f7a788e8a4112e85f02a4a11a2e9e09aef3bab76d7a9f8c51a0",
+      "copy_sha256": "277e13c8ddfd2f7a788e8a4112e85f02a4a11a2e9e09aef3bab76d7a9f8c51a0"
+    }
+  ]
+}

@@ -1,0 +1,3453 @@
+[
+  {
+    "evidence": {
+      "case": "clean control",
+      "contracts": 4,
+      "dispatches": 1,
+      "result": "PASS"
+    },
+    "outcome": "pass",
+    "ticket": "flight/clean-control"
+  },
+  {
+    "evidence": {
+      "case": "missing_record",
+      "reason": "chain mismatch at relay251.jsonl:3",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/missing_record"
+  },
+  {
+    "evidence": {
+      "case": "truncated_record",
+      "reason": "truncated raw tape: missing final newline in relay251.jsonl",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/truncated_record"
+  },
+  {
+    "evidence": {
+      "case": "wrong_run",
+      "reason": "wrong run at relay251.jsonl:1: expected relay251, got 'relay252'",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/wrong_run"
+  },
+  {
+    "evidence": {
+      "case": "stale_reference",
+      "reason": "stale dispatch request reference for relay251: x/1",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/stale_reference"
+  },
+  {
+    "evidence": {
+      "case": "duplicate_exchange",
+      "reason": "duplicate dispatch exchange for relay251: x/1",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/duplicate_exchange"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 101.008,
+        "evidence": "observation.json",
+        "folder": "case-6-0",
+        "outcome": "pass",
+        "subject": "cascade:994ac9b4b5f057d2470c@567ca192e6eb65fbf0b26dbdd876361ef90f554b4937eef9e973f8553048d1f6",
+        "ticket": "cascade01-duplex/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 24,
+          "evidence": {
+            "checks_expected": 22,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade01-duplex",
+            "source_kind": "external",
+            "source_sha256": {
+              "Ink": "3ee067e9733970430b862d25fc2c257b7b8fb21c5dca800c5e2d3cc748b564f0",
+              "Sheets": "e90eeaabddeddf9cb5672bd8a37ee3af59e71d3e854aca787a82fae468b6b516"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 38,
+              "returncode": 0
+            },
+            "suite_tests_expected": 38,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade01-duplex/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.028,
+        "evidence": "observation.json",
+        "folder": "case-7-0",
+        "outcome": "pass",
+        "subject": "cascade:994ac9b4b5f057d2470c@567ca192e6eb65fbf0b26dbdd876361ef90f554b4937eef9e973f8553048d1f6",
+        "ticket": "cascade01-duplex/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 24,
+          "evidence": {
+            "checks_expected": 22,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade01-duplex",
+            "source_kind": "external",
+            "source_sha256": {
+              "Ink": "3ee067e9733970430b862d25fc2c257b7b8fb21c5dca800c5e2d3cc748b564f0",
+              "Sheets": "e90eeaabddeddf9cb5672bd8a37ee3af59e71d3e854aca787a82fae468b6b516"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 38,
+              "returncode": 0
+            },
+            "suite_tests_expected": 38,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade01-duplex/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.146,
+        "evidence": "observation.json",
+        "folder": "case-8-0",
+        "outcome": "pass",
+        "subject": "cascade:994ac9b4b5f057d2470c@567ca192e6eb65fbf0b26dbdd876361ef90f554b4937eef9e973f8553048d1f6",
+        "ticket": "cascade01-duplex/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 25,
+          "evidence": {
+            "checks_expected": 22,
+            "expected_detection_ids": [
+              "R02.1-Sheets/positive",
+              "R05.1-ROOT/positive",
+              "target/0",
+              "whole/0"
+            ],
+            "semantic_red_ids": [
+              "R02.1-Sheets/positive",
+              "R05.1-ROOT/positive",
+              "whole/0",
+              "target/0"
+            ],
+            "slug": "cascade01-duplex",
+            "source_kind": "external",
+            "source_sha256": {
+              "Ink": "3ee067e9733970430b862d25fc2c257b7b8fb21c5dca800c5e2d3cc748b564f0",
+              "Sheets": "e90eeaabddeddf9cb5672bd8a37ee3af59e71d3e854aca787a82fae468b6b516"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 2,
+              "failure_names": [
+                "test_04 (test_sheets.Sheets.test_04)",
+                "test_02 (test_whole.Whole.test_02)"
+              ],
+              "failure_tests": [
+                "test_04)",
+                "test_02)"
+              ],
+              "ran": 38,
+              "returncode": 1
+            },
+            "suite_tests_expected": 38,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R02.1-Sheets/positive",
+            "R05.1-ROOT/positive",
+            "target/0",
+            "whole/0"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade01-duplex/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.268,
+        "evidence": "observation.json",
+        "folder": "case-9-0",
+        "outcome": "pass",
+        "subject": "cascade:994ac9b4b5f057d2470c@567ca192e6eb65fbf0b26dbdd876361ef90f554b4937eef9e973f8553048d1f6",
+        "ticket": "cascade01-duplex/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 25,
+          "evidence": {
+            "checks_expected": 22,
+            "expected_detection_ids": [
+              "R04.1-Ink/adverse",
+              "R04.1-Ink/invariant",
+              "R04.1-Ink/positive",
+              "R05.1-ROOT/adverse",
+              "R05.1-ROOT/invariant",
+              "R05.1-ROOT/positive",
+              "extra/0",
+              "target/0",
+              "target/1",
+              "whole/0",
+              "whole/1",
+              "whole/2"
+            ],
+            "semantic_red_ids": [
+              "R04.1-Ink/positive",
+              "R04.1-Ink/adverse",
+              "R04.1-Ink/invariant",
+              "R05.1-ROOT/positive",
+              "R05.1-ROOT/adverse",
+              "R05.1-ROOT/invariant",
+              "whole/0",
+              "whole/1",
+              "whole/2",
+              "extra/0",
+              "target/0",
+              "target/1"
+            ],
+            "slug": "cascade01-duplex",
+            "source_kind": "external",
+            "source_sha256": {
+              "Ink": "3ee067e9733970430b862d25fc2c257b7b8fb21c5dca800c5e2d3cc748b564f0",
+              "Sheets": "e90eeaabddeddf9cb5672bd8a37ee3af59e71d3e854aca787a82fae468b6b516"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 7,
+              "failure_names": [
+                "test_03 (test_ink.Ink.test_03)",
+                "test_04 (test_ink.Ink.test_04)",
+                "test_05 (test_ink.Ink.test_05)",
+                "test_17 (test_ink.Ink.test_17)",
+                "test_01 (test_whole.Whole.test_01)",
+                "test_02 (test_whole.Whole.test_02)",
+                "test_03 (test_whole.Whole.test_03)"
+              ],
+              "failure_tests": [
+                "test_03)",
+                "test_04)",
+                "test_05)",
+                "test_17)",
+                "test_01)",
+                "test_02)",
+                "test_03)"
+              ],
+              "ran": 38,
+              "returncode": 1
+            },
+            "suite_tests_expected": 38,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R04.1-Ink/adverse",
+            "R04.1-Ink/invariant",
+            "R04.1-Ink/positive",
+            "R05.1-ROOT/adverse",
+            "R05.1-ROOT/invariant",
+            "R05.1-ROOT/positive",
+            "extra/0",
+            "target/0",
+            "target/1",
+            "whole/0",
+            "whole/1",
+            "whole/2"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade01-duplex/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 101.379,
+        "evidence": "observation.json",
+        "folder": "case-10-0",
+        "outcome": "pass",
+        "subject": "cascade:994ac9b4b5f057d2470c@567ca192e6eb65fbf0b26dbdd876361ef90f554b4937eef9e973f8553048d1f6",
+        "ticket": "cascade01-duplex/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 26,
+          "evidence": {
+            "checks_expected": 22,
+            "semantic_red_ids": [],
+            "slug": "cascade01-duplex",
+            "source_kind": "external",
+            "source_sha256": {
+              "Ink": "3ee067e9733970430b862d25fc2c257b7b8fb21c5dca800c5e2d3cc748b564f0",
+              "Sheets": "e90eeaabddeddf9cb5672bd8a37ee3af59e71d3e854aca787a82fae468b6b516"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 38,
+              "returncode": 0
+            },
+            "suite_tests_expected": 38,
+            "wired_probe": {
+              "correct_actual": 14,
+              "declared_wrong": 21,
+              "distinguished": true,
+              "expected": 14,
+              "local_bodies_unchanged": true,
+              "story": "Page count passed straight to billing",
+              "wrong_actual": 21
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade01-duplex/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.2,
+        "evidence": "observation.json",
+        "folder": "case-11-0",
+        "outcome": "pass",
+        "subject": "cascade:a3c14b55e6eff58d578e@ac727ea11bcb32cb4d301e49c517c4b408364e880939c4b1bb5cbd087489cea6",
+        "ticket": "cascade02-locker/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 27,
+          "evidence": {
+            "checks_expected": 25,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade02-locker",
+            "source_kind": "external",
+            "source_sha256": {
+              "Meter": "a0aa5692d7cd9fe1c1952f5c4bf57dbc5da5570a54b94874508404832225764c",
+              "Tariff": "f5217c601e5031018b852618fae4762c3ac535e00097b184e441c081d2f6ef1c"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 44,
+              "returncode": 0
+            },
+            "suite_tests_expected": 44,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade02-locker/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.136,
+        "evidence": "observation.json",
+        "folder": "case-12-0",
+        "outcome": "pass",
+        "subject": "cascade:a3c14b55e6eff58d578e@ac727ea11bcb32cb4d301e49c517c4b408364e880939c4b1bb5cbd087489cea6",
+        "ticket": "cascade02-locker/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 27,
+          "evidence": {
+            "checks_expected": 25,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade02-locker",
+            "source_kind": "external",
+            "source_sha256": {
+              "Meter": "a0aa5692d7cd9fe1c1952f5c4bf57dbc5da5570a54b94874508404832225764c",
+              "Tariff": "f5217c601e5031018b852618fae4762c3ac535e00097b184e441c081d2f6ef1c"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 44,
+              "returncode": 0
+            },
+            "suite_tests_expected": 44,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade02-locker/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.267,
+        "evidence": "observation.json",
+        "folder": "case-13-0",
+        "outcome": "pass",
+        "subject": "cascade:a3c14b55e6eff58d578e@ac727ea11bcb32cb4d301e49c517c4b408364e880939c4b1bb5cbd087489cea6",
+        "ticket": "cascade02-locker/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 28,
+          "evidence": {
+            "checks_expected": 25,
+            "expected_detection_ids": [
+              "R01.1-Meter/adverse",
+              "R02.1-Meter/adverse",
+              "R02.1-Meter/positive",
+              "R06.1-ROOT/adverse",
+              "extra/1",
+              "target/0",
+              "whole/1"
+            ],
+            "semantic_red_ids": [
+              "R01.1-Meter/adverse",
+              "R02.1-Meter/positive",
+              "R02.1-Meter/adverse",
+              "R06.1-ROOT/adverse",
+              "whole/1",
+              "extra/1",
+              "target/0"
+            ],
+            "slug": "cascade02-locker",
+            "source_kind": "external",
+            "source_sha256": {
+              "Meter": "a0aa5692d7cd9fe1c1952f5c4bf57dbc5da5570a54b94874508404832225764c",
+              "Tariff": "f5217c601e5031018b852618fae4762c3ac535e00097b184e441c081d2f6ef1c"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 5,
+              "failure_names": [
+                "test_04 (test_meter.Meter.test_04)",
+                "test_05 (test_meter.Meter.test_05)",
+                "test_06 (test_meter.Meter.test_06)",
+                "test_18 (test_meter.Meter.test_18)",
+                "test_01 (test_whole.Whole.test_01)"
+              ],
+              "failure_tests": [
+                "test_04)",
+                "test_05)",
+                "test_06)",
+                "test_18)",
+                "test_01)"
+              ],
+              "ran": 44,
+              "returncode": 1
+            },
+            "suite_tests_expected": 44,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R01.1-Meter/adverse",
+            "R02.1-Meter/adverse",
+            "R02.1-Meter/positive",
+            "R06.1-ROOT/adverse",
+            "extra/1",
+            "target/0",
+            "whole/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade02-locker/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 101.039,
+        "evidence": "observation.json",
+        "folder": "case-14-0",
+        "outcome": "pass",
+        "subject": "cascade:a3c14b55e6eff58d578e@ac727ea11bcb32cb4d301e49c517c4b408364e880939c4b1bb5cbd087489cea6",
+        "ticket": "cascade02-locker/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 28,
+          "evidence": {
+            "checks_expected": 25,
+            "expected_detection_ids": [
+              "R05.1-Tariff/invariant",
+              "R05.1-Tariff/positive",
+              "target/1"
+            ],
+            "semantic_red_ids": [
+              "R05.1-Tariff/positive",
+              "R05.1-Tariff/invariant",
+              "target/1"
+            ],
+            "slug": "cascade02-locker",
+            "source_kind": "external",
+            "source_sha256": {
+              "Meter": "a0aa5692d7cd9fe1c1952f5c4bf57dbc5da5570a54b94874508404832225764c",
+              "Tariff": "f5217c601e5031018b852618fae4762c3ac535e00097b184e441c081d2f6ef1c"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 5,
+              "failure_names": [
+                "test_07 (test_tariff.Tariff.test_07)",
+                "test_08 (test_tariff.Tariff.test_08)",
+                "test_09 (test_tariff.Tariff.test_09)",
+                "test_21 (test_tariff.Tariff.test_21)",
+                "test_04 (test_whole.Whole.test_04)"
+              ],
+              "failure_tests": [
+                "test_07)",
+                "test_08)",
+                "test_09)",
+                "test_21)",
+                "test_04)"
+              ],
+              "ran": 44,
+              "returncode": 1
+            },
+            "suite_tests_expected": 44,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R05.1-Tariff/invariant",
+            "R05.1-Tariff/positive",
+            "target/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade02-locker/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.039,
+        "evidence": "observation.json",
+        "folder": "case-15-0",
+        "outcome": "pass",
+        "subject": "cascade:a3c14b55e6eff58d578e@ac727ea11bcb32cb4d301e49c517c4b408364e880939c4b1bb5cbd087489cea6",
+        "ticket": "cascade02-locker/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 29,
+          "evidence": {
+            "checks_expected": 25,
+            "semantic_red_ids": [],
+            "slug": "cascade02-locker",
+            "source_kind": "external",
+            "source_sha256": {
+              "Meter": "a0aa5692d7cd9fe1c1952f5c4bf57dbc5da5570a54b94874508404832225764c",
+              "Tariff": "f5217c601e5031018b852618fae4762c3ac535e00097b184e441c081d2f6ef1c"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 44,
+              "returncode": 0
+            },
+            "suite_tests_expected": 44,
+            "wired_probe": {
+              "correct_actual": 240,
+              "declared_wrong": 120,
+              "distinguished": true,
+              "expected": 240,
+              "local_bodies_unchanged": true,
+              "story": "Grace deducted twice",
+              "wrong_actual": 120
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade02-locker/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.797,
+        "evidence": "observation.json",
+        "folder": "case-16-0",
+        "outcome": "pass",
+        "subject": "cascade:ec69139788bd909c5c9a@f3a8cd8bfe59be4466f6a89fe991b8b7cca26cd5aa2f162bcee687d2a134fa65",
+        "ticket": "cascade03-parcel/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 32,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade03-parcel",
+            "source_kind": "external",
+            "source_sha256": {
+              "Mass": "7bed5d00f99c7919caa352c663e39992759959469e09e621fb54f9ceafa2a4f6",
+              "Postage": "a3c2c96cac2d1c0769dec0ae8749e9622f8caa76629b94288c0933288a5faaef",
+              "Volume": "d8070921fceefb6e5966905f48e12666c103391780f17d6e14139078d42ae515"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 71,
+              "returncode": 0
+            },
+            "suite_tests_expected": 71,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade03-parcel/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.034,
+        "evidence": "observation.json",
+        "folder": "case-17-0",
+        "outcome": "pass",
+        "subject": "cascade:ec69139788bd909c5c9a@f3a8cd8bfe59be4466f6a89fe991b8b7cca26cd5aa2f162bcee687d2a134fa65",
+        "ticket": "cascade03-parcel/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 32,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade03-parcel",
+            "source_kind": "external",
+            "source_sha256": {
+              "Mass": "7bed5d00f99c7919caa352c663e39992759959469e09e621fb54f9ceafa2a4f6",
+              "Postage": "a3c2c96cac2d1c0769dec0ae8749e9622f8caa76629b94288c0933288a5faaef",
+              "Volume": "d8070921fceefb6e5966905f48e12666c103391780f17d6e14139078d42ae515"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 71,
+              "returncode": 0
+            },
+            "suite_tests_expected": 71,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade03-parcel/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.318,
+        "evidence": "observation.json",
+        "folder": "case-18-0",
+        "outcome": "pass",
+        "subject": "cascade:ec69139788bd909c5c9a@f3a8cd8bfe59be4466f6a89fe991b8b7cca26cd5aa2f162bcee687d2a134fa65",
+        "ticket": "cascade03-parcel/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 33,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [
+              "R01.1-Volume/adverse",
+              "R02.1-Volume/adverse",
+              "target/0",
+              "target/1",
+              "whole/1"
+            ],
+            "semantic_red_ids": [
+              "R01.1-Volume/adverse",
+              "R02.1-Volume/adverse",
+              "whole/1",
+              "target/0",
+              "target/1"
+            ],
+            "slug": "cascade03-parcel",
+            "source_kind": "external",
+            "source_sha256": {
+              "Mass": "7bed5d00f99c7919caa352c663e39992759959469e09e621fb54f9ceafa2a4f6",
+              "Postage": "a3c2c96cac2d1c0769dec0ae8749e9622f8caa76629b94288c0933288a5faaef",
+              "Volume": "d8070921fceefb6e5966905f48e12666c103391780f17d6e14139078d42ae515"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 3,
+              "failure_names": [
+                "test_03 (test_volume.Volume.test_03)",
+                "test_06 (test_volume.Volume.test_06)",
+                "test_18 (test_volume.Volume.test_18)"
+              ],
+              "failure_tests": [
+                "test_03)",
+                "test_06)",
+                "test_18)"
+              ],
+              "ran": 71,
+              "returncode": 1
+            },
+            "suite_tests_expected": 71,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R01.1-Volume/adverse",
+            "R02.1-Volume/adverse",
+            "target/0",
+            "target/1",
+            "whole/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade03-parcel/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.241,
+        "evidence": "observation.json",
+        "folder": "case-19-0",
+        "outcome": "pass",
+        "subject": "cascade:ec69139788bd909c5c9a@f3a8cd8bfe59be4466f6a89fe991b8b7cca26cd5aa2f162bcee687d2a134fa65",
+        "ticket": "cascade03-parcel/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 33,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [
+              "R04.1-Mass/adverse",
+              "R05.1-Mass/adverse",
+              "R05.1-Mass/invariant",
+              "R08.1-ROOT/positive",
+              "target/1",
+              "whole/0"
+            ],
+            "semantic_red_ids": [
+              "R04.1-Mass/adverse",
+              "R05.1-Mass/adverse",
+              "R05.1-Mass/invariant",
+              "R08.1-ROOT/positive",
+              "whole/0",
+              "target/1"
+            ],
+            "slug": "cascade03-parcel",
+            "source_kind": "external",
+            "source_sha256": {
+              "Mass": "7bed5d00f99c7919caa352c663e39992759959469e09e621fb54f9ceafa2a4f6",
+              "Postage": "a3c2c96cac2d1c0769dec0ae8749e9622f8caa76629b94288c0933288a5faaef",
+              "Volume": "d8070921fceefb6e5966905f48e12666c103391780f17d6e14139078d42ae515"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 5,
+              "failure_names": [
+                "test_04 (test_mass.Mass.test_04)",
+                "test_06 (test_mass.Mass.test_06)",
+                "test_07 (test_mass.Mass.test_07)",
+                "test_04 (test_whole.Whole.test_04)",
+                "test_05 (test_whole.Whole.test_05)"
+              ],
+              "failure_tests": [
+                "test_04)",
+                "test_06)",
+                "test_07)",
+                "test_04)",
+                "test_05)"
+              ],
+              "ran": 71,
+              "returncode": 1
+            },
+            "suite_tests_expected": 71,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R04.1-Mass/adverse",
+            "R05.1-Mass/adverse",
+            "R05.1-Mass/invariant",
+            "R08.1-ROOT/positive",
+            "target/1",
+            "whole/0"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade03-parcel/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 101.028,
+        "evidence": "observation.json",
+        "folder": "case-20-0",
+        "outcome": "pass",
+        "subject": "cascade:ec69139788bd909c5c9a@f3a8cd8bfe59be4466f6a89fe991b8b7cca26cd5aa2f162bcee687d2a134fa65",
+        "ticket": "cascade03-parcel/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 34,
+          "evidence": {
+            "checks_expected": 30,
+            "semantic_red_ids": [],
+            "slug": "cascade03-parcel",
+            "source_kind": "external",
+            "source_sha256": {
+              "Mass": "7bed5d00f99c7919caa352c663e39992759959469e09e621fb54f9ceafa2a4f6",
+              "Postage": "a3c2c96cac2d1c0769dec0ae8749e9622f8caa76629b94288c0933288a5faaef",
+              "Volume": "d8070921fceefb6e5966905f48e12666c103391780f17d6e14139078d42ae515"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 71,
+              "returncode": 0
+            },
+            "suite_tests_expected": 71,
+            "wired_probe": {
+              "correct_actual": 450,
+              "declared_wrong": 375,
+              "distinguished": true,
+              "expected": 450,
+              "local_bodies_unchanged": true,
+              "story": "Old box volume retained on refresh",
+              "wrong_actual": 375
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade03-parcel/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 101.064,
+        "evidence": "observation.json",
+        "folder": "case-21-0",
+        "outcome": "pass",
+        "subject": "cascade:6539773aebdbe65116b8@06a99d807cac1673cbcb08eb959c20704a171d611107740e90eac472f60d3743",
+        "ticket": "cascade04-shift/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 41,
+          "evidence": {
+            "checks_expected": 39,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade04-shift",
+            "source_kind": "external",
+            "source_sha256": {
+              "Blocks": "22d81de9cc97015b24c88a3368f152129b8e8ee2e39d28abe120bf1cf7aab943",
+              "Breaks": "5c390488784cf9c295071ae7a57f9d7687fa1d0e3fc23928d7ac7d73f9c2ea20",
+              "Clock": "4fcb75ce263131b0e72d338d3a59e3243fedb1b95195be6d9f8f7e95e5ac8fa0"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 90,
+              "returncode": 0
+            },
+            "suite_tests_expected": 90,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade04-shift/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.055,
+        "evidence": "observation.json",
+        "folder": "case-22-0",
+        "outcome": "pass",
+        "subject": "cascade:6539773aebdbe65116b8@06a99d807cac1673cbcb08eb959c20704a171d611107740e90eac472f60d3743",
+        "ticket": "cascade04-shift/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 41,
+          "evidence": {
+            "checks_expected": 39,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade04-shift",
+            "source_kind": "external",
+            "source_sha256": {
+              "Blocks": "22d81de9cc97015b24c88a3368f152129b8e8ee2e39d28abe120bf1cf7aab943",
+              "Breaks": "5c390488784cf9c295071ae7a57f9d7687fa1d0e3fc23928d7ac7d73f9c2ea20",
+              "Clock": "4fcb75ce263131b0e72d338d3a59e3243fedb1b95195be6d9f8f7e95e5ac8fa0"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 90,
+              "returncode": 0
+            },
+            "suite_tests_expected": 90,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade04-shift/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.898,
+        "evidence": "observation.json",
+        "folder": "case-23-0",
+        "outcome": "pass",
+        "subject": "cascade:6539773aebdbe65116b8@06a99d807cac1673cbcb08eb959c20704a171d611107740e90eac472f60d3743",
+        "ticket": "cascade04-shift/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 42,
+          "evidence": {
+            "checks_expected": 39,
+            "expected_detection_ids": [
+              "R01.1-Clock/adverse",
+              "R02.1-Clock/adverse",
+              "R04.1-Clock/invariant",
+              "R04.1-Clock/positive",
+              "target/0"
+            ],
+            "semantic_red_ids": [
+              "R01.1-Clock/adverse",
+              "R02.1-Clock/adverse",
+              "R04.1-Clock/positive",
+              "R04.1-Clock/invariant",
+              "target/0"
+            ],
+            "slug": "cascade04-shift",
+            "source_kind": "external",
+            "source_sha256": {
+              "Blocks": "22d81de9cc97015b24c88a3368f152129b8e8ee2e39d28abe120bf1cf7aab943",
+              "Breaks": "5c390488784cf9c295071ae7a57f9d7687fa1d0e3fc23928d7ac7d73f9c2ea20",
+              "Clock": "4fcb75ce263131b0e72d338d3a59e3243fedb1b95195be6d9f8f7e95e5ac8fa0"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 4,
+              "failure_names": [
+                "test_01 (test_clock.Clock.test_01)",
+                "test_04 (test_clock.Clock.test_04)",
+                "test_06 (test_clock.Clock.test_06)",
+                "test_34 (test_clock.Clock.test_34)"
+              ],
+              "failure_tests": [
+                "test_01)",
+                "test_04)",
+                "test_06)",
+                "test_34)"
+              ],
+              "ran": 90,
+              "returncode": 1
+            },
+            "suite_tests_expected": 90,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R01.1-Clock/adverse",
+            "R02.1-Clock/adverse",
+            "R04.1-Clock/invariant",
+            "R04.1-Clock/positive",
+            "target/0"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade04-shift/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.918,
+        "evidence": "observation.json",
+        "folder": "case-24-0",
+        "outcome": "pass",
+        "subject": "cascade:6539773aebdbe65116b8@06a99d807cac1673cbcb08eb959c20704a171d611107740e90eac472f60d3743",
+        "ticket": "cascade04-shift/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 42,
+          "evidence": {
+            "checks_expected": 39,
+            "expected_detection_ids": [
+              "R05.1-Breaks/adverse",
+              "R07.1-Breaks/adverse",
+              "target/1"
+            ],
+            "semantic_red_ids": [
+              "R05.1-Breaks/adverse",
+              "R07.1-Breaks/adverse",
+              "target/1"
+            ],
+            "slug": "cascade04-shift",
+            "source_kind": "external",
+            "source_sha256": {
+              "Blocks": "22d81de9cc97015b24c88a3368f152129b8e8ee2e39d28abe120bf1cf7aab943",
+              "Breaks": "5c390488784cf9c295071ae7a57f9d7687fa1d0e3fc23928d7ac7d73f9c2ea20",
+              "Clock": "4fcb75ce263131b0e72d338d3a59e3243fedb1b95195be6d9f8f7e95e5ac8fa0"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 5,
+              "failure_names": [
+                "test_01 (test_breaks.Breaks.test_01)",
+                "test_06 (test_breaks.Breaks.test_06)",
+                "test_14 (test_breaks.Breaks.test_14)",
+                "test_33 (test_breaks.Breaks.test_33)",
+                "test_05 (test_whole.Whole.test_05)"
+              ],
+              "failure_tests": [
+                "test_01)",
+                "test_06)",
+                "test_14)",
+                "test_33)",
+                "test_05)"
+              ],
+              "ran": 90,
+              "returncode": 1
+            },
+            "suite_tests_expected": 90,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R05.1-Breaks/adverse",
+            "R07.1-Breaks/adverse",
+            "target/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade04-shift/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.142,
+        "evidence": "observation.json",
+        "folder": "case-25-0",
+        "outcome": "pass",
+        "subject": "cascade:6539773aebdbe65116b8@06a99d807cac1673cbcb08eb959c20704a171d611107740e90eac472f60d3743",
+        "ticket": "cascade04-shift/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 43,
+          "evidence": {
+            "checks_expected": 39,
+            "semantic_red_ids": [],
+            "slug": "cascade04-shift",
+            "source_kind": "external",
+            "source_sha256": {
+              "Blocks": "22d81de9cc97015b24c88a3368f152129b8e8ee2e39d28abe120bf1cf7aab943",
+              "Breaks": "5c390488784cf9c295071ae7a57f9d7687fa1d0e3fc23928d7ac7d73f9c2ea20",
+              "Clock": "4fcb75ce263131b0e72d338d3a59e3243fedb1b95195be6d9f8f7e95e5ac8fa0"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 90,
+              "returncode": 0
+            },
+            "suite_tests_expected": 90,
+            "wired_probe": {
+              "correct_actual": 1,
+              "declared_wrong": 2,
+              "distinguished": true,
+              "expected": 1,
+              "local_bodies_unchanged": true,
+              "story": "Overnight break dropped",
+              "wrong_actual": 2
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade04-shift/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.914,
+        "evidence": "observation.json",
+        "folder": "case-26-0",
+        "outcome": "pass",
+        "subject": "cascade:6751ac3f9ac8265f816e@081eebf9e931cfd1f669f149c48b414bdfb6b1021e6f99677abc3b5f1c07ca5e",
+        "ticket": "cascade05-gallery/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 32,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade05-gallery",
+            "source_kind": "external",
+            "source_sha256": {
+              "Edge": "6b12ea9a89dc494271bbe02934d8ad24b3e4250fdfefc579dd4d76ec8f39a01c",
+              "Fit": "e64471a34560d206e8d518d8318fac7bce1096c612f76bc69ba0e3da06026fd4",
+              "Inset": "e076c65c06b9fcbc67d3f7ce072eb669284b104d2bf41fa821044ab1ba81a3c3"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 73,
+              "returncode": 0
+            },
+            "suite_tests_expected": 73,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade05-gallery/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.862,
+        "evidence": "observation.json",
+        "folder": "case-27-0",
+        "outcome": "pass",
+        "subject": "cascade:6751ac3f9ac8265f816e@081eebf9e931cfd1f669f149c48b414bdfb6b1021e6f99677abc3b5f1c07ca5e",
+        "ticket": "cascade05-gallery/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 32,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade05-gallery",
+            "source_kind": "external",
+            "source_sha256": {
+              "Edge": "6b12ea9a89dc494271bbe02934d8ad24b3e4250fdfefc579dd4d76ec8f39a01c",
+              "Fit": "e64471a34560d206e8d518d8318fac7bce1096c612f76bc69ba0e3da06026fd4",
+              "Inset": "e076c65c06b9fcbc67d3f7ce072eb669284b104d2bf41fa821044ab1ba81a3c3"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 73,
+              "returncode": 0
+            },
+            "suite_tests_expected": 73,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade05-gallery/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.873,
+        "evidence": "observation.json",
+        "folder": "case-28-0",
+        "outcome": "pass",
+        "subject": "cascade:6751ac3f9ac8265f816e@081eebf9e931cfd1f669f149c48b414bdfb6b1021e6f99677abc3b5f1c07ca5e",
+        "ticket": "cascade05-gallery/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 33,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [
+              "R03.1-Inset/adverse",
+              "R04.1-Inset/positive",
+              "R08.1-ROOT/adverse",
+              "R08.1-ROOT/invariant",
+              "extra/0",
+              "target/0",
+              "whole/0"
+            ],
+            "semantic_red_ids": [
+              "R03.1-Inset/adverse",
+              "R04.1-Inset/positive",
+              "R08.1-ROOT/adverse",
+              "R08.1-ROOT/invariant",
+              "whole/0",
+              "extra/0",
+              "target/0"
+            ],
+            "slug": "cascade05-gallery",
+            "source_kind": "external",
+            "source_sha256": {
+              "Edge": "6b12ea9a89dc494271bbe02934d8ad24b3e4250fdfefc579dd4d76ec8f39a01c",
+              "Fit": "e64471a34560d206e8d518d8318fac7bce1096c612f76bc69ba0e3da06026fd4",
+              "Inset": "e076c65c06b9fcbc67d3f7ce072eb669284b104d2bf41fa821044ab1ba81a3c3"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 6,
+              "failure_names": [
+                "test_02 (test_inset.Inset.test_02)",
+                "test_04 (test_inset.Inset.test_04)",
+                "test_18 (test_inset.Inset.test_18)",
+                "test_01 (test_whole.Whole.test_01)",
+                "test_03 (test_whole.Whole.test_03)",
+                "test_06 (test_whole.Whole.test_06)"
+              ],
+              "failure_tests": [
+                "test_02)",
+                "test_04)",
+                "test_18)",
+                "test_01)",
+                "test_03)",
+                "test_06)"
+              ],
+              "ran": 73,
+              "returncode": 1
+            },
+            "suite_tests_expected": 73,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R03.1-Inset/adverse",
+            "R04.1-Inset/positive",
+            "R08.1-ROOT/adverse",
+            "R08.1-ROOT/invariant",
+            "extra/0",
+            "target/0",
+            "whole/0"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade05-gallery/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.924,
+        "evidence": "observation.json",
+        "folder": "case-29-0",
+        "outcome": "pass",
+        "subject": "cascade:6751ac3f9ac8265f816e@081eebf9e931cfd1f669f149c48b414bdfb6b1021e6f99677abc3b5f1c07ca5e",
+        "ticket": "cascade05-gallery/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 33,
+          "evidence": {
+            "checks_expected": 30,
+            "expected_detection_ids": [
+              "R05.1-Edge/adverse",
+              "R06.1-Edge/adverse",
+              "R07.1-Edge/adverse",
+              "R07.1-Edge/invariant",
+              "R07.1-Edge/positive",
+              "extra/0",
+              "target/0",
+              "target/1",
+              "whole/0",
+              "whole/1",
+              "whole/2"
+            ],
+            "semantic_red_ids": [
+              "R05.1-Edge/adverse",
+              "R06.1-Edge/adverse",
+              "R07.1-Edge/positive",
+              "R07.1-Edge/adverse",
+              "R07.1-Edge/invariant",
+              "whole/0",
+              "whole/1",
+              "whole/2",
+              "extra/0",
+              "target/0",
+              "target/1"
+            ],
+            "slug": "cascade05-gallery",
+            "source_kind": "external",
+            "source_sha256": {
+              "Edge": "6b12ea9a89dc494271bbe02934d8ad24b3e4250fdfefc579dd4d76ec8f39a01c",
+              "Fit": "e64471a34560d206e8d518d8318fac7bce1096c612f76bc69ba0e3da06026fd4",
+              "Inset": "e076c65c06b9fcbc67d3f7ce072eb669284b104d2bf41fa821044ab1ba81a3c3"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 7,
+              "failure_names": [
+                "test_02 (test_edge.Edge.test_02)",
+                "test_03 (test_edge.Edge.test_03)",
+                "test_06 (test_edge.Edge.test_06)",
+                "test_07 (test_edge.Edge.test_07)",
+                "test_08 (test_edge.Edge.test_08)",
+                "test_10 (test_edge.Edge.test_10)",
+                "test_31 (test_edge.Edge.test_31)"
+              ],
+              "failure_tests": [
+                "test_02)",
+                "test_03)",
+                "test_06)",
+                "test_07)",
+                "test_08)",
+                "test_10)",
+                "test_31)"
+              ],
+              "ran": 73,
+              "returncode": 1
+            },
+            "suite_tests_expected": 73,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R05.1-Edge/adverse",
+            "R06.1-Edge/adverse",
+            "R07.1-Edge/adverse",
+            "R07.1-Edge/invariant",
+            "R07.1-Edge/positive",
+            "extra/0",
+            "target/0",
+            "target/1",
+            "whole/0",
+            "whole/1",
+            "whole/2"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade05-gallery/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 101.001,
+        "evidence": "observation.json",
+        "folder": "case-30-0",
+        "outcome": "pass",
+        "subject": "cascade:6751ac3f9ac8265f816e@081eebf9e931cfd1f669f149c48b414bdfb6b1021e6f99677abc3b5f1c07ca5e",
+        "ticket": "cascade05-gallery/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 34,
+          "evidence": {
+            "checks_expected": 30,
+            "semantic_red_ids": [],
+            "slug": "cascade05-gallery",
+            "source_kind": "external",
+            "source_sha256": {
+              "Edge": "6b12ea9a89dc494271bbe02934d8ad24b3e4250fdfefc579dd4d76ec8f39a01c",
+              "Fit": "e64471a34560d206e8d518d8318fac7bce1096c612f76bc69ba0e3da06026fd4",
+              "Inset": "e076c65c06b9fcbc67d3f7ce072eb669284b104d2bf41fa821044ab1ba81a3c3"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 73,
+              "returncode": 0
+            },
+            "suite_tests_expected": 73,
+            "wired_probe": {
+              "correct_actual": 130,
+              "declared_wrong": 135,
+              "distinguished": true,
+              "expected": 130,
+              "local_bodies_unchanged": true,
+              "story": "Inset from the prior image",
+              "wrong_actual": 135
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade05-gallery/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.226,
+        "evidence": "observation.json",
+        "folder": "case-31-0",
+        "outcome": "pass",
+        "subject": "cascade:ba342a23123bc655b2b6@9714bd3d3b08ede960fef8b8dbea5407c8f50aa34cd244f8250e3265beeb7244",
+        "ticket": "cascade06-pickup/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 51,
+          "evidence": {
+            "checks_expected": 49,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade06-pickup",
+            "source_kind": "external",
+            "source_sha256": {
+              "Pack": "5149afa956c920aa2f8688ab2c7badb36204b14a7f975ea39bb1db03f598b28b",
+              "Shelf": "50f4c3a37a48ba6660e9f159cb97fb172da2a39ad22602b706d1ad89758dafca"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 98,
+              "returncode": 0
+            },
+            "suite_tests_expected": 98,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade06-pickup/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.023,
+        "evidence": "observation.json",
+        "folder": "case-32-0",
+        "outcome": "pass",
+        "subject": "cascade:ba342a23123bc655b2b6@9714bd3d3b08ede960fef8b8dbea5407c8f50aa34cd244f8250e3265beeb7244",
+        "ticket": "cascade06-pickup/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 51,
+          "evidence": {
+            "checks_expected": 49,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade06-pickup",
+            "source_kind": "external",
+            "source_sha256": {
+              "Pack": "5149afa956c920aa2f8688ab2c7badb36204b14a7f975ea39bb1db03f598b28b",
+              "Shelf": "50f4c3a37a48ba6660e9f159cb97fb172da2a39ad22602b706d1ad89758dafca"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 98,
+              "returncode": 0
+            },
+            "suite_tests_expected": 98,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade06-pickup/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.193,
+        "evidence": "observation.json",
+        "folder": "case-33-0",
+        "outcome": "pass",
+        "subject": "cascade:ba342a23123bc655b2b6@9714bd3d3b08ede960fef8b8dbea5407c8f50aa34cd244f8250e3265beeb7244",
+        "ticket": "cascade06-pickup/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 52,
+          "evidence": {
+            "checks_expected": 49,
+            "expected_detection_ids": [
+              "R05.1-Shelf/adverse",
+              "R05.1-Shelf/invariant",
+              "target/0"
+            ],
+            "semantic_red_ids": [
+              "R05.1-Shelf/adverse",
+              "R05.1-Shelf/invariant",
+              "target/0"
+            ],
+            "slug": "cascade06-pickup",
+            "source_kind": "external",
+            "source_sha256": {
+              "Pack": "5149afa956c920aa2f8688ab2c7badb36204b14a7f975ea39bb1db03f598b28b",
+              "Shelf": "50f4c3a37a48ba6660e9f159cb97fb172da2a39ad22602b706d1ad89758dafca"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 16,
+              "failure_names": [
+                "test_27 (test_shelf.Shelf.test_27)",
+                "test_29 (test_shelf.Shelf.test_29)",
+                "test_05 (test_whole.Whole.test_05)",
+                "test_07 (test_whole.Whole.test_07)",
+                "test_08 (test_whole.Whole.test_08)",
+                "test_09 (test_whole.Whole.test_09)",
+                "test_10 (test_whole.Whole.test_10)",
+                "test_13 (test_whole.Whole.test_13)",
+                "test_14 (test_whole.Whole.test_14)",
+                "test_15 (test_whole.Whole.test_15)",
+                "test_17 (test_whole.Whole.test_17)",
+                "test_18 (test_whole.Whole.test_18)",
+                "test_21 (test_whole.Whole.test_21)",
+                "test_22 (test_whole.Whole.test_22)",
+                "test_24 (test_whole.Whole.test_24)",
+                "test_27 (test_whole.Whole.test_27)"
+              ],
+              "failure_tests": [
+                "test_27)",
+                "test_29)",
+                "test_05)",
+                "test_07)",
+                "test_08)",
+                "test_09)",
+                "test_10)",
+                "test_13)",
+                "test_14)",
+                "test_15)",
+                "test_17)",
+                "test_18)",
+                "test_21)",
+                "test_22)",
+                "test_24)",
+                "test_27)"
+              ],
+              "ran": 98,
+              "returncode": 1
+            },
+            "suite_tests_expected": 98,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R05.1-Shelf/adverse",
+            "R05.1-Shelf/invariant",
+            "target/0"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade06-pickup/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.209,
+        "evidence": "observation.json",
+        "folder": "case-34-0",
+        "outcome": "pass",
+        "subject": "cascade:ba342a23123bc655b2b6@9714bd3d3b08ede960fef8b8dbea5407c8f50aa34cd244f8250e3265beeb7244",
+        "ticket": "cascade06-pickup/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 52,
+          "evidence": {
+            "checks_expected": 49,
+            "expected_detection_ids": [
+              "R08.1-Shelf/adverse",
+              "R09.1-Shelf/adverse",
+              "R12.1-Shelf/invariant",
+              "target/1"
+            ],
+            "semantic_red_ids": [
+              "R08.1-Shelf/adverse",
+              "R09.1-Shelf/adverse",
+              "R12.1-Shelf/invariant",
+              "target/1"
+            ],
+            "slug": "cascade06-pickup",
+            "source_kind": "external",
+            "source_sha256": {
+              "Pack": "5149afa956c920aa2f8688ab2c7badb36204b14a7f975ea39bb1db03f598b28b",
+              "Shelf": "50f4c3a37a48ba6660e9f159cb97fb172da2a39ad22602b706d1ad89758dafca"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 10,
+              "failure_names": [
+                "test_20 (test_shelf.Shelf.test_20)",
+                "test_35 (test_shelf.Shelf.test_35)",
+                "test_36 (test_shelf.Shelf.test_36)",
+                "test_05 (test_whole.Whole.test_05)",
+                "test_07 (test_whole.Whole.test_07)",
+                "test_08 (test_whole.Whole.test_08)",
+                "test_12 (test_whole.Whole.test_12)",
+                "test_13 (test_whole.Whole.test_13)",
+                "test_14 (test_whole.Whole.test_14)",
+                "test_23 (test_whole.Whole.test_23)"
+              ],
+              "failure_tests": [
+                "test_20)",
+                "test_35)",
+                "test_36)",
+                "test_05)",
+                "test_07)",
+                "test_08)",
+                "test_12)",
+                "test_13)",
+                "test_14)",
+                "test_23)"
+              ],
+              "ran": 98,
+              "returncode": 1
+            },
+            "suite_tests_expected": 98,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R08.1-Shelf/adverse",
+            "R09.1-Shelf/adverse",
+            "R12.1-Shelf/invariant",
+            "target/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade06-pickup/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 200.971,
+        "evidence": "observation.json",
+        "folder": "case-35-0",
+        "outcome": "pass",
+        "subject": "cascade:ba342a23123bc655b2b6@9714bd3d3b08ede960fef8b8dbea5407c8f50aa34cd244f8250e3265beeb7244",
+        "ticket": "cascade06-pickup/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 53,
+          "evidence": {
+            "checks_expected": 49,
+            "semantic_red_ids": [],
+            "slug": "cascade06-pickup",
+            "source_kind": "external",
+            "source_sha256": {
+              "Pack": "5149afa956c920aa2f8688ab2c7badb36204b14a7f975ea39bb1db03f598b28b",
+              "Shelf": "50f4c3a37a48ba6660e9f159cb97fb172da2a39ad22602b706d1ad89758dafca"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 98,
+              "returncode": 0
+            },
+            "suite_tests_expected": 98,
+            "wired_probe": {
+              "correct_actual": 30,
+              "declared_wrong": 45,
+              "distinguished": true,
+              "expected": 30,
+              "local_bodies_unchanged": true,
+              "story": "Cartons sent as pieces",
+              "wrong_actual": 45
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade06-pickup/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.308,
+        "evidence": "observation.json",
+        "folder": "case-36-0",
+        "outcome": "pass",
+        "subject": "cascade:6c5f457171c40b3986f5@4e90ad9a1f246558b15597432d540fc38ef485081d3f220cc3a07e573da072e3",
+        "ticket": "cascade07-printshop/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 42,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade07-printshop",
+            "source_kind": "external",
+            "source_sha256": {
+              "Colour": "6cb9ad53f042551a4a44ba8c6d43376d87b52bb32b3e6109bcf5811a51234f50",
+              "Invoice": "126f5cb1ed8d675151d4eb470fa59a8121e6503f544b3b17e7fbac676eebbae1",
+              "Mono": "c6a72183297e90f82186d4b7239e591b91d4f20fbea9f87400bb862f4dbad4e6",
+              "Subtotal": "493864c7391215becdbcc7ca8701de31c2e362fe19c3f63610866d6581261f78"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 90,
+              "returncode": 0
+            },
+            "suite_tests_expected": 90,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade07-printshop/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.857,
+        "evidence": "observation.json",
+        "folder": "case-37-0",
+        "outcome": "pass",
+        "subject": "cascade:6c5f457171c40b3986f5@4e90ad9a1f246558b15597432d540fc38ef485081d3f220cc3a07e573da072e3",
+        "ticket": "cascade07-printshop/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 42,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade07-printshop",
+            "source_kind": "external",
+            "source_sha256": {
+              "Colour": "6cb9ad53f042551a4a44ba8c6d43376d87b52bb32b3e6109bcf5811a51234f50",
+              "Invoice": "126f5cb1ed8d675151d4eb470fa59a8121e6503f544b3b17e7fbac676eebbae1",
+              "Mono": "c6a72183297e90f82186d4b7239e591b91d4f20fbea9f87400bb862f4dbad4e6",
+              "Subtotal": "493864c7391215becdbcc7ca8701de31c2e362fe19c3f63610866d6581261f78"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 90,
+              "returncode": 0
+            },
+            "suite_tests_expected": 90,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade07-printshop/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 200.963,
+        "evidence": "observation.json",
+        "folder": "case-38-0",
+        "outcome": "pass",
+        "subject": "cascade:6c5f457171c40b3986f5@4e90ad9a1f246558b15597432d540fc38ef485081d3f220cc3a07e573da072e3",
+        "ticket": "cascade07-printshop/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 43,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [
+              "R06.1-Subtotal/adverse",
+              "R07.1-Subtotal/adverse",
+              "R07.1-Subtotal/invariant",
+              "R07.1-Subtotal/positive",
+              "R11.1-ROOT/adverse",
+              "R11.1-ROOT/positive",
+              "extra/1",
+              "target/0",
+              "target/1",
+              "whole/0",
+              "whole/1",
+              "whole/2"
+            ],
+            "semantic_red_ids": [
+              "R06.1-Subtotal/adverse",
+              "R07.1-Subtotal/positive",
+              "R07.1-Subtotal/adverse",
+              "R07.1-Subtotal/invariant",
+              "R11.1-ROOT/positive",
+              "R11.1-ROOT/adverse",
+              "whole/0",
+              "whole/1",
+              "whole/2",
+              "extra/1",
+              "target/0",
+              "target/1"
+            ],
+            "slug": "cascade07-printshop",
+            "source_kind": "external",
+            "source_sha256": {
+              "Colour": "6cb9ad53f042551a4a44ba8c6d43376d87b52bb32b3e6109bcf5811a51234f50",
+              "Invoice": "126f5cb1ed8d675151d4eb470fa59a8121e6503f544b3b17e7fbac676eebbae1",
+              "Mono": "c6a72183297e90f82186d4b7239e591b91d4f20fbea9f87400bb862f4dbad4e6",
+              "Subtotal": "493864c7391215becdbcc7ca8701de31c2e362fe19c3f63610866d6581261f78"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 9,
+              "failure_names": [
+                "test_04 (test_subtotal.Subtotal.test_04)",
+                "test_05 (test_subtotal.Subtotal.test_05)",
+                "test_06 (test_subtotal.Subtotal.test_06)",
+                "test_09 (test_subtotal.Subtotal.test_09)",
+                "test_31 (test_subtotal.Subtotal.test_31)",
+                "test_02 (test_whole.Whole.test_02)",
+                "test_03 (test_whole.Whole.test_03)",
+                "test_04 (test_whole.Whole.test_04)",
+                "test_05 (test_whole.Whole.test_05)"
+              ],
+              "failure_tests": [
+                "test_04)",
+                "test_05)",
+                "test_06)",
+                "test_09)",
+                "test_31)",
+                "test_02)",
+                "test_03)",
+                "test_04)",
+                "test_05)"
+              ],
+              "ran": 90,
+              "returncode": 1
+            },
+            "suite_tests_expected": 90,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R06.1-Subtotal/adverse",
+            "R07.1-Subtotal/adverse",
+            "R07.1-Subtotal/invariant",
+            "R07.1-Subtotal/positive",
+            "R11.1-ROOT/adverse",
+            "R11.1-ROOT/positive",
+            "extra/1",
+            "target/0",
+            "target/1",
+            "whole/0",
+            "whole/1",
+            "whole/2"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade07-printshop/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.774,
+        "evidence": "observation.json",
+        "folder": "case-39-0",
+        "outcome": "pass",
+        "subject": "cascade:6c5f457171c40b3986f5@4e90ad9a1f246558b15597432d540fc38ef485081d3f220cc3a07e573da072e3",
+        "ticket": "cascade07-printshop/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 43,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [
+              "R09.1-Invoice/adverse",
+              "R10.1-Invoice/adverse",
+              "R10.1-Invoice/invariant",
+              "R10.1-Invoice/positive",
+              "R11.1-ROOT/adverse",
+              "R11.1-ROOT/invariant",
+              "R11.1-ROOT/positive",
+              "extra/1",
+              "target/0",
+              "target/1",
+              "whole/0",
+              "whole/1",
+              "whole/2"
+            ],
+            "semantic_red_ids": [
+              "R09.1-Invoice/adverse",
+              "R10.1-Invoice/positive",
+              "R10.1-Invoice/adverse",
+              "R10.1-Invoice/invariant",
+              "R11.1-ROOT/positive",
+              "R11.1-ROOT/adverse",
+              "R11.1-ROOT/invariant",
+              "whole/0",
+              "whole/1",
+              "whole/2",
+              "extra/1",
+              "target/0",
+              "target/1"
+            ],
+            "slug": "cascade07-printshop",
+            "source_kind": "external",
+            "source_sha256": {
+              "Colour": "6cb9ad53f042551a4a44ba8c6d43376d87b52bb32b3e6109bcf5811a51234f50",
+              "Invoice": "126f5cb1ed8d675151d4eb470fa59a8121e6503f544b3b17e7fbac676eebbae1",
+              "Mono": "c6a72183297e90f82186d4b7239e591b91d4f20fbea9f87400bb862f4dbad4e6",
+              "Subtotal": "493864c7391215becdbcc7ca8701de31c2e362fe19c3f63610866d6581261f78"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 10,
+              "failure_names": [
+                "test_03 (test_invoice.Invoice.test_03)",
+                "test_04 (test_invoice.Invoice.test_04)",
+                "test_05 (test_invoice.Invoice.test_05)",
+                "test_06 (test_invoice.Invoice.test_06)",
+                "test_18 (test_invoice.Invoice.test_18)",
+                "test_01 (test_whole.Whole.test_01)",
+                "test_02 (test_whole.Whole.test_02)",
+                "test_03 (test_whole.Whole.test_03)",
+                "test_04 (test_whole.Whole.test_04)",
+                "test_05 (test_whole.Whole.test_05)"
+              ],
+              "failure_tests": [
+                "test_03)",
+                "test_04)",
+                "test_05)",
+                "test_06)",
+                "test_18)",
+                "test_01)",
+                "test_02)",
+                "test_03)",
+                "test_04)",
+                "test_05)"
+              ],
+              "ran": 90,
+              "returncode": 1
+            },
+            "suite_tests_expected": 90,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R09.1-Invoice/adverse",
+            "R10.1-Invoice/adverse",
+            "R10.1-Invoice/invariant",
+            "R10.1-Invoice/positive",
+            "R11.1-ROOT/adverse",
+            "R11.1-ROOT/invariant",
+            "R11.1-ROOT/positive",
+            "extra/1",
+            "target/0",
+            "target/1",
+            "whole/0",
+            "whole/1",
+            "whole/2"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade07-printshop/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.867,
+        "evidence": "observation.json",
+        "folder": "case-40-0",
+        "outcome": "pass",
+        "subject": "cascade:6c5f457171c40b3986f5@4e90ad9a1f246558b15597432d540fc38ef485081d3f220cc3a07e573da072e3",
+        "ticket": "cascade07-printshop/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 44,
+          "evidence": {
+            "checks_expected": 40,
+            "semantic_red_ids": [],
+            "slug": "cascade07-printshop",
+            "source_kind": "external",
+            "source_sha256": {
+              "Colour": "6cb9ad53f042551a4a44ba8c6d43376d87b52bb32b3e6109bcf5811a51234f50",
+              "Invoice": "126f5cb1ed8d675151d4eb470fa59a8121e6503f544b3b17e7fbac676eebbae1",
+              "Mono": "c6a72183297e90f82186d4b7239e591b91d4f20fbea9f87400bb862f4dbad4e6",
+              "Subtotal": "493864c7391215becdbcc7ca8701de31c2e362fe19c3f63610866d6581261f78"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 90,
+              "returncode": 0
+            },
+            "suite_tests_expected": 90,
+            "wired_probe": {
+              "correct_actual": 101,
+              "declared_wrong": 123,
+              "distinguished": true,
+              "expected": 101,
+              "local_bodies_unchanged": true,
+              "story": "Counts bound to opposite printer queues",
+              "wrong_actual": 123
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade07-printshop/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 200.991,
+        "evidence": "observation.json",
+        "folder": "case-41-0",
+        "outcome": "pass",
+        "subject": "cascade:32fc3571fad86ddc427f@cc3686a2889d8be90ccc58381b07bd564c194a1bdfb7059dfdfa16f3bf7892fe",
+        "ticket": "cascade08-chart/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 42,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade08-chart",
+            "source_kind": "external",
+            "source_sha256": {
+              "Bar": "a0d90b508dc3d8433ee258a9b62fa5f39373680849e06d6a1f5a541c2087e519",
+              "Canvas": "684f6382809feb1eb4c27d6b683653f014a4661946165dde5e5f087fc689cd99",
+              "Sample": "0f6e67c9b780d04b914ee81f4be51ceae44779d99e644110e963d156542fb76d",
+              "Scale": "cd6071ebe5ec97a31049703d05f7e9e83214eb20ce649c133cb3029fecbe8b96"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 98,
+              "returncode": 0
+            },
+            "suite_tests_expected": 98,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade08-chart/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.788,
+        "evidence": "observation.json",
+        "folder": "case-42-0",
+        "outcome": "pass",
+        "subject": "cascade:32fc3571fad86ddc427f@cc3686a2889d8be90ccc58381b07bd564c194a1bdfb7059dfdfa16f3bf7892fe",
+        "ticket": "cascade08-chart/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 42,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade08-chart",
+            "source_kind": "external",
+            "source_sha256": {
+              "Bar": "a0d90b508dc3d8433ee258a9b62fa5f39373680849e06d6a1f5a541c2087e519",
+              "Canvas": "684f6382809feb1eb4c27d6b683653f014a4661946165dde5e5f087fc689cd99",
+              "Sample": "0f6e67c9b780d04b914ee81f4be51ceae44779d99e644110e963d156542fb76d",
+              "Scale": "cd6071ebe5ec97a31049703d05f7e9e83214eb20ce649c133cb3029fecbe8b96"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 98,
+              "returncode": 0
+            },
+            "suite_tests_expected": 98,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade08-chart/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.859,
+        "evidence": "observation.json",
+        "folder": "case-43-0",
+        "outcome": "pass",
+        "subject": "cascade:32fc3571fad86ddc427f@cc3686a2889d8be90ccc58381b07bd564c194a1bdfb7059dfdfa16f3bf7892fe",
+        "ticket": "cascade08-chart/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 43,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [
+              "R02.1-Scale/invariant",
+              "R02.1-Scale/positive",
+              "extra/1",
+              "target/0",
+              "whole/1"
+            ],
+            "semantic_red_ids": [
+              "R02.1-Scale/positive",
+              "R02.1-Scale/invariant",
+              "whole/1",
+              "extra/1",
+              "target/0"
+            ],
+            "slug": "cascade08-chart",
+            "source_kind": "external",
+            "source_sha256": {
+              "Bar": "a0d90b508dc3d8433ee258a9b62fa5f39373680849e06d6a1f5a541c2087e519",
+              "Canvas": "684f6382809feb1eb4c27d6b683653f014a4661946165dde5e5f087fc689cd99",
+              "Sample": "0f6e67c9b780d04b914ee81f4be51ceae44779d99e644110e963d156542fb76d",
+              "Scale": "cd6071ebe5ec97a31049703d05f7e9e83214eb20ce649c133cb3029fecbe8b96"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 2,
+              "failure_names": [
+                "test_03 (test_scale.Scale.test_03)",
+                "test_14 (test_scale.Scale.test_14)"
+              ],
+              "failure_tests": [
+                "test_03)",
+                "test_14)"
+              ],
+              "ran": 98,
+              "returncode": 1
+            },
+            "suite_tests_expected": 98,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R02.1-Scale/invariant",
+            "R02.1-Scale/positive",
+            "extra/1",
+            "target/0",
+            "whole/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade08-chart/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.442,
+        "evidence": "observation.json",
+        "folder": "case-44-0",
+        "outcome": "pass",
+        "subject": "cascade:32fc3571fad86ddc427f@cc3686a2889d8be90ccc58381b07bd564c194a1bdfb7059dfdfa16f3bf7892fe",
+        "ticket": "cascade08-chart/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 43,
+          "evidence": {
+            "checks_expected": 40,
+            "expected_detection_ids": [
+              "R09.1-Canvas/adverse",
+              "R10.1-Canvas/adverse",
+              "R10.1-Canvas/invariant",
+              "R10.1-Canvas/positive",
+              "R11.1-ROOT/adverse",
+              "R11.1-ROOT/invariant",
+              "R11.1-ROOT/positive",
+              "extra/0",
+              "extra/1",
+              "target/0",
+              "target/1",
+              "whole/0",
+              "whole/1",
+              "whole/2"
+            ],
+            "semantic_red_ids": [
+              "R09.1-Canvas/adverse",
+              "R10.1-Canvas/positive",
+              "R10.1-Canvas/adverse",
+              "R10.1-Canvas/invariant",
+              "R11.1-ROOT/positive",
+              "R11.1-ROOT/adverse",
+              "R11.1-ROOT/invariant",
+              "whole/0",
+              "whole/1",
+              "whole/2",
+              "extra/0",
+              "extra/1",
+              "target/0",
+              "target/1"
+            ],
+            "slug": "cascade08-chart",
+            "source_kind": "external",
+            "source_sha256": {
+              "Bar": "a0d90b508dc3d8433ee258a9b62fa5f39373680849e06d6a1f5a541c2087e519",
+              "Canvas": "684f6382809feb1eb4c27d6b683653f014a4661946165dde5e5f087fc689cd99",
+              "Sample": "0f6e67c9b780d04b914ee81f4be51ceae44779d99e644110e963d156542fb76d",
+              "Scale": "cd6071ebe5ec97a31049703d05f7e9e83214eb20ce649c133cb3029fecbe8b96"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 10,
+              "failure_names": [
+                "test_01 (test_canvas.Canvas.test_01)",
+                "test_03 (test_canvas.Canvas.test_03)",
+                "test_04 (test_canvas.Canvas.test_04)",
+                "test_05 (test_canvas.Canvas.test_05)",
+                "test_17 (test_canvas.Canvas.test_17)",
+                "test_01 (test_whole.Whole.test_01)",
+                "test_02 (test_whole.Whole.test_02)",
+                "test_03 (test_whole.Whole.test_03)",
+                "test_04 (test_whole.Whole.test_04)",
+                "test_05 (test_whole.Whole.test_05)"
+              ],
+              "failure_tests": [
+                "test_01)",
+                "test_03)",
+                "test_04)",
+                "test_05)",
+                "test_17)",
+                "test_01)",
+                "test_02)",
+                "test_03)",
+                "test_04)",
+                "test_05)"
+              ],
+              "ran": 98,
+              "returncode": 1
+            },
+            "suite_tests_expected": 98,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R09.1-Canvas/adverse",
+            "R10.1-Canvas/adverse",
+            "R10.1-Canvas/invariant",
+            "R10.1-Canvas/positive",
+            "R11.1-ROOT/adverse",
+            "R11.1-ROOT/invariant",
+            "R11.1-ROOT/positive",
+            "extra/0",
+            "extra/1",
+            "target/0",
+            "target/1",
+            "whole/0",
+            "whole/1",
+            "whole/2"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade08-chart/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 100.849,
+        "evidence": "observation.json",
+        "folder": "case-45-0",
+        "outcome": "pass",
+        "subject": "cascade:32fc3571fad86ddc427f@cc3686a2889d8be90ccc58381b07bd564c194a1bdfb7059dfdfa16f3bf7892fe",
+        "ticket": "cascade08-chart/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 44,
+          "evidence": {
+            "checks_expected": 40,
+            "semantic_red_ids": [],
+            "slug": "cascade08-chart",
+            "source_kind": "external",
+            "source_sha256": {
+              "Bar": "a0d90b508dc3d8433ee258a9b62fa5f39373680849e06d6a1f5a541c2087e519",
+              "Canvas": "684f6382809feb1eb4c27d6b683653f014a4661946165dde5e5f087fc689cd99",
+              "Sample": "0f6e67c9b780d04b914ee81f4be51ceae44779d99e644110e963d156542fb76d",
+              "Scale": "cd6071ebe5ec97a31049703d05f7e9e83214eb20ce649c133cb3029fecbe8b96"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 98,
+              "returncode": 0
+            },
+            "suite_tests_expected": 98,
+            "wired_probe": {
+              "correct_actual": 85,
+              "declared_wrong": 60,
+              "distinguished": true,
+              "expected": 85,
+              "local_bodies_unchanged": true,
+              "story": "Previous view ID sent on tab change",
+              "wrong_actual": 60
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade08-chart/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.362,
+        "evidence": "observation.json",
+        "folder": "case-46-0",
+        "outcome": "pass",
+        "subject": "cascade:b22c17713d34d80bd880@3b7656552cbc0b817d178c0b9f40a25b2743fac7bcfcca1064f9c617ce79917a",
+        "ticket": "cascade09-tickets/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 61,
+          "evidence": {
+            "checks_expected": 59,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade09-tickets",
+            "source_kind": "external",
+            "source_sha256": {
+              "Boxoffice": "7bdb6630f30d1b5e66ba855303ece036c5ca7904c3aba461ad17d1ea7d6fd07c",
+              "Party": "2b0e3d62cd95ef90280c819649707776d56e8fcfa4e0fc3254102969e5fd8f22",
+              "Window": "b47724e8d9d90128ed06938d3f2ff34a702966b7927538c6d44530ea42da75b1"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 123,
+              "returncode": 0
+            },
+            "suite_tests_expected": 123,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade09-tickets/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.1,
+        "evidence": "observation.json",
+        "folder": "case-47-0",
+        "outcome": "pass",
+        "subject": "cascade:b22c17713d34d80bd880@3b7656552cbc0b817d178c0b9f40a25b2743fac7bcfcca1064f9c617ce79917a",
+        "ticket": "cascade09-tickets/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 61,
+          "evidence": {
+            "checks_expected": 59,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade09-tickets",
+            "source_kind": "external",
+            "source_sha256": {
+              "Boxoffice": "7bdb6630f30d1b5e66ba855303ece036c5ca7904c3aba461ad17d1ea7d6fd07c",
+              "Party": "2b0e3d62cd95ef90280c819649707776d56e8fcfa4e0fc3254102969e5fd8f22",
+              "Window": "b47724e8d9d90128ed06938d3f2ff34a702966b7927538c6d44530ea42da75b1"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 123,
+              "returncode": 0
+            },
+            "suite_tests_expected": 123,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade09-tickets/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 200.96,
+        "evidence": "observation.json",
+        "folder": "case-48-0",
+        "outcome": "pass",
+        "subject": "cascade:b22c17713d34d80bd880@3b7656552cbc0b817d178c0b9f40a25b2743fac7bcfcca1064f9c617ce79917a",
+        "ticket": "cascade09-tickets/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 62,
+          "evidence": {
+            "checks_expected": 59,
+            "expected_detection_ids": [
+              "R11.1-Window/adverse",
+              "R11.1-Window/invariant",
+              "R11.1-Window/positive",
+              "R12.1-Window/adverse",
+              "target/0"
+            ],
+            "semantic_red_ids": [
+              "R11.1-Window/positive",
+              "R11.1-Window/adverse",
+              "R11.1-Window/invariant",
+              "R12.1-Window/adverse",
+              "target/0"
+            ],
+            "slug": "cascade09-tickets",
+            "source_kind": "external",
+            "source_sha256": {
+              "Boxoffice": "7bdb6630f30d1b5e66ba855303ece036c5ca7904c3aba461ad17d1ea7d6fd07c",
+              "Party": "2b0e3d62cd95ef90280c819649707776d56e8fcfa4e0fc3254102969e5fd8f22",
+              "Window": "b47724e8d9d90128ed06938d3f2ff34a702966b7927538c6d44530ea42da75b1"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 15,
+              "failure_names": [
+                "test_06 (test_whole.Whole.test_06)",
+                "test_07 (test_whole.Whole.test_07)",
+                "test_09 (test_whole.Whole.test_09)",
+                "test_13 (test_whole.Whole.test_13)",
+                "test_14 (test_whole.Whole.test_14)",
+                "test_18 (test_whole.Whole.test_18)",
+                "test_20 (test_whole.Whole.test_20)",
+                "test_22 (test_whole.Whole.test_22)",
+                "test_24 (test_whole.Whole.test_24)",
+                "test_28 (test_whole.Whole.test_28)",
+                "test_30 (test_whole.Whole.test_30)",
+                "test_27 (test_window.Window.test_27)",
+                "test_38 (test_window.Window.test_38)",
+                "test_39 (test_window.Window.test_39)",
+                "test_40 (test_window.Window.test_40)"
+              ],
+              "failure_tests": [
+                "test_06)",
+                "test_07)",
+                "test_09)",
+                "test_13)",
+                "test_14)",
+                "test_18)",
+                "test_20)",
+                "test_22)",
+                "test_24)",
+                "test_28)",
+                "test_30)",
+                "test_27)",
+                "test_38)",
+                "test_39)",
+                "test_40)"
+              ],
+              "ran": 123,
+              "returncode": 1
+            },
+            "suite_tests_expected": 123,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R11.1-Window/adverse",
+            "R11.1-Window/invariant",
+            "R11.1-Window/positive",
+            "R12.1-Window/adverse",
+            "target/0"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade09-tickets/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.02,
+        "evidence": "observation.json",
+        "folder": "case-49-0",
+        "outcome": "pass",
+        "subject": "cascade:b22c17713d34d80bd880@3b7656552cbc0b817d178c0b9f40a25b2743fac7bcfcca1064f9c617ce79917a",
+        "ticket": "cascade09-tickets/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 62,
+          "evidence": {
+            "checks_expected": 59,
+            "expected_detection_ids": [
+              "R10.1-Window/positive",
+              "target/1"
+            ],
+            "semantic_red_ids": [
+              "R10.1-Window/positive",
+              "target/1"
+            ],
+            "slug": "cascade09-tickets",
+            "source_kind": "external",
+            "source_sha256": {
+              "Boxoffice": "7bdb6630f30d1b5e66ba855303ece036c5ca7904c3aba461ad17d1ea7d6fd07c",
+              "Party": "2b0e3d62cd95ef90280c819649707776d56e8fcfa4e0fc3254102969e5fd8f22",
+              "Window": "b47724e8d9d90128ed06938d3f2ff34a702966b7927538c6d44530ea42da75b1"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 10,
+              "failure_names": [
+                "test_06 (test_whole.Whole.test_06)",
+                "test_13 (test_whole.Whole.test_13)",
+                "test_18 (test_whole.Whole.test_18)",
+                "test_22 (test_whole.Whole.test_22)",
+                "test_23 (test_whole.Whole.test_23)",
+                "test_30 (test_whole.Whole.test_30)",
+                "test_29 (test_window.Window.test_29)",
+                "test_37 (test_window.Window.test_37)",
+                "test_43 (test_window.Window.test_43)",
+                "test_45 (test_window.Window.test_45)"
+              ],
+              "failure_tests": [
+                "test_06)",
+                "test_13)",
+                "test_18)",
+                "test_22)",
+                "test_23)",
+                "test_30)",
+                "test_29)",
+                "test_37)",
+                "test_43)",
+                "test_45)"
+              ],
+              "ran": 123,
+              "returncode": 1
+            },
+            "suite_tests_expected": 123,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R10.1-Window/positive",
+            "target/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade09-tickets/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.18,
+        "evidence": "observation.json",
+        "folder": "case-50-0",
+        "outcome": "pass",
+        "subject": "cascade:b22c17713d34d80bd880@3b7656552cbc0b817d178c0b9f40a25b2743fac7bcfcca1064f9c617ce79917a",
+        "ticket": "cascade09-tickets/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 63,
+          "evidence": {
+            "checks_expected": 59,
+            "semantic_red_ids": [],
+            "slug": "cascade09-tickets",
+            "source_kind": "external",
+            "source_sha256": {
+              "Boxoffice": "7bdb6630f30d1b5e66ba855303ece036c5ca7904c3aba461ad17d1ea7d6fd07c",
+              "Party": "2b0e3d62cd95ef90280c819649707776d56e8fcfa4e0fc3254102969e5fd8f22",
+              "Window": "b47724e8d9d90128ed06938d3f2ff34a702966b7927538c6d44530ea42da75b1"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 123,
+              "returncode": 0
+            },
+            "suite_tests_expected": 123,
+            "wired_probe": {
+              "correct_actual": 2400,
+              "declared_wrong": 7200,
+              "distinguished": true,
+              "expected": 2400,
+              "local_bodies_unchanged": true,
+              "story": "Remaining seats used as sold count",
+              "wrong_actual": 7200
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade09-tickets/native/serial/1/W"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.063,
+        "evidence": "observation.json",
+        "folder": "case-51-0",
+        "outcome": "pass",
+        "subject": "cascade:f5d04aa234e9fefe9618@011575f012b62b873b5e2303c4538342b8000ca3bb55716a2b6aa2faa3356e18",
+        "ticket": "cascade10-dispatch/native/serial/1/clean",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 82,
+          "evidence": {
+            "checks_expected": 80,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade10-dispatch",
+            "source_kind": "external",
+            "source_sha256": {
+              "Cartons": "c5e323c69372e50b0072a18fd04f62ff2fa22cf626dd116658f2e33437b45d2a",
+              "Depot": "d9c18328ef5157ef1fdde3285460879f9a0c5b833a58a190b645d16f8fd0f56d",
+              "Order": "2d5d0fb492ca611f20985971bc8ff81954f918ecfddc80490470a67fff1bca65",
+              "Pallet": "87827972638ead67fa228fe72e16d3f3fb6ae2f61e0a95cecae6d58a5480a5fe",
+              "Panel": "cf26eadb43259581659c4823cccb4767e7998cde5040d38082b13f57e54de139",
+              "Zoom": "3eb41b4d6a849600965e62bdc9d0f806734780f139fb8845e21658e81c385c87"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 190,
+              "returncode": 0
+            },
+            "suite_tests_expected": 190,
+            "world": "clean"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade10-dispatch/native/serial/1/clean"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.036,
+        "evidence": "observation.json",
+        "folder": "case-52-0",
+        "outcome": "pass",
+        "subject": "cascade:f5d04aa234e9fefe9618@011575f012b62b873b5e2303c4538342b8000ca3bb55716a2b6aa2faa3356e18",
+        "ticket": "cascade10-dispatch/native/serial/1/lawful",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 82,
+          "evidence": {
+            "checks_expected": 80,
+            "expected_detection_ids": [],
+            "semantic_red_ids": [],
+            "slug": "cascade10-dispatch",
+            "source_kind": "external",
+            "source_sha256": {
+              "Cartons": "c5e323c69372e50b0072a18fd04f62ff2fa22cf626dd116658f2e33437b45d2a",
+              "Depot": "d9c18328ef5157ef1fdde3285460879f9a0c5b833a58a190b645d16f8fd0f56d",
+              "Order": "2d5d0fb492ca611f20985971bc8ff81954f918ecfddc80490470a67fff1bca65",
+              "Pallet": "87827972638ead67fa228fe72e16d3f3fb6ae2f61e0a95cecae6d58a5480a5fe",
+              "Panel": "cf26eadb43259581659c4823cccb4767e7998cde5040d38082b13f57e54de139",
+              "Zoom": "3eb41b4d6a849600965e62bdc9d0f806734780f139fb8845e21658e81c385c87"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 190,
+              "returncode": 0
+            },
+            "suite_tests_expected": 190,
+            "world": "lawful"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": []
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade10-dispatch/native/serial/1/lawful"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.14,
+        "evidence": "observation.json",
+        "folder": "case-53-0",
+        "outcome": "pass",
+        "subject": "cascade:f5d04aa234e9fefe9618@011575f012b62b873b5e2303c4538342b8000ca3bb55716a2b6aa2faa3356e18",
+        "ticket": "cascade10-dispatch/native/serial/1/A",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 83,
+          "evidence": {
+            "checks_expected": 80,
+            "expected_detection_ids": [
+              "R18.1-Pallet/positive",
+              "R24.1-ROOT/adverse",
+              "R24.1-ROOT/invariant",
+              "extra/1",
+              "target/0",
+              "target/1"
+            ],
+            "semantic_red_ids": [
+              "R18.1-Pallet/positive",
+              "R24.1-ROOT/adverse",
+              "R24.1-ROOT/invariant",
+              "extra/1",
+              "target/0",
+              "target/1"
+            ],
+            "slug": "cascade10-dispatch",
+            "source_kind": "external",
+            "source_sha256": {
+              "Cartons": "c5e323c69372e50b0072a18fd04f62ff2fa22cf626dd116658f2e33437b45d2a",
+              "Depot": "d9c18328ef5157ef1fdde3285460879f9a0c5b833a58a190b645d16f8fd0f56d",
+              "Order": "2d5d0fb492ca611f20985971bc8ff81954f918ecfddc80490470a67fff1bca65",
+              "Pallet": "87827972638ead67fa228fe72e16d3f3fb6ae2f61e0a95cecae6d58a5480a5fe",
+              "Panel": "cf26eadb43259581659c4823cccb4767e7998cde5040d38082b13f57e54de139",
+              "Zoom": "3eb41b4d6a849600965e62bdc9d0f806734780f139fb8845e21658e81c385c87"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 20,
+              "failure_names": [
+                "test_04 (test_pallet.Pallet.test_04)",
+                "test_01 (test_whole.Whole.test_01)",
+                "test_03 (test_whole.Whole.test_03)",
+                "test_05 (test_whole.Whole.test_05)",
+                "test_06 (test_whole.Whole.test_06)",
+                "test_07 (test_whole.Whole.test_07)",
+                "test_08 (test_whole.Whole.test_08)",
+                "test_09 (test_whole.Whole.test_09)",
+                "test_10 (test_whole.Whole.test_10)",
+                "test_11 (test_whole.Whole.test_11)",
+                "test_12 (test_whole.Whole.test_12)",
+                "test_13 (test_whole.Whole.test_13)",
+                "test_14 (test_whole.Whole.test_14)",
+                "test_15 (test_whole.Whole.test_15)",
+                "test_19 (test_whole.Whole.test_19)",
+                "test_21 (test_whole.Whole.test_21)",
+                "test_22 (test_whole.Whole.test_22)",
+                "test_23 (test_whole.Whole.test_23)",
+                "test_25 (test_whole.Whole.test_25)",
+                "test_26 (test_whole.Whole.test_26)"
+              ],
+              "failure_tests": [
+                "test_04)",
+                "test_01)",
+                "test_03)",
+                "test_05)",
+                "test_06)",
+                "test_07)",
+                "test_08)",
+                "test_09)",
+                "test_10)",
+                "test_11)",
+                "test_12)",
+                "test_13)",
+                "test_14)",
+                "test_15)",
+                "test_19)",
+                "test_21)",
+                "test_22)",
+                "test_23)",
+                "test_25)",
+                "test_26)"
+              ],
+              "ran": 190,
+              "returncode": 1
+            },
+            "suite_tests_expected": 190,
+            "world": "A"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R18.1-Pallet/positive",
+            "R24.1-ROOT/adverse",
+            "R24.1-ROOT/invariant",
+            "extra/1",
+            "target/0",
+            "target/1"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade10-dispatch/native/serial/1/A"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 202.268,
+        "evidence": "observation.json",
+        "folder": "case-54-0",
+        "outcome": "pass",
+        "subject": "cascade:f5d04aa234e9fefe9618@011575f012b62b873b5e2303c4538342b8000ca3bb55716a2b6aa2faa3356e18",
+        "ticket": "cascade10-dispatch/native/serial/1/B",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 83,
+          "evidence": {
+            "checks_expected": 80,
+            "expected_detection_ids": [
+              "R06.1-Depot/adverse",
+              "R06.1-Depot/invariant",
+              "R07.1-Depot/adverse",
+              "R08.1-Depot/adverse",
+              "R08.1-Depot/invariant",
+              "R08.1-Depot/positive",
+              "R09.1-Depot/adverse",
+              "R09.1-Depot/invariant",
+              "R09.1-Depot/positive",
+              "R10.1-Depot/adverse",
+              "R10.1-Depot/invariant",
+              "R10.1-Depot/positive",
+              "R13.1-Depot/adverse",
+              "R13.1-Depot/invariant",
+              "R13.1-Depot/positive",
+              "R14.1-Depot/adverse",
+              "R14.1-Depot/invariant",
+              "R14.1-Depot/positive",
+              "R15.1-Depot/invariant",
+              "R16.1-Depot/adverse",
+              "R16.1-Depot/invariant",
+              "R16.1-Depot/positive",
+              "R24.1-ROOT/invariant",
+              "R24.1-ROOT/positive",
+              "extra/0",
+              "extra/1",
+              "extra/2",
+              "target/1",
+              "whole/0",
+              "whole/1",
+              "whole/2"
+            ],
+            "semantic_red_ids": [
+              "R06.1-Depot/adverse",
+              "R06.1-Depot/invariant",
+              "R07.1-Depot/adverse",
+              "R08.1-Depot/positive",
+              "R08.1-Depot/adverse",
+              "R08.1-Depot/invariant",
+              "R09.1-Depot/positive",
+              "R09.1-Depot/adverse",
+              "R09.1-Depot/invariant",
+              "R10.1-Depot/positive",
+              "R10.1-Depot/adverse",
+              "R10.1-Depot/invariant",
+              "R13.1-Depot/positive",
+              "R13.1-Depot/adverse",
+              "R13.1-Depot/invariant",
+              "R14.1-Depot/positive",
+              "R14.1-Depot/adverse",
+              "R14.1-Depot/invariant",
+              "R15.1-Depot/invariant",
+              "R16.1-Depot/positive",
+              "R16.1-Depot/adverse",
+              "R16.1-Depot/invariant",
+              "R24.1-ROOT/positive",
+              "R24.1-ROOT/invariant",
+              "whole/0",
+              "whole/1",
+              "whole/2",
+              "extra/0",
+              "extra/1",
+              "extra/2",
+              "target/1"
+            ],
+            "slug": "cascade10-dispatch",
+            "source_kind": "external",
+            "source_sha256": {
+              "Cartons": "c5e323c69372e50b0072a18fd04f62ff2fa22cf626dd116658f2e33437b45d2a",
+              "Depot": "d9c18328ef5157ef1fdde3285460879f9a0c5b833a58a190b645d16f8fd0f56d",
+              "Order": "2d5d0fb492ca611f20985971bc8ff81954f918ecfddc80490470a67fff1bca65",
+              "Pallet": "87827972638ead67fa228fe72e16d3f3fb6ae2f61e0a95cecae6d58a5480a5fe",
+              "Panel": "cf26eadb43259581659c4823cccb4767e7998cde5040d38082b13f57e54de139",
+              "Zoom": "3eb41b4d6a849600965e62bdc9d0f806734780f139fb8845e21658e81c385c87"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 55,
+              "failure_names": [
+                "test_10 (test_depot.Depot.test_10)",
+                "test_11 (test_depot.Depot.test_11)",
+                "test_13 (test_depot.Depot.test_13)",
+                "test_17 (test_depot.Depot.test_17)",
+                "test_22 (test_depot.Depot.test_22)",
+                "test_23 (test_depot.Depot.test_23)",
+                "test_24 (test_depot.Depot.test_24)",
+                "test_25 (test_depot.Depot.test_25)",
+                "test_26 (test_depot.Depot.test_26)",
+                "test_27 (test_depot.Depot.test_27)",
+                "test_28 (test_depot.Depot.test_28)",
+                "test_29 (test_depot.Depot.test_29)",
+                "test_30 (test_depot.Depot.test_30)",
+                "test_31 (test_depot.Depot.test_31)",
+                "test_33 (test_depot.Depot.test_33)",
+                "test_34 (test_depot.Depot.test_34)",
+                "test_37 (test_depot.Depot.test_37)",
+                "test_38 (test_depot.Depot.test_38)",
+                "test_39 (test_depot.Depot.test_39)",
+                "test_40 (test_depot.Depot.test_40)",
+                "test_41 (test_depot.Depot.test_41)",
+                "test_42 (test_depot.Depot.test_42)",
+                "test_43 (test_depot.Depot.test_43)",
+                "test_45 (test_depot.Depot.test_45)",
+                "test_46 (test_depot.Depot.test_46)",
+                "test_47 (test_depot.Depot.test_47)",
+                "test_50 (test_depot.Depot.test_50)",
+                "test_51 (test_depot.Depot.test_51)",
+                "test_52 (test_depot.Depot.test_52)",
+                "test_02 (test_whole.Whole.test_02)",
+                "test_03 (test_whole.Whole.test_03)",
+                "test_04 (test_whole.Whole.test_04)",
+                "test_05 (test_whole.Whole.test_05)",
+                "test_06 (test_whole.Whole.test_06)",
+                "test_07 (test_whole.Whole.test_07)",
+                "test_08 (test_whole.Whole.test_08)",
+                "test_09 (test_whole.Whole.test_09)",
+                "test_10 (test_whole.Whole.test_10)",
+                "test_11 (test_whole.Whole.test_11)",
+                "test_12 (test_whole.Whole.test_12)",
+                "test_13 (test_whole.Whole.test_13)",
+                "test_14 (test_whole.Whole.test_14)",
+                "test_15 (test_whole.Whole.test_15)",
+                "test_16 (test_whole.Whole.test_16)",
+                "test_17 (test_whole.Whole.test_17)",
+                "test_18 (test_whole.Whole.test_18)",
+                "test_19 (test_whole.Whole.test_19)",
+                "test_20 (test_whole.Whole.test_20)",
+                "test_21 (test_whole.Whole.test_21)",
+                "test_22 (test_whole.Whole.test_22)",
+                "test_23 (test_whole.Whole.test_23)",
+                "test_24 (test_whole.Whole.test_24)",
+                "test_25 (test_whole.Whole.test_25)",
+                "test_26 (test_whole.Whole.test_26)",
+                "test_27 (test_whole.Whole.test_27)"
+              ],
+              "failure_tests": [
+                "test_10)",
+                "test_11)",
+                "test_13)",
+                "test_17)",
+                "test_22)",
+                "test_23)",
+                "test_24)",
+                "test_25)",
+                "test_26)",
+                "test_27)",
+                "test_28)",
+                "test_29)",
+                "test_30)",
+                "test_31)",
+                "test_33)",
+                "test_34)",
+                "test_37)",
+                "test_38)",
+                "test_39)",
+                "test_40)",
+                "test_41)",
+                "test_42)",
+                "test_43)",
+                "test_45)",
+                "test_46)",
+                "test_47)",
+                "test_50)",
+                "test_51)",
+                "test_52)",
+                "test_02)",
+                "test_03)",
+                "test_04)",
+                "test_05)",
+                "test_06)",
+                "test_07)",
+                "test_08)",
+                "test_09)",
+                "test_10)",
+                "test_11)",
+                "test_12)",
+                "test_13)",
+                "test_14)",
+                "test_15)",
+                "test_16)",
+                "test_17)",
+                "test_18)",
+                "test_19)",
+                "test_20)",
+                "test_21)",
+                "test_22)",
+                "test_23)",
+                "test_24)",
+                "test_25)",
+                "test_26)",
+                "test_27)"
+              ],
+              "ran": 190,
+              "returncode": 1
+            },
+            "suite_tests_expected": 190,
+            "world": "B"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "R06.1-Depot/adverse",
+            "R06.1-Depot/invariant",
+            "R07.1-Depot/adverse",
+            "R08.1-Depot/adverse",
+            "R08.1-Depot/invariant",
+            "R08.1-Depot/positive",
+            "R09.1-Depot/adverse",
+            "R09.1-Depot/invariant",
+            "R09.1-Depot/positive",
+            "R10.1-Depot/adverse",
+            "R10.1-Depot/invariant",
+            "R10.1-Depot/positive",
+            "R13.1-Depot/adverse",
+            "R13.1-Depot/invariant",
+            "R13.1-Depot/positive",
+            "R14.1-Depot/adverse",
+            "R14.1-Depot/invariant",
+            "R14.1-Depot/positive",
+            "R15.1-Depot/invariant",
+            "R16.1-Depot/adverse",
+            "R16.1-Depot/invariant",
+            "R16.1-Depot/positive",
+            "R24.1-ROOT/invariant",
+            "R24.1-ROOT/positive",
+            "extra/0",
+            "extra/1",
+            "extra/2",
+            "target/1",
+            "whole/0",
+            "whole/1",
+            "whole/2"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade10-dispatch/native/serial/1/B"
+  },
+  {
+    "attempts": [
+      {
+        "boundary": "local component",
+        "duration_ms": 201.167,
+        "evidence": "observation.json",
+        "folder": "case-55-0",
+        "outcome": "pass",
+        "subject": "cascade:f5d04aa234e9fefe9618@011575f012b62b873b5e2303c4538342b8000ca3bb55716a2b6aa2faa3356e18",
+        "ticket": "cascade10-dispatch/native/serial/1/W",
+        "verified": true,
+        "witness_event": "probe",
+        "observation": {
+          "checks": 84,
+          "evidence": {
+            "checks_expected": 80,
+            "semantic_red_ids": [],
+            "slug": "cascade10-dispatch",
+            "source_kind": "external",
+            "source_sha256": {
+              "Cartons": "c5e323c69372e50b0072a18fd04f62ff2fa22cf626dd116658f2e33437b45d2a",
+              "Depot": "d9c18328ef5157ef1fdde3285460879f9a0c5b833a58a190b645d16f8fd0f56d",
+              "Order": "2d5d0fb492ca611f20985971bc8ff81954f918ecfddc80490470a67fff1bca65",
+              "Pallet": "87827972638ead67fa228fe72e16d3f3fb6ae2f61e0a95cecae6d58a5480a5fe",
+              "Panel": "cf26eadb43259581659c4823cccb4767e7998cde5040d38082b13f57e54de139",
+              "Zoom": "3eb41b4d6a849600965e62bdc9d0f806734780f139fb8845e21658e81c385c87"
+            },
+            "source_unchanged": true,
+            "suite": {
+              "error_count": 0,
+              "failure_count": 0,
+              "failure_names": [],
+              "failure_tests": [],
+              "ran": 190,
+              "returncode": 0
+            },
+            "suite_tests_expected": 190,
+            "wired_probe": {
+              "correct_actual": 100,
+              "declared_wrong": 120,
+              "distinguished": true,
+              "expected": 100,
+              "local_bodies_unchanged": true,
+              "story": "Panel rendered before stock update",
+              "wrong_actual": 120
+            },
+            "world": "W"
+          },
+          "failed_checks": 0,
+          "outcome": "pass",
+          "red_ids": [
+            "wire/ROOT"
+          ]
+        }
+      }
+    ],
+    "outcome": "pass",
+    "ticket": "cascade10-dispatch/native/serial/1/W"
+  }
+]

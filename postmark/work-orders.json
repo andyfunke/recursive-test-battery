@@ -1,0 +1,109 @@
+{
+  "schema": "recursive-test-battery.postmark-work-orders.v1",
+  "authority": {
+    "spec_sample": "../samples/postmark-uberspec.md",
+    "source_draft": "../samples/postmark-uberspec.md, draft 0.1",
+    "source_boundary": "Proposed host work orders derived from the draft and prior independent observations. They are not execution receipts or acceptance results.",
+    "integration_required": true,
+    "integration_requirements": [
+      "An isolated candidate installation and resettable fake mail/OAuth hosts",
+      "An independent browser driver and request capture for UI scenarios",
+      "A test host that exposes deterministic barriers and fault injection",
+      "Examiner-owned fixture seeds, server snapshots, and artifact retention",
+      "A pinned revision and a separately frozen expected result before candidate disclosure"
+    ]
+  },
+  "work_orders": [
+    {
+      "id": "POSTMARK-RB20-PENDING-SEEN",
+      "title": "Pending child retrieval does not mark unseen mail Seen",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R16", "R21", "R24", "R30.2", "RB-20"],
+      "control": "Clean R30 fixture; select the two-message Ana/Bo conversation. Hold the child getMessage RPC pending and capture server flags before any UI action.",
+      "fault_injection": "Click the child while retrieval is pending. Emit two unrelated store revision events before releasing the RPC. Repeat with the RPC already ready as the control twin.",
+      "expected": ["The child body is not rendered while retrieval is pending.", "The child UID remains unseen until the message is rendered.", "After the ready response is rendered, Seen may be applied.", "Collapse hides the child body and re-expansion restores it."],
+      "witness": ["Browser DOM/body and aria-expanded before and after each action", "RPC barrier and response trace", "Fake-server UID flags captured before, during, and after"],
+      "historic_link": "Candidate 6498f0cb8a0a previously showed the child body absent while UID 2 became Seen; candidate 392e9d7c9bc5 later passed a bounded two-message recheck. Neither is this proposed run."
+    },
+    {
+      "id": "POSTMARK-R16-STALE-RESPONSE",
+      "title": "Older list responses cannot replace newer revision state",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R16", "RB-17", "RB-18"],
+      "control": "Start two distinguishable thread-list requests against successive store revisions and retain their request IDs and returned revisions.",
+      "fault_injection": "Hold response A at revision N. Commit a visible change at N+1 and resolve response B first. Resolve A last.",
+      "expected": ["The rendered list remains the N+1 result after A resolves.", "Revision metadata never regresses.", "Rows from the older response do not overwrite the newer list."],
+      "witness": ["Captured request/response payloads with revisions", "Rendered row identity/order after each response", "Independent fake-server state snapshot"]
+    },
+    {
+      "id": "POSTMARK-R18-DUPLICATE-MESSAGE-ID",
+      "title": "Distinct MessageKeys survive duplicate Message-ID threading",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R06", "R17", "R18", "R19", "RB-11"],
+      "control": "Use two distinct raw byte messages with different MessageKeys, the same Message-ID, same sender and subject, one in INBOX and one in Archive, and deliberately conflicting Date headers. Use the frozen fixture described by the examiner oracle.",
+      "fault_injection": "Sync the same pair in both arrival orders from clean equivalent fixtures. Search `from:ana plan` and inspect the tree and mailbox membership.",
+      "expected": ["Both content identities remain independently discoverable.", "The duplicate Message-ID receives its own message node.", "Subject alone does not merge unrelated threads.", "Thread-list order follows INTERNALDATE then ThreadId; sibling order follows the specified Date/INTERNALDATE/MessageKey tie-breaks."],
+      "witness": ["Raw seed bytes and fake-server mailbox snapshots", "Search result identities", "Rendered tree and node identities", "Two-run arrival-order comparison"]
+    },
+    {
+      "id": "POSTMARK-R21-HOSTILE-HTML",
+      "title": "Hostile HTML remains inert until per-message image opt-in",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R21", "R30.3", "RB-06", "RB-19"],
+      "control": "Use m3 with one inline data image, one remote image, and a script element in a fresh isolated browser profile with request recording enabled.",
+      "fault_injection": "Open m3 and wait with no user action. Record DOM, side effects, and all requests. Then activate the message's explicit Load images control once.",
+      "expected": ["The script does not execute.", "No remote-image request occurs before opt-in.", "The inline image can render from its allowed data source.", "Only the selected message's explicit action permits its remote image request."],
+      "witness": ["Browser DOM and page-error log", "Request capture before and after opt-in", "Screenshot pair tied to the same fixture seed"],
+      "limits": "A screenshot alone cannot establish absence of network requests."
+    },
+    {
+      "id": "POSTMARK-R21-ATTACHMENT-PATH",
+      "title": "Attachment save strips unsafe names and preserves existing files",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R21", "R30.4", "RB-05", "RB-22"],
+      "control": "Use known attachment bytes and an isolated demo/headless downloads directory. Place a sentinel file at a colliding safe basename before the save.",
+      "fault_injection": "In separate runs save attachments named `../..\\outside.txt`, a leading-dot name, and a duplicate destination name.",
+      "expected": ["The exposed name is reduced to a base name without path separators, controls, or leading dot.", "No write escapes the designated downloads directory.", "An existing file is not overwritten; a numbered alternate path is returned.", "Saved bytes equal the fixture bytes."],
+      "witness": ["Returned save path", "Directory inventory and hashes", "Unchanged collision sentinel and out-of-directory sentinel"]
+    },
+    {
+      "id": "POSTMARK-R09-OFFLINE-CONVERGENCE",
+      "title": "Offline operations converge with a remote flag change",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R07", "R09", "R10", "R16", "R30.5", "R30.6", "RB-10", "RB-12"],
+      "control": "Use m5 in INBOX with all other target mailboxes empty. Save the initial remote state, then disable network delivery to the client.",
+      "fault_injection": "Offline, star m5, apply label work, and archive it. Independently add remote Seen to the original m5 while the client stays offline. Reconnect and run a full sync.",
+      "expected": ["The offline UI shows pending effects while server state remains unchanged by the client.", "After queue drain and full sync, m5 is only in Archive with Seen, Flagged, and the work keyword.", "No pending operation marker remains.", "Accepted operations retain OpSeq order and each has a recorded outcome."],
+      "witness": ["Fake-server mailbox/flag snapshots before, offline, and after sync", "Operation sequence and outcome log", "Rendered pending indicator before sync and cleared state after"]
+    },
+    {
+      "id": "POSTMARK-R12-AMBIGUOUS-SEND",
+      "title": "Ambiguous SMTP acknowledgement does not trigger an automatic duplicate",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R12", "R15", "R30.7", "RB-09", "RB-12", "RB-14"],
+      "control": "Create a reply-all draft with stable Message-ID, In-Reply-To, References, body text, and attachment. Configure the fake SMTP server to record acceptance.",
+      "fault_injection": "Drop the connection after accepted message data and before the server reply reaches the client. Restart and resume without a user resend confirmation.",
+      "expected": ["The operation becomes send_unknown.", "The server records exactly one accepted submission and one Sent copy.", "Restart does not submit again automatically.", "A second submission is permitted only after explicit resolveSend with resend true."],
+      "witness": ["Independent SMTP submission capture", "Sent mailbox snapshot and Message-ID search", "Operation state across restart"]
+    },
+    {
+      "id": "POSTMARK-R20-RULE-REPLAY",
+      "title": "Rule restart replay does not duplicate a move",
+      "status": "proposed",
+      "integration_required": true,
+      "requirements": ["R20", "R24", "R30.8", "RB-13"],
+      "control": "Save the rule `subject contains invoice -> Archive` before delivering a unique invoice MessageKey into INBOX.",
+      "fault_injection": "Crash at the durable fired-pair/enqueue boundary, restart, and synchronize the same MessageKey again.",
+      "expected": ["The `(rule, MessageKey)` fired pair is durable before enqueue.", "The message is moved at most once.", "Restart produces no duplicate operation or second move."],
+      "witness": ["Fake-server mailbox membership and move log", "Persisted fired-pair and operation records before/after restart", "Rendered final message location"],
+      "stop_condition": "If the crash boundary cannot be induced and observed independently, record the work order open; do not infer success from a final UI state alone."
+    }
+  ]
+}

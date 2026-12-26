@@ -1,0 +1,119 @@
+{
+  "by_kind": {
+    "mechanical": {
+      "fail": 0,
+      "hold": 0,
+      "operations": 598,
+      "pass": 598,
+      "unknown": 0
+    },
+    "patron": {
+      "fail": 6,
+      "hold": 0,
+      "operations": 87,
+      "pass": 81,
+      "unknown": 0
+    },
+    "rule": {
+      "fail": 0,
+      "hold": 463,
+      "operations": 463,
+      "pass": 0,
+      "unknown": 0
+    },
+    "supervisor": {
+      "fail": 0,
+      "hold": 0,
+      "operations": 0,
+      "pass": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "fail": 0,
+      "hold": 0,
+      "operations": 0,
+      "pass": 0,
+      "unknown": 0
+    }
+  },
+  "check_observations": 0,
+  "jobs": {},
+  "operations": {
+    "fail": 6,
+    "hold": 0,
+    "operations": 685,
+    "pass": 679,
+    "unknown": 0
+  },
+  "operations_with_timing": 1148,
+  "patron_evidence": {
+    "accepted": {
+      "False": 6,
+      "None": 81
+    },
+    "consumed": {
+      "None": 87
+    },
+    "returned": {
+      "False": 6,
+      "True": 81
+    }
+  },
+  "patron_fires": 87,
+  "patrons": {
+    "ariadne": {
+      "fail": 4,
+      "hold": 0,
+      "operations": 8,
+      "pass": 4,
+      "unknown": 0
+    },
+    "bound runner": {
+      "fail": 0,
+      "hold": 0,
+      "operations": 44,
+      "pass": 44,
+      "unknown": 0
+    },
+    "horus": {
+      "fail": 2,
+      "hold": 0,
+      "operations": 17,
+      "pass": 15,
+      "unknown": 0
+    },
+    "independent examiner": {
+      "fail": 0,
+      "hold": 0,
+      "operations": 3,
+      "pass": 3,
+      "unknown": 0
+    },
+    "lovelace": {
+      "fail": 0,
+      "hold": 0,
+      "operations": 12,
+      "pass": 12,
+      "unknown": 0
+    },
+    "trismegistus": {
+      "fail": 0,
+      "hold": 0,
+      "operations": 3,
+      "pass": 3,
+      "unknown": 0
+    }
+  },
+  "red_observations": 0,
+  "summed_operation_ms": 80367.0,
+  "tokens": {
+    "complete": false,
+    "covered": 0,
+    "input_observed": null,
+    "missing": 685,
+    "output_observed": null,
+    "total": null,
+    "usage_units": 685
+  },
+  "wall_ms": null
+}

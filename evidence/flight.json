@@ -1,0 +1,57 @@
+[
+  {
+    "evidence": {
+      "case": "clean control",
+      "contracts": 4,
+      "dispatches": 1,
+      "result": "PASS"
+    },
+    "outcome": "pass",
+    "ticket": "flight/clean-control"
+  },
+  {
+    "evidence": {
+      "case": "missing_record",
+      "reason": "chain mismatch at relay251.jsonl:3",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/missing_record"
+  },
+  {
+    "evidence": {
+      "case": "truncated_record",
+      "reason": "truncated raw tape: missing final newline in relay251.jsonl",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/truncated_record"
+  },
+  {
+    "evidence": {
+      "case": "wrong_run",
+      "reason": "wrong run at relay251.jsonl:1: expected relay251, got 'relay252'",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/wrong_run"
+  },
+  {
+    "evidence": {
+      "case": "stale_reference",
+      "reason": "stale dispatch request reference for relay251: x/1",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/stale_reference"
+  },
+  {
+    "evidence": {
+      "case": "duplicate_exchange",
+      "reason": "duplicate dispatch exchange for relay251: x/1",
+      "result": "REJECTED"
+    },
+    "outcome": "pass",
+    "ticket": "flight/duplicate_exchange"
+  }
+]

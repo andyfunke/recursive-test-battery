@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "clean control",
+      "result": "PASS",
+      "contracts": 6079,
+      "dispatches": 181
+    },
+    {
+      "case": "missing_record",
+      "result": "REJECTED",
+      "reason": "chain mismatch at relay251.jsonl:731"
+    },
+    {
+      "case": "truncated_record",
+      "result": "REJECTED",
+      "reason": "truncated raw tape: missing final newline in relay251.jsonl"
+    },
+    {
+      "case": "wrong_run",
+      "result": "REJECTED",
+      "reason": "wrong run at relay251.jsonl:1: expected relay251, got 'relay252'"
+    },
+    {
+      "case": "stale_reference",
+      "result": "REJECTED",
+      "reason": "stale dispatch request reference for relay251: 8fa0cac5cdc54758bef78d4e68b842de/execute"
+    },
+    {
+      "case": "duplicate_exchange",
+      "result": "REJECTED",
+      "reason": "duplicate dispatch exchange for relay251: 8fa0cac5cdc54758bef78d4e68b842de/execute"
+    }
+  ]
+}

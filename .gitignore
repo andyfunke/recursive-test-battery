@@ -6,3 +6,6 @@ work-*/
 *.log
 .env*
 .battery-*
+
+postmark/qsmoke*/
+.test-work-*/

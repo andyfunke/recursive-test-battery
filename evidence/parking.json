@@ -1,0 +1,44 @@
+[
+  {
+    "outcome": "pass",
+    "red_ids": [],
+    "tests": 75,
+    "ticket": "clean"
+  },
+  {
+    "outcome": "pass",
+    "red_ids": [
+      "test_07 (test_fee.Fee.test_07)",
+      "test_08 (test_fee.Fee.test_08)",
+      "test_19 (test_fee.Fee.test_19)",
+      "test_05 (test_whole.Whole.test_05)",
+      "test_08 (test_whole.Whole.test_08)"
+    ],
+    "tests": 75,
+    "ticket": "cap"
+  },
+  {
+    "outcome": "pass",
+    "red_ids": [
+      "test_03 (test_fee.Fee.test_03)",
+      "test_04 (test_fee.Fee.test_04)",
+      "test_05 (test_fee.Fee.test_05)",
+      "test_06 (test_fee.Fee.test_06)",
+      "test_02 (test_whole.Whole.test_02)",
+      "test_03 (test_whole.Whole.test_03)",
+      "test_04 (test_whole.Whole.test_04)",
+      "test_10 (test_whole.Whole.test_10)",
+      "test_11 (test_whole.Whole.test_11)",
+      "test_12 (test_whole.Whole.test_12)",
+      "test_14 (test_whole.Whole.test_14)"
+    ],
+    "tests": 75,
+    "ticket": "partial"
+  },
+  {
+    "outcome": "pass",
+    "red_ids": [],
+    "tests": 75,
+    "ticket": "restored"
+  }
+]

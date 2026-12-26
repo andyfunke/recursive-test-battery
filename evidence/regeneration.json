@@ -1,0 +1,2850 @@
+[
+  {
+    "name": "cascade01-duplex",
+    "tests": {
+      "Sheets": {
+        "count": 18,
+        "open": [],
+        "blind": 1
+      },
+      "Ink": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 3,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 38,
+    "ledger": {
+      "wall_ms": 2118.76,
+      "summed_operation_ms": 2116.29,
+      "operations_with_timing": 12,
+      "operations": {
+        "operations": 12,
+        "pass": 12,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 12,
+          "pass": 12,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 12,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Ink",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Sheets",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Ink",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Sheets",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Ink",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Sheets",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Ink",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Sheets",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 2.132
+  },
+  {
+    "name": "cascade02-locker",
+    "tests": {
+      "Meter": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Tariff": {
+        "count": 21,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 44,
+    "ledger": {
+      "wall_ms": 3994.782,
+      "summed_operation_ms": 3992.459,
+      "operations_with_timing": 12,
+      "operations": {
+        "operations": 12,
+        "pass": 12,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 12,
+          "pass": 12,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 12,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Meter",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Tariff",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Meter",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Tariff",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Meter",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Tariff",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Meter",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Tariff",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 4.001
+  },
+  {
+    "name": "cascade03-parcel",
+    "tests": {
+      "Volume": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Mass": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Postage": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 71,
+    "ledger": {
+      "wall_ms": 34170.276,
+      "summed_operation_ms": 34166.269,
+      "operations_with_timing": 16,
+      "operations": {
+        "operations": 16,
+        "pass": 16,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 16,
+          "pass": 16,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 16,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Mass",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Postage",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Volume",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Mass",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Postage",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Volume",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Mass",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Postage",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Volume",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Mass",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Postage",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Volume",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 34.177
+  },
+  {
+    "name": "cascade04-shift",
+    "tests": {
+      "Clock": {
+        "count": 34,
+        "open": [],
+        "blind": 0
+      },
+      "Breaks": {
+        "count": 33,
+        "open": [],
+        "blind": 6
+      },
+      "Blocks": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 90,
+    "ledger": {
+      "wall_ms": 3225.582,
+      "summed_operation_ms": 3221.073,
+      "operations_with_timing": 16,
+      "operations": {
+        "operations": 16,
+        "pass": 16,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 16,
+          "pass": 16,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 16,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Blocks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Breaks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Clock",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Blocks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Breaks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Clock",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Blocks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Breaks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Clock",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Blocks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Breaks",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Clock",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 3.233
+  },
+  {
+    "name": "cascade05-gallery",
+    "tests": {
+      "Fit": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Inset": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Edge": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 6,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 73,
+    "ledger": {
+      "wall_ms": 6876.758,
+      "summed_operation_ms": 6871.069,
+      "operations_with_timing": 16,
+      "operations": {
+        "operations": 16,
+        "pass": 16,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 16,
+          "pass": 16,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 16,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Edge",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Fit",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Inset",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Edge",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Fit",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Inset",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Edge",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Fit",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Inset",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Edge",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Fit",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Inset",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 6.883
+  },
+  {
+    "name": "cascade06-pickup",
+    "tests": {
+      "Pack": {
+        "count": 16,
+        "open": [],
+        "blind": 0
+      },
+      "Shelf": {
+        "count": 52,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 30,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 98,
+    "ledger": {
+      "wall_ms": 15872.795,
+      "summed_operation_ms": 15869.411,
+      "operations_with_timing": 12,
+      "operations": {
+        "operations": 12,
+        "pass": 12,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 12,
+          "pass": 12,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 12,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Pack",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Shelf",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Pack",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Shelf",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Pack",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Shelf",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Pack",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Shelf",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 15.88
+  },
+  {
+    "name": "cascade07-printshop",
+    "tests": {
+      "Mono": {
+        "count": 18,
+        "open": [],
+        "blind": 1
+      },
+      "Colour": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "Subtotal": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Invoice": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 6,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 90,
+    "ledger": {
+      "wall_ms": 6711.473,
+      "summed_operation_ms": 6707.458,
+      "operations_with_timing": 20,
+      "operations": {
+        "operations": 20,
+        "pass": 20,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 20,
+          "pass": 20,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 20,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Colour",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Invoice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Mono",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Subtotal",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Colour",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Invoice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Mono",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Subtotal",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Colour",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Invoice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Mono",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Subtotal",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Colour",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Invoice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Mono",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Subtotal",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 6.721
+  },
+  {
+    "name": "cascade08-chart",
+    "tests": {
+      "Scale": {
+        "count": 14,
+        "open": [],
+        "blind": 1
+      },
+      "Sample": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Bar": {
+        "count": 31,
+        "open": [],
+        "blind": 1
+      },
+      "Canvas": {
+        "count": 17,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 5,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 98,
+    "ledger": {
+      "wall_ms": 2353.631,
+      "summed_operation_ms": 2349.988,
+      "operations_with_timing": 20,
+      "operations": {
+        "operations": 20,
+        "pass": 20,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 20,
+          "pass": 20,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 20,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Bar",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Canvas",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Sample",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Scale",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Bar",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Canvas",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Sample",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Scale",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Bar",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Canvas",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Sample",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Scale",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Bar",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Canvas",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Sample",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Scale",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 2.364
+  },
+  {
+    "name": "cascade09-tickets",
+    "tests": {
+      "Party": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Window": {
+        "count": 46,
+        "open": [],
+        "blind": 1
+      },
+      "Boxoffice": {
+        "count": 16,
+        "open": [],
+        "blind": 0
+      },
+      "ROOT": {
+        "count": 30,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 123,
+    "ledger": {
+      "wall_ms": 13255.991,
+      "summed_operation_ms": 13252.891,
+      "operations_with_timing": 16,
+      "operations": {
+        "operations": 16,
+        "pass": 16,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 16,
+          "pass": 16,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 16,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Boxoffice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Party",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Window",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Boxoffice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Party",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Window",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Boxoffice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Party",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Window",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Boxoffice",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Party",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Window",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 13.267
+  },
+  {
+    "name": "cascade10-dispatch",
+    "tests": {
+      "Cartons": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Order": {
+        "count": 31,
+        "open": [],
+        "blind": 0
+      },
+      "Depot": {
+        "count": 53,
+        "open": [],
+        "blind": 0
+      },
+      "Pallet": {
+        "count": 18,
+        "open": [],
+        "blind": 0
+      },
+      "Zoom": {
+        "count": 14,
+        "open": [],
+        "blind": 1
+      },
+      "Panel": {
+        "count": 29,
+        "open": [],
+        "blind": 1
+      },
+      "ROOT": {
+        "count": 27,
+        "open": [],
+        "blind": 0
+      }
+    },
+    "pins_verified": true,
+    "at": "finished",
+    "passed": 190,
+    "ledger": {
+      "wall_ms": 24601.867,
+      "summed_operation_ms": 24596.209,
+      "operations_with_timing": 28,
+      "operations": {
+        "operations": 28,
+        "pass": 28,
+        "fail": 0,
+        "hold": 0,
+        "unknown": 0
+      },
+      "by_kind": {
+        "mechanical": {
+          "operations": 28,
+          "pass": 28,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "patron": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "rule": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        "supervisor": {
+          "operations": 0,
+          "pass": 0,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      },
+      "check_observations": 28,
+      "red_observations": 0,
+      "patron_fires": 0,
+      "patrons": {},
+      "patron_evidence": {
+        "returned": {},
+        "accepted": {},
+        "consumed": {}
+      },
+      "tokens": {
+        "input_observed": 0,
+        "output_observed": 0,
+        "total": 0,
+        "complete": true,
+        "usage_units": 1,
+        "covered": 1,
+        "missing": 0
+      },
+      "targets": [
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Cartons",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Depot",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Order",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Pallet",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Panel",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "codegen",
+          "operator": "codegen.mechanical.emit",
+          "kind": "mechanical",
+          "target": "Zoom",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Cartons",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Depot",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Order",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Pallet",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Panel",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.cases",
+          "kind": "mechanical",
+          "target": "card:Zoom",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Cartons",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Depot",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Order",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Pallet",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Panel",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.inventory",
+          "kind": "mechanical",
+          "target": "card:Zoom",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Cartons",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Depot",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Order",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Pallet",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Panel",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "testgen",
+          "operator": "testgen.mechanical.write",
+          "kind": "mechanical",
+          "target": "card:Zoom",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        },
+        {
+          "actor": "unittest",
+          "operator": "unittest.mechanical.discover",
+          "kind": "mechanical",
+          "target": "ROOT",
+          "operations": 1,
+          "pass": 1,
+          "fail": 0,
+          "hold": 0,
+          "unknown": 0
+        }
+      ],
+      "jobs": {}
+    },
+    "seconds": 24.616
+  }
+]
