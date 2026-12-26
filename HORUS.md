@@ -27,3 +27,5 @@ python -B flight.py self-test
 ```
 
 Consumption is recorded only from an explicit boolean consumed field on the invocation, its ran payload or the matching dispatch. It remains unknown otherwise.
+
+Set RELAY_ARCHIVE to an existing Relay25 directory to include the historical archive test. The Parking fixture uses the public project namespace in its provenance comments. Test bodies are unchanged.

@@ -40,14 +40,14 @@
     },
     {
       "file": "parking.md",
-      "source": "Bedtime Christmas/tests/rows/parking.md",
+      "source": "andyfunke/constellation/tests/rows/parking.md",
       "source_sha256": "b38072b17c8cc4d5210c8498de1699cff86745e456b26c4477294ccca2af1f1d",
       "copy_sha256": "b38072b17c8cc4d5210c8498de1699cff86745e456b26c4477294ccca2af1f1d",
       "sanitization": "None; exact byte copy."
     },
     {
       "file": "ride-card.md",
-      "source": "Bedtime Christmas/tests/rows/ride-card.md",
+      "source": "andyfunke/constellation/tests/rows/ride-card.md",
       "source_sha256": "b78e5875858a0d6212a4fea03d25ab7af4eec781a27feb3ab2ddfa57c21e0e6c",
       "copy_sha256": "5d43e792c9c010cb0e2ad64a1264e22e52271edc259c03c04159c1bec552f6e2",
       "sanitization": "Removed model attribution from introductory note; open questions and all normative rules remain unchanged."

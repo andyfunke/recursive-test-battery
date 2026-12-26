@@ -36,7 +36,7 @@ The pinned Join parser accepts one unary outer call around an inner call. Seven 
 | State distinction search | 325 valid two-step histories and 186 pairs with the same initial drawing and a different next drawing under a shared action | [distinctions.json](distinctions.json) |
 | Receipt integrity | Clean archive accepted. Five altered copies rejected. Source archive covers 181 dispatches and 6,079 contract records | [flight-check.json](flight-check.json) |
 
-These are component experiments. Replay restores a known original after a mutation. It supplies no evidence of autonomous healing. The probes and specs share an author. Freeze a separate independent examiner before the proposed run. The recovery host in Bedtime Christmas is still specific to Parking and Ride Card. Its name check, application wiring and examiner must not be bypassed by relabeling these fixtures. Use a genuine general host or record the first missing binding as a result.
+These are component experiments. Replay restores a known original after a mutation. It supplies no evidence of autonomous healing. The probes and specs share an author. Freeze a separate independent examiner before the proposed run. The Constellation recovery host is still specific to Parking and Ride Card. Its name check, application wiring and examiner must not be bypassed by relabeling these fixtures. Use a genuine general host or record the first missing binding as a result.
 
 ## Assignment of authority
 

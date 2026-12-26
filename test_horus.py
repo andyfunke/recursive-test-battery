@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import importlib.util
 import unittest
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 import horus
 
 ROOT = Path(__file__).resolve().parents[1]
-RELAY = ROOT / "Bedtime Christmas" / "runs" / "relay25"
+RELAY = Path(os.environ.get("RELAY_ARCHIVE", Path(__file__).resolve().parent / "runs" / "relay25"))
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "relay"
 
 
